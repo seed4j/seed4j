@@ -13,7 +13,7 @@
     "@jsverse/transloco": "8.4.0",
     "@tailwindcss/postcss": "4.3.5",
     "angular-eslint": "22.8.0",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "rxjs": "7.8.2",
     "tailwindcss": "4.3.5",
     "tslib": "2.9.1",

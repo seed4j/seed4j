@@ -63,7 +63,7 @@
     "@playwright/test": "1.65.2",
     "@tikui/core": "9.0.0",
     "@types/node": "26.6.11",
-    "@vitejs/plugin-vue": "6.0.11",
+    "@vitejs/plugin-vue": "6.1.0",
     "@vitest/coverage-istanbul": "5.1.2",
     "@vue/test-utils": "2.6.0",
     "cpy-cli": "7.0.0",

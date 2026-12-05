@@ -1,6 +1,6 @@
-@use '../../token/colors';
+@use '../../token/color/neutral';
 
-$seed4j-header-color-background: colors.$seed4j-global-color-fill-secondary;
+$seed4j-header-color-background: neutral.$seed4j-color-neutral-900;
 
 .seed4j-header {
   display: flex;

@@ -1,4 +1,4 @@
-FROM sonarqube:26.11.0.134175-community
+FROM sonarqube:26.12.0.136340-community
 FROM consul:1.15.4
 FROM jhipster/consul-config-loader:v0.4.1
 FROM jhipster/jhipster-registry:v7.5.0

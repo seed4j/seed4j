@@ -1,8 +1,8 @@
 @use '../../token/breakpoint';
-@use '../../token/colors';
+@use '../../token/color/neutral';
 
 $seed4j-menu-content-template-menu-medium-width: 300px;
-$seed4j-menu-content-template-color-divider: colors.$seed4j-global-color-fill-secondary;
+$seed4j-menu-content-template-color-divider: neutral.$seed4j-color-neutral-900;
 
 .seed4j-menu-content-template {
   box-sizing: border-box;

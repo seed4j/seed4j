@@ -1,11 +1,12 @@
+@use '../token/color/brand';
 @use '../token/colors';
 @use '../token/size';
 
 @mixin seed4j-q-link-light {
-  color: colors.$seed4j-global-color-link-light;
+  color: colors.$seed4j-global-color-text-light;
 
   &:hover {
-    color: colors.$seed4j-global-color-link-light-hover;
+    color: brand.$seed4j-color-brand-200;
   }
 }
 
@@ -24,7 +25,7 @@
   }
 
   &:disabled {
-    cursor: not-allowed;
     color: colors.$seed4j-global-color-text-disabled;
+    cursor: not-allowed;
   }
 }

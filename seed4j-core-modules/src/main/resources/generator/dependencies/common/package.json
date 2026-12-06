@@ -22,7 +22,7 @@
     "arch-unit-ts": "1.0.14",
     "autoprefixer": "10.7.1",
     "browser-sync": "3.0.4",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "cpy-cli": "7.0.0",
     "cssnano": "9.9.0",
     "cypress": "16.5.0",

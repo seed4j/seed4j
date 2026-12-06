@@ -30,7 +30,7 @@
     <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
     <testcontainers.version>2.0.5</testcontainers.version>
     <mongock.version>5.5.1</mongock.version>
-    <git-commit-id-plugin.version>10.0.1</git-commit-id-plugin.version>
+    <git-commit-id-plugin.version>10.0.2</git-commit-id-plugin.version>
 
     <frontend-maven-plugin.version>2.0.2</frontend-maven-plugin.version>
     <checksum-maven-plugin.version>1.11</checksum-maven-plugin.version>

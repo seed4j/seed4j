@@ -13,4 +13,4 @@ FROM apache/kafka-native:4.4.0
 FROM tchiotludo/akhq:0.29.2
 FROM apachepulsar/pulsar:5.0.1
 FROM neo4j:2026.10.2-community
-FROM redis:8.12.1
+FROM redis:8.12.2

@@ -55,7 +55,7 @@
     "axios": "1.22.0",
     "mitt": "3.0.1",
     "piqure": "2.3.1",
-    "placeholder-loading": "0.7.1",
+    "placeholder-loading": "1.0.0",
     "vue": "3.5.47",
     "vue-router": "5.6.1"
   },

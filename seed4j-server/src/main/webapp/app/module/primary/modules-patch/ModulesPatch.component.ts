@@ -16,7 +16,7 @@ import { TagFilterVue } from '@/module/primary/tag-filter';
 import { ALERT_BUS } from '@/shared/alert/application/AlertProvider';
 import { IconVue } from '@/shared/icon/infrastructure/primary';
 import { Loader } from '@/shared/loader/infrastructure/primary/Loader';
-import { defineComponent, onMounted, reactive, ref } from 'vue';
+import { defineComponent, onMounted, reactive, ref, toRef } from 'vue';
 
 export default defineComponent({
   name: 'ModulesPatchVue',
@@ -51,8 +51,8 @@ export default defineComponent({
       modules
         .list()
         .then(response => {
-          applicationModules.all.loaded(ComponentModules.fromModules(response));
-          applicationModules.displayed.loaded(ComponentModules.fromModules(response));
+          applicationModules.all = Loader.loaded(ComponentModules.fromModules(response));
+          applicationModules.displayed = Loader.loaded(ComponentModules.fromModules(response));
         })
         .catch(error => console.error(error));
       loadProjectFolders();
@@ -162,10 +162,7 @@ export default defineComponent({
       getModule(module).properties.filter(property => !property.mandatory);
 
     const getModule = (slug: string): ComponentModule => {
-      return applicationModules.all
-        .value()
-        .categories.flatMap(category => category.modules)
-        .find(module => module.slug === slug)!;
+      return applicationModules.all.value.categories.flatMap(category => category.modules).find(module => module.slug === slug)!;
     };
 
     const updateSearch = (filter: string): void => {
@@ -178,9 +175,9 @@ export default defineComponent({
       const search = textToSearch();
 
       if (search === undefined) {
-        applicationModules.displayed.loaded(applicationModules.all.value());
+        applicationModules.displayed = Loader.loaded(applicationModules.all.value);
       } else {
-        applicationModules.displayed.loaded(applicationModules.all.value().filtered(search));
+        applicationModules.displayed = Loader.loaded(applicationModules.all.value.filtered(search));
       }
     };
 
@@ -200,9 +197,9 @@ export default defineComponent({
       return `${selectedTag.value!.toLowerCase()} ${searchedText.toLowerCase()}`;
     };
 
-    const displayedModulesCount = (): number => applicationModules.displayed.value().modulesCount;
+    const displayedModulesCount = (): number => applicationModules.displayed.value.modulesCount;
 
-    const totalModulesCount = (): number => applicationModules.all.value().modulesCount;
+    const totalModulesCount = (): number => applicationModules.all.value.modulesCount;
 
     const isTagSelected = (tag: string): boolean => selectedTag.value === tag;
 
@@ -267,7 +264,7 @@ export default defineComponent({
     const appliedModule = (slug: string): boolean => appliedModules.value.includes(slug);
 
     return {
-      content: applicationModules.displayed,
+      content: toRef(applicationModules, 'displayed'),
       toggleModule,
       isModuleSelected,
       moduleClass,

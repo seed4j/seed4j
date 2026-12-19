@@ -67,7 +67,7 @@
     "@vitest/coverage-istanbul": "5.1.2",
     "@vue/test-utils": "2.6.0",
     "cpy-cli": "7.0.0",
-    "eslint-plugin-playwright": "2.12.2",
+    "eslint-plugin-playwright": "2.12.3",
     "fontello-cli": "0.6.2",
     "jsdom": "31.3.0",
     "npm-run-all2": "9.1.0",

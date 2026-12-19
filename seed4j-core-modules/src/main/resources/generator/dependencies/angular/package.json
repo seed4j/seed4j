@@ -10,7 +10,7 @@
     "@angular/compiler-cli": "22.3.3",
     "@angular/core": "22.3.3",
     "@angular/material": "22.3.3",
-    "@jsverse/transloco": "8.4.0",
+    "@jsverse/transloco": "8.4.1",
     "@tailwindcss/postcss": "4.3.5",
     "angular-eslint": "22.8.0",
     "postcss": "8.5.35",

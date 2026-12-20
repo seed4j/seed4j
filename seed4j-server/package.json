@@ -72,7 +72,7 @@
     "jsdom": "31.3.0",
     "npm-run-all2": "9.1.0",
     "nyc": "18.0.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "postcss-scss": "4.0.9",
     "rimraf": "6.1.5",

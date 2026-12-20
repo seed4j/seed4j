@@ -4,9 +4,9 @@
   "description": "Seed4J : used for Angular+TypeScript dependencies",
   "license": "Apache-2.0",
   "dependencies": {
-    "@angular/build": "22.3.1",
+    "@angular/build": "22.3.2",
     "@angular/cdk": "22.3.4",
-    "@angular/cli": "22.3.1",
+    "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.3",
     "@angular/core": "22.3.3",
     "@angular/material": "22.3.4",

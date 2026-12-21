@@ -15,6 +15,6 @@
     "pinia-plugin-persistedstate": "4.7.1",
     "vue": "3.5.47",
     "vue-router": "5.7.5",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.3"
   }
 }

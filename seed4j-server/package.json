@@ -60,7 +60,7 @@
     "vue-router": "5.7.5"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@tikui/core": "9.0.0",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.1",

@@ -60,7 +60,7 @@
 
     <java.version>25</java.version>
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
-    <surefire-plugin.version>3.6.1</surefire-plugin.version>
+    <surefire-plugin.version>3.7.0</surefire-plugin.version>
     <jacoco.version>0.8.16</jacoco.version>
     <modernizer-maven-plugin.version>3.5.0</modernizer-maven-plugin.version>
     <error-prone.version>2.54.0</error-prone.version>

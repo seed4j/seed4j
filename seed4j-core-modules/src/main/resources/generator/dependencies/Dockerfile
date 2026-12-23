@@ -2,7 +2,7 @@ FROM sonarqube:26.12.0.136340-community
 FROM consul:1.15.4
 FROM jhipster/consul-config-loader:v0.4.1
 FROM jhipster/jhipster-registry:v7.5.0
-FROM quay.io/keycloak/keycloak:26.8.3
+FROM quay.io/keycloak/keycloak:26.8.4
 FROM mariadb:13.1.2
 FROM mongo:9.0.9
 FROM mysql:26.10.0

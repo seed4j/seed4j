@@ -24,7 +24,7 @@
     "browser-sync": "3.0.4",
     "concurrently": "10.1.0",
     "cpy-cli": "7.0.0",
-    "cssnano": "9.9.0",
+    "cssnano": "10.2.0",
     "cypress": "16.6.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",

@@ -29,7 +29,7 @@ export default defineConfig({
     },
     coverage: {
       include: ['src/main/webapp/**/*.{ts,vue}'],
-      provider: 'istanbul',
+      provider: 'v8',
       reportsDirectory: 'target/frontend-coverage/unit-tests/',
       reporter: ['html', 'json', 'text-summary'],
     },

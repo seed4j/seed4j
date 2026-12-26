@@ -73,9 +73,6 @@ $seed4j-global-invalid-highlight-end-color: #900f0f;
 $seed4j-global-color-fill-disabled-dark: color.change($seed4j-global-color-primary, $saturation: 25%, $lightness: 40%) !default;
 $seed4j-global-color-fill-disabled-light: color.change($seed4j-global-color-primary, $saturation: 20%, $lightness: 75%) !default;
 $seed4j-global-color-text-disabled: color.change($seed4j-global-color-primary, $saturation: 25%, $lightness: 60%) !default;
-$seed4j-global-color-fill-secondary: neutral.$seed4j-color-neutral-900 !default; // @deprecated
-$seed4j-global-color-link-light: $seed4j-global-color-text-light !default; // @deprecated
-$seed4j-global-color-link-light-hover: brand.$seed4j-color-brand-200 !default; // @deprecated
 $seed4j-global-color-success: #480 !default;
 $seed4j-global-color-error: #902 !default;
 $seed4j-valid-highlight-animation: seed4j-valid-highlight-animation 2s infinite;

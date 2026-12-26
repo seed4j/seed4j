@@ -12,11 +12,7 @@ const postcssConfig = {
 
 // If we are in production mode, then add cssnano
 if (process.env.NODE_ENV === 'production') {
-  postcssConfig.plugins.push(
-    // use the safe preset so that it doesn't
-    // mutate or remove code from our css
-    cssnano({ preset: 'default' }),
-  );
+  postcssConfig.plugins.push(cssnano());
 }
 
 export default postcssConfig;

@@ -25,15 +25,17 @@ const Property = ({ description, name, type, optional }: PropertyProps) => (
 export const ModuleProperties = () => (
   <div class="seed4j-module-properties seed4j-vertical-space -paragraph">
     <div class="seed4j-vertical-space--line">
-      <h2 class="seed4j-modules-properties-form--properties-title" />
+      <h2 class="seed4j-modules-properties-form--properties-title">Properties</h2>
     </div>
     <div class="seed4j-vertical-space--line">
       <div class="seed4j-field">
         <div class="seed4j-field--label">
-          <label class="seed4j-input">Project folder</label>
+          <label htmlFor="folder-path" class="seed4j-input">
+            Project folder
+          </label>
         </div>
         <div class="seed4j-field--field">
-          <input class="seed4j-input-text" type="text" />
+          <input id="folder-path" class="seed4j-input-text" type="text" />
         </div>
       </div>
     </div>
@@ -45,7 +47,9 @@ export const ModuleProperties = () => (
     <Property description="Number of spaces in indentation" name="indentSize" type="number" optional />
     <div class="seed4j-vertical-space--line">
       <input id="commit-modules" type="checkbox" />
-      <label class="seed4j-modules-properties-form--commit-modules-label">Commit module application</label>
+      <label htmlFor="commit-modules" class="seed4j-modules-properties-form--commit-modules-label">
+        Commit module application
+      </label>
     </div>
   </div>
 );

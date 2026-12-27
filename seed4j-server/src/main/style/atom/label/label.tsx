@@ -6,7 +6,7 @@ interface LabelProps {
 }
 
 export const Label = ({ forId, children }: LabelProps) => (
-  <label class="seed4j-label" for={forId}>
+  <label class="seed4j-label" htmlFor={forId}>
     {children}
   </label>
 );

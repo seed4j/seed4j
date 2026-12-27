@@ -5,7 +5,7 @@ export const LandscapePresetConfiguration = () => (
     </button>
     <div class="seed4j-landscape-preset-configuration--content">
       <div class="seed4j-field--label">
-        <label class="seed4j-input" for="preset-configuration">
+        <label class="seed4j-input" htmlFor="preset-configuration">
           Presets Configurations
         </label>
       </div>

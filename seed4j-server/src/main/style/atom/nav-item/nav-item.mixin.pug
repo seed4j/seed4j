@@ -1,8 +1,0 @@
-mixin seed4j-nav-item(options)
-  - const { current, href } = options || {};
-  if current
-    span.seed4j-nav-item.-current
-      block
-  else
-    a.seed4j-nav-item(href=`${href || '#'}`)
-      block

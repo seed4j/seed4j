@@ -7,6 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.seed4j.UnitTest;
 import com.seed4j.engine.TestModuleResourceProvider;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
+import com.seed4j.module.infrastructure.secondary.TestDependenciesVersions;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -22,7 +23,10 @@ class Seed4JModuleSourcesTest {
     assertThat(sources.all())
       .filteredOn(content -> content.source().id().value().endsWith("/test-classes/"))
       .singleElement()
-      .satisfies(content -> assertThat(content.modules()).hasAtLeastOneElementOfType(TestModuleResourceProvider.class));
+      .satisfies(content -> {
+        assertThat(content.modules()).hasAtLeastOneElementOfType(TestModuleResourceProvider.class);
+        assertThat(content.versions()).singleElement().isInstanceOf(TestDependenciesVersions.class);
+      });
   }
 
   @Test

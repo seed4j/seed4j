@@ -6,7 +6,7 @@ import com.seed4j.api.error.GeneratorException;
 class UnknownSlugException extends GeneratorException {
 
   public UnknownSlugException(Seed4JModuleSlug slug) {
-    super(internalServerError(ModulesResourcesErrorKey.UNKNOWN_SLUG).message(buildMessage(slug)).addParameter("slug", slug.get()));
+    super(technical(ModulesResourcesErrorKey.UNKNOWN_SLUG).message(buildMessage(slug)).addParameter("slug", slug.get()));
   }
 
   private static String buildMessage(Seed4JModuleSlug slug) {

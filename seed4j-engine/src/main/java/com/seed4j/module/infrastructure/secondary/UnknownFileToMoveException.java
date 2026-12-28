@@ -5,7 +5,7 @@ import com.seed4j.api.error.GeneratorException;
 class UnknownFileToMoveException extends GeneratorException {
 
   public UnknownFileToMoveException(String filename) {
-    super(badRequest(ModuleSecondaryErrorKey.UNKNOWN_FILE_TO_MOVE).message(buildMessage(filename)).addParameter("file", filename));
+    super(userInput(ModuleSecondaryErrorKey.UNKNOWN_FILE_TO_MOVE).message(buildMessage(filename)).addParameter("file", filename));
   }
 
   private static String buildMessage(String filename) {

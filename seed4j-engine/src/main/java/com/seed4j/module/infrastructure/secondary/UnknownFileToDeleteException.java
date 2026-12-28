@@ -6,7 +6,7 @@ import com.seed4j.api.error.GeneratorException;
 class UnknownFileToDeleteException extends GeneratorException {
 
   public UnknownFileToDeleteException(Seed4JProjectFilePath file) {
-    super(badRequest(ModuleSecondaryErrorKey.UNKNOWN_FILE_TO_DELETE).message(buildMessage(file)).addParameter("file", file.get()));
+    super(userInput(ModuleSecondaryErrorKey.UNKNOWN_FILE_TO_DELETE).message(buildMessage(file)).addParameter("file", file.get()));
   }
 
   private static String buildMessage(Seed4JProjectFilePath file) {

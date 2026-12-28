@@ -3,7 +3,7 @@ package com.seed4j.api.properties;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.ErrorStatus;
+import com.seed4j.api.error.ErrorCause;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -17,6 +17,6 @@ class InvalidProjectBaseNameExceptionTest {
       "Project names can't have special characters, only letters (no accents) and numbers allowed"
     );
     assertThat(exception.key()).isEqualTo(PropertiesErrorKey.INVALID_BASE_NAME);
-    assertThat(exception.status()).isEqualTo(ErrorStatus.BAD_REQUEST);
+    assertThat(exception.errorCause()).isEqualTo(ErrorCause.USER_INPUT);
   }
 }

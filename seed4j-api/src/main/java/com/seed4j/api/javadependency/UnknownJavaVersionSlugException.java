@@ -6,11 +6,7 @@ import com.seed4j.api.javabuild.VersionSlug;
 class UnknownJavaVersionSlugException extends GeneratorException {
 
   public UnknownJavaVersionSlugException(VersionSlug slug) {
-    super(
-      internalServerError(JavaDependencyErrorKey.UNKNOWN_VERSION)
-        .message(buildMessage(slug))
-        .addParameter("versionSlug", slug.propertyName())
-    );
+    super(technical(JavaDependencyErrorKey.UNKNOWN_VERSION).message(buildMessage(slug)).addParameter("versionSlug", slug.propertyName()));
   }
 
   private static String buildMessage(VersionSlug slug) {

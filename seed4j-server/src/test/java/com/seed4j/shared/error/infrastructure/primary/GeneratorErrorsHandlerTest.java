@@ -24,16 +24,14 @@ class GeneratorErrorsHandlerTest {
 
   @Test
   void shouldLogServerErrorAsError() {
-    handler.handleGeneratorException(
-      GeneratorException.internalServerError(StandardErrorKey.INTERNAL_SERVER_ERROR).message("Oops").build()
-    );
+    handler.handleGeneratorException(GeneratorException.technical(StandardErrorKey.INTERNAL_SERVER_ERROR).message("Oops").build());
 
     logs.shouldHave(Level.ERROR, "Oops");
   }
 
   @Test
   void shouldLogClientErrorAsInfo() {
-    handler.handleGeneratorException(GeneratorException.badRequest(StandardErrorKey.BAD_REQUEST).message("Oops").build());
+    handler.handleGeneratorException(GeneratorException.userInput(StandardErrorKey.BAD_REQUEST).message("Oops").build());
 
     logs.shouldHave(Level.INFO, "Oops");
   }

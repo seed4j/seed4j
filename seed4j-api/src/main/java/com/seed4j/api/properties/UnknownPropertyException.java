@@ -6,7 +6,7 @@ class UnknownPropertyException extends GeneratorException {
 
   public UnknownPropertyException(String key) {
     super(
-      badRequest(PropertiesErrorKey.UNKNOWN_PROPERTY)
+      userInput(PropertiesErrorKey.UNKNOWN_PROPERTY)
         .message("Unknown property " + key)
         .addParameter("key", key)
     );

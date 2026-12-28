@@ -9,7 +9,7 @@ final class InvalidPropertyTypeException extends GeneratorException {
 
   private InvalidPropertyTypeException(InvalidPropertyTypeExceptionBuilder builder) {
     super(
-      badRequest(PropertiesErrorKey.INVALID_PROPERTY_TYPE)
+      userInput(PropertiesErrorKey.INVALID_PROPERTY_TYPE)
         .message(buildMessage(builder))
         .addParameter("propertyKey", requireNonNull(builder.key))
         .addParameter("expectedType", requireNonNull(builder.expectedType).getName())

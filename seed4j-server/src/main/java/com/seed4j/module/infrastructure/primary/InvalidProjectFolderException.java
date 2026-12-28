@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 class InvalidProjectFolderException extends GeneratorException {
 
   public InvalidProjectFolderException(String folder) {
-    super(badRequest(ProjectFolderErrorKey.INVALID_FOLDER).message("Project folder is not valid: " + folder));
+    super(userInput(ProjectFolderErrorKey.INVALID_FOLDER).message("Project folder is not valid: " + folder));
   }
 }

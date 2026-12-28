@@ -5,7 +5,7 @@ import com.seed4j.api.error.GeneratorException;
 class InvalidSeed4JSlugException extends GeneratorException {
 
   public InvalidSeed4JSlugException(String slug) {
-    super(internalServerError(ModuleErrorKey.INVALID_SLUG).message(buildMessage(slug)).addParameter("slug", slug));
+    super(technical(ModuleErrorKey.INVALID_SLUG).message(buildMessage(slug)).addParameter("slug", slug));
   }
 
   private static String buildMessage(String slug) {

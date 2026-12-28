@@ -5,9 +5,7 @@ import com.seed4j.api.error.GeneratorException;
 public class UnknownDockerImageException extends GeneratorException {
 
   public UnknownDockerImageException(DockerImageName imageName) {
-    super(
-      internalServerError(DockerErrorKey.UNKNOWN_DOCKER_IMAGE).message(buildMessage(imageName)).addParameter("imageName", imageName.get())
-    );
+    super(technical(DockerErrorKey.UNKNOWN_DOCKER_IMAGE).message(buildMessage(imageName)).addParameter("imageName", imageName.get()));
   }
 
   private static String buildMessage(DockerImageName imageName) {

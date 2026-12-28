@@ -7,10 +7,10 @@ import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 class NodePackagesInstallException extends GeneratorException {
 
   public NodePackagesInstallException(String message) {
-    super(internalServerError(NodeErrorKey.INSTALL_ERROR).message(message));
+    super(technical(NodeErrorKey.INSTALL_ERROR).message(message));
   }
 
   public NodePackagesInstallException(String message, Throwable cause) {
-    super(internalServerError(NodeErrorKey.INSTALL_ERROR).message(message).cause(cause));
+    super(technical(NodeErrorKey.INSTALL_ERROR).message(message).cause(cause));
   }
 }

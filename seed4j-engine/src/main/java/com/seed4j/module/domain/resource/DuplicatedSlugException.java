@@ -9,7 +9,7 @@ import java.util.List;
 class DuplicatedSlugException extends GeneratorException {
 
   public DuplicatedSlugException(Seed4JModuleSlug slug, Collection<Seed4JModuleSourceId> sources) {
-    super(internalServerError(ModulesResourcesErrorKey.DUPLICATED_SLUG).message(buildMessage(slug, sources)));
+    super(technical(ModulesResourcesErrorKey.DUPLICATED_SLUG).message(buildMessage(slug, sources)));
   }
 
   private static String buildMessage(Seed4JModuleSlug slug, Collection<Seed4JModuleSourceId> sources) {

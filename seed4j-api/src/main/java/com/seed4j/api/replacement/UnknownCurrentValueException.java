@@ -5,7 +5,7 @@ import com.seed4j.api.error.GeneratorException;
 class UnknownCurrentValueException extends GeneratorException {
 
   public UnknownCurrentValueException(String currentValue, String content) {
-    super(badRequest(ReplacementErrorKey.UNKNOWN_CURRENT_VALUE).message(buildMessage(currentValue, content)));
+    super(userInput(ReplacementErrorKey.UNKNOWN_CURRENT_VALUE).message(buildMessage(currentValue, content)));
   }
 
   private static String buildMessage(String currentValue, String content) {

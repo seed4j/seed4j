@@ -71,6 +71,56 @@ class RecipeTest implements RewriteTest {
 
     public interface Seed4JModuleResourceProvider {}
     """,
+    """
+    package com.seed4j.shared.error.domain;
+
+    public interface ErrorKey {
+      String get();
+    }
+    """,
+    """
+    package com.seed4j.shared.error.domain;
+
+    public enum ErrorStatus {
+      INTERNAL_SERVER_ERROR,
+      BAD_REQUEST,
+    }
+    """,
+    """
+    package com.seed4j.shared.error.domain;
+
+    public class GeneratorException extends RuntimeException {
+
+      protected GeneratorException(GeneratorExceptionBuilder builder) {}
+
+      public static GeneratorExceptionBuilder internalServerError(ErrorKey key) {
+        return new GeneratorExceptionBuilder();
+      }
+
+      public static GeneratorExceptionBuilder badRequest(ErrorKey key) {
+        return new GeneratorExceptionBuilder();
+      }
+
+      public static GeneratorExceptionBuilder builder(ErrorKey key) {
+        return new GeneratorExceptionBuilder();
+      }
+
+      public ErrorStatus status() {
+        return ErrorStatus.BAD_REQUEST;
+      }
+
+      public static final class GeneratorExceptionBuilder {
+
+        public GeneratorExceptionBuilder status(ErrorStatus status) {
+          return this;
+        }
+
+        public GeneratorException build() {
+          return new GeneratorException(this);
+        }
+      }
+    }
+    """,
   };
 
   @Override
@@ -153,6 +203,66 @@ class RecipeTest implements RewriteTest {
 
           Seed4JModule buildModule(Seed4JModuleProperties properties) {
             return moduleBuilder(properties).build();
+          }
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldMigrateErrorStatusToErrorCause() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.shared.error.domain.ErrorKey;
+        import com.seed4j.shared.error.domain.ErrorStatus;
+        import com.seed4j.shared.error.domain.GeneratorException;
+
+        class MyException extends GeneratorException {
+
+          MyException(ErrorKey key) {
+            super(badRequest(key));
+          }
+
+          static GeneratorException technicalOne(ErrorKey key) {
+            return internalServerError(key).build();
+          }
+
+          static GeneratorException explicitOne(ErrorKey key) {
+            return builder(key).status(ErrorStatus.BAD_REQUEST).build();
+          }
+
+          boolean isTechnical() {
+            return status() == ErrorStatus.INTERNAL_SERVER_ERROR;
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.api.error.ErrorCause;
+        import com.seed4j.api.error.ErrorKey;
+        import com.seed4j.api.error.GeneratorException;
+
+        class MyException extends GeneratorException {
+
+          MyException(ErrorKey key) {
+            super(userInput(key));
+          }
+
+          static GeneratorException technicalOne(ErrorKey key) {
+            return technical(key).build();
+          }
+
+          static GeneratorException explicitOne(ErrorKey key) {
+            return builder(key).errorCause(ErrorCause.USER_INPUT).build();
+          }
+
+          boolean isTechnical() {
+            return errorCause() == ErrorCause.TECHNICAL;
           }
         }
         """

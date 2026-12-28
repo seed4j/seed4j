@@ -6,7 +6,7 @@ class MalformedAdditionalInformationException extends GeneratorException {
 
   public MalformedAdditionalInformationException(Throwable cause) {
     super(
-      internalServerError(MavenDependencyErrorKey.MALFORMED_ADDITIONAL_INFORMATION)
+      technical(MavenDependencyErrorKey.MALFORMED_ADDITIONAL_INFORMATION)
         .message("Malformed XML additional elements for plugin")
         .cause(cause)
     );

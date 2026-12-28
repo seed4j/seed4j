@@ -3,20 +3,18 @@ package com.seed4j.api.error;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 public class GeneratorException extends RuntimeException {
 
   private final ErrorKey key;
-  private final ErrorStatus status;
+  private final ErrorCause errorCause;
   private final Map<String, String> parameters;
 
   protected GeneratorException(GeneratorExceptionBuilder builder) {
     super(buildMessage(builder), builder.cause);
     key = buildKey(builder);
-    status = buildStatus(builder);
+    errorCause = buildErrorCause(builder);
     parameters = Collections.unmodifiableMap(builder.parameters);
   }
 
@@ -38,43 +36,20 @@ public class GeneratorException extends RuntimeException {
     return builder.key;
   }
 
-  private ErrorStatus buildStatus(GeneratorExceptionBuilder builder) {
-    if (builder.status == null) {
-      return defaultStatus();
+  private ErrorCause buildErrorCause(GeneratorExceptionBuilder builder) {
+    if (builder.errorCause == null) {
+      return ErrorCause.TECHNICAL;
     }
 
-    return builder.status;
+    return builder.errorCause;
   }
 
-  private ErrorStatus defaultStatus() {
-    return Stream.of(Thread.currentThread().getStackTrace())
-      .map(StackTraceElement::getClassName)
-      .filter(inProject())
-      .filter(notCurrentException())
-      .findFirst()
-      .filter(inPrimary())
-      .map(className -> ErrorStatus.BAD_REQUEST)
-      .orElse(ErrorStatus.INTERNAL_SERVER_ERROR);
+  public static GeneratorExceptionBuilder technical(ErrorKey key) {
+    return builder(key).errorCause(ErrorCause.TECHNICAL);
   }
 
-  private Predicate<String> inProject() {
-    return className -> className.startsWith("com.seed4j");
-  }
-
-  private Predicate<String> notCurrentException() {
-    return className -> !className.contains(this.getClass().getName());
-  }
-
-  private Predicate<String> inPrimary() {
-    return className -> className.contains(".primary");
-  }
-
-  public static GeneratorExceptionBuilder internalServerError(ErrorKey key) {
-    return builder(key).status(ErrorStatus.INTERNAL_SERVER_ERROR);
-  }
-
-  public static GeneratorExceptionBuilder badRequest(ErrorKey key) {
-    return builder(key).status(ErrorStatus.BAD_REQUEST);
+  public static GeneratorExceptionBuilder userInput(ErrorKey key) {
+    return builder(key).errorCause(ErrorCause.USER_INPUT);
   }
 
   public static GeneratorException technicalError(String message) {
@@ -93,8 +68,8 @@ public class GeneratorException extends RuntimeException {
     return key;
   }
 
-  public ErrorStatus status() {
-    return status;
+  public ErrorCause errorCause() {
+    return errorCause;
   }
 
   public Map<String, String> parameters() {
@@ -108,7 +83,7 @@ public class GeneratorException extends RuntimeException {
 
     private @Nullable String message;
     private @Nullable Throwable cause;
-    private @Nullable ErrorStatus status;
+    private @Nullable ErrorCause errorCause;
 
     private GeneratorExceptionBuilder(@Nullable ErrorKey key) {
       this.key = key;
@@ -143,8 +118,8 @@ public class GeneratorException extends RuntimeException {
       return this;
     }
 
-    public GeneratorExceptionBuilder status(ErrorStatus status) {
-      this.status = status;
+    public GeneratorExceptionBuilder errorCause(ErrorCause errorCause) {
+      this.errorCause = errorCause;
 
       return this;
     }

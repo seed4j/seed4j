@@ -5,6 +5,28 @@ description: Moves the seed4j-api types from com.seed4j.module.domain and com.se
 recipeList:
   - com.seed4j.api.StaticStarImport_Seed4JModule
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: com.seed4j.shared.error.domain.ErrorStatus.INTERNAL_SERVER_ERROR
+      fullyQualifiedConstantName: com.seed4j.api.error.ErrorCause.TECHNICAL
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: com.seed4j.shared.error.domain.ErrorStatus.BAD_REQUEST
+      fullyQualifiedConstantName: com.seed4j.api.error.ErrorCause.USER_INPUT
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: 'com.seed4j.shared.error.domain.GeneratorException internalServerError(..)'
+      newMethodName: technical
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: 'com.seed4j.shared.error.domain.GeneratorException badRequest(..)'
+      newMethodName: userInput
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: 'com.seed4j.shared.error.domain.GeneratorException status()'
+      newMethodName: errorCause
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: 'com.seed4j.shared.error.domain.GeneratorException$GeneratorExceptionBuilder status(..)'
+      newMethodName: errorCause
+      matchOverrides: true
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON
       fullyQualifiedConstantName: com.seed4j.module.domain.nodejs.NodePackagesVersionSource.COMMON
   - org.openrewrite.java.ChangeType:
@@ -720,7 +742,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.api.error.ErrorKey
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.ErrorStatus
-      newFullyQualifiedTypeName: com.seed4j.api.error.ErrorStatus
+      newFullyQualifiedTypeName: com.seed4j.api.error.ErrorCause
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.GeneratorException
       newFullyQualifiedTypeName: com.seed4j.api.error.GeneratorException

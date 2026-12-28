@@ -3,7 +3,7 @@ package com.seed4j.project.infrastructure.secondary;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.ErrorStatus;
+import com.seed4j.api.error.ErrorCause;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -15,7 +15,7 @@ class ProjectZippingExceptionTest {
 
     assertThat(exception.getMessage()).isEqualTo("This is an error");
     assertThat(exception.key()).isEqualTo(ProjectErrorKey.ZIPPING_ERROR);
-    assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
+    assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
   }
 
   @Test
@@ -26,6 +26,6 @@ class ProjectZippingExceptionTest {
     assertThat(exception.getMessage()).isEqualTo("Error creating zip file");
     assertThat(exception.getCause()).isEqualTo(cause);
     assertThat(exception.key()).isEqualTo(ProjectErrorKey.ZIPPING_ERROR);
-    assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
+    assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
   }
 }

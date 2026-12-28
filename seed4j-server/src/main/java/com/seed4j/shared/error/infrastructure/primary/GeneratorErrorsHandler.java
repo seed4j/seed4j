@@ -1,7 +1,7 @@
 package com.seed4j.shared.error.infrastructure.primary;
 
+import com.seed4j.api.error.ErrorCause;
 import com.seed4j.api.error.ErrorKey;
-import com.seed4j.api.error.ErrorStatus;
 import com.seed4j.api.error.GeneratorException;
 import java.util.Locale;
 import org.jspecify.annotations.Nullable;
@@ -34,7 +34,7 @@ class GeneratorErrorsHandler {
 
   @ExceptionHandler(GeneratorException.class)
   ProblemDetail handleGeneratorException(GeneratorException exception) {
-    HttpStatus status = toHttpStatus(exception.status());
+    HttpStatus status = toHttpStatus(exception.errorCause());
     var problem = ProblemDetail.forStatusAndDetail(status, buildDetail(exception));
 
     problem.setTitle(getMessage(exception.key(), "title"));
@@ -45,10 +45,10 @@ class GeneratorErrorsHandler {
     return problem;
   }
 
-  private static HttpStatus toHttpStatus(ErrorStatus errorStatus) {
-    return switch (errorStatus) {
-      case INTERNAL_SERVER_ERROR -> HttpStatus.INTERNAL_SERVER_ERROR;
-      case BAD_REQUEST -> HttpStatus.BAD_REQUEST;
+  private static HttpStatus toHttpStatus(ErrorCause errorCause) {
+    return switch (errorCause) {
+      case TECHNICAL -> HttpStatus.INTERNAL_SERVER_ERROR;
+      case USER_INPUT -> HttpStatus.BAD_REQUEST;
     };
   }
 

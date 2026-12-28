@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.ErrorStatus;
+import com.seed4j.api.error.ErrorCause;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -15,7 +15,7 @@ class UnknownSlugExceptionTest {
     UnknownSlugException exception = new UnknownSlugException(new Seed4JModuleSlug("unknown-slug"));
 
     assertThat(exception.getMessage()).isEqualTo("Module unknown-slug does not exist");
-    assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
+    assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
     assertThat(exception.key()).isEqualTo(ModulesResourcesErrorKey.UNKNOWN_SLUG);
     assertThat(exception.parameters()).containsOnly(entry("slug", "unknown-slug"));
   }

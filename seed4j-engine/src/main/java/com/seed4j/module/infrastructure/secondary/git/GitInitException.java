@@ -5,6 +5,6 @@ import com.seed4j.api.error.GeneratorException;
 class GitInitException extends GeneratorException {
 
   public GitInitException(String message, Throwable cause) {
-    super(internalServerError(GitErrorKey.INIT_ERROR).message(message).cause(cause));
+    super(technical(GitErrorKey.INIT_ERROR).message(message).cause(cause));
   }
 }

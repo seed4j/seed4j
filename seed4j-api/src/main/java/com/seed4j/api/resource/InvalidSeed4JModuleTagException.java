@@ -5,7 +5,7 @@ import com.seed4j.api.error.GeneratorException;
 class InvalidSeed4JModuleTagException extends GeneratorException {
 
   public InvalidSeed4JModuleTagException(String tag) {
-    super(internalServerError(ResourceErrorKey.INVALID_TAG).message(buildMessage(tag)).addParameter("tag", tag));
+    super(technical(ResourceErrorKey.INVALID_TAG).message(buildMessage(tag)).addParameter("tag", tag));
   }
 
   private static String buildMessage(String tag) {

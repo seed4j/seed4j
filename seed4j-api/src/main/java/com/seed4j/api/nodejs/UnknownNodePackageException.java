@@ -6,7 +6,7 @@ public class UnknownNodePackageException extends GeneratorException {
 
   public UnknownNodePackageException(NodePackageName packageName, NodePackagesVersionSource source) {
     super(
-      internalServerError(NodeErrorKey.UNKNOWN_PACKAGE)
+      technical(NodeErrorKey.UNKNOWN_PACKAGE)
         .message(buildMessage(packageName, source))
         .addParameter("packageName", packageName.get())
         .addParameter("packageSource", source.name())

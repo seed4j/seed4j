@@ -1,11 +1,13 @@
 package com.seed4j.module.infrastructure.secondary.source;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
 import com.seed4j.module.domain.docker.DockerImageVersion;
 import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
 import com.seed4j.module.domain.nodejs.NodePackage;
+import com.seed4j.shared.error.domain.GeneratorException;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -38,6 +40,13 @@ class VersionsFilesTest {
     """;
 
     assertThat(VersionsFiles.gradleVersionCatalog(catalog)).containsExactly(new JavaDependencyVersion("spring-boot", "4.0.0"));
+  }
+
+  @Test
+  void shouldFailOnInvalidGradleVersionCatalog() {
+    assertThatThrownBy(() -> VersionsFiles.gradleVersionCatalog("[versions"))
+      .isInstanceOf(GeneratorException.class)
+      .hasMessage("Your gradle/libs.versions.toml file is invalid");
   }
 
   @Test

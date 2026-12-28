@@ -4,11 +4,6 @@ import com.seed4j.module.domain.docker.DockerImageVersion;
 import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
 import com.seed4j.module.domain.nodejs.NodePackage;
 import com.seed4j.module.infrastructure.secondary.javadependency.gradle.VersionsCatalog;
-import com.seed4j.shared.error.domain.GeneratorException;
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
@@ -37,19 +32,8 @@ public final class VersionsFiles {
       .toList();
   }
 
-  @ExcludeFromGeneratedCodeCoverage(reason = "The error handling is an hard to test implementation detail")
   static List<JavaDependencyVersion> gradleVersionCatalog(String content) {
-    try {
-      Path catalog = Files.createTempFile("seed4j-versions", ".toml");
-      try {
-        Files.writeString(catalog, content);
-        return List.copyOf(new VersionsCatalog(catalog).retrieveVersions());
-      } finally {
-        Files.deleteIfExists(catalog);
-      }
-    } catch (IOException e) {
-      throw GeneratorException.technicalError("Error reading a Gradle version catalog: " + e.getMessage(), e);
-    }
+    return List.copyOf(VersionsCatalog.retrieveVersions(content));
   }
 
   static Collection<NodePackage> npm(String content) {

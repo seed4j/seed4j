@@ -6,6 +6,7 @@ import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.core.file.FileConfig;
 import com.electronwill.nightconfig.core.io.NewlineStyle;
 import com.electronwill.nightconfig.core.io.ParsingException;
+import com.electronwill.nightconfig.toml.TomlParser;
 import com.electronwill.nightconfig.toml.TomlWriter;
 import com.seed4j.module.domain.gradleplugin.GradleCommunityPlugin;
 import com.seed4j.module.domain.gradleplugin.GradlePluginSlug;
@@ -236,16 +237,31 @@ public class VersionsCatalog {
   }
 
   public Collection<JavaDependencyVersion> retrieveVersions() {
-    return tomlConfigFile
+    return versionsIn(tomlConfigFile);
+  }
+
+  /**
+   * The versions of a TOML version catalog content.
+   */
+  public static Collection<JavaDependencyVersion> retrieveVersions(String tomlVersionCatalog) {
+    try {
+      return versionsIn(new TomlParser().parse(tomlVersionCatalog));
+    } catch (ParsingException exception) {
+      throw new InvalidTomlVersionCatalogException(exception);
+    }
+  }
+
+  private static Collection<JavaDependencyVersion> versionsIn(UnmodifiableConfig catalog) {
+    return catalog
       .entrySet()
       .stream()
       .filter(entry -> entry.getKey().equals(VERSIONS_TOML_KEY))
-      .map(Entry::getValue)
-      .filter(Config.class::isInstance)
-      .map(Config.class::cast)
-      .map(Config::entrySet)
+      .map(UnmodifiableConfig.Entry::getValue)
+      .filter(UnmodifiableConfig.class::isInstance)
+      .map(UnmodifiableConfig.class::cast)
+      .map(UnmodifiableConfig::entrySet)
       .flatMap(Collection::stream)
-      .map(entry -> new JavaDependencyVersion(entry.getKey(), entry.getValue()))
+      .map(entry -> new JavaDependencyVersion(entry.getKey(), entry.<String>getValue()))
       .toList();
   }
 

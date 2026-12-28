@@ -20,16 +20,10 @@ The engine applying Seed4J modules to projects. Use it to build your own Seed4J 
 
 ## Start the engine
 
-The engine is a Spring Boot auto-configuration: any Spring Boot application gets it, there is nothing to scan nor to import.
+The engine is a plain Java object, without framework: create it once and keep it.
 
 ```java
-@SpringBootApplication
-public class MyCliApp {
-
-  public static void main(String[] args) {
-    SpringApplication.run(MyCliApp.class, args);
-  }
-}
+Seed4JEngine engine = Seed4JEngine.create();
 ```
 
 The application needs at least one module: the official modules, or an extension.
@@ -47,37 +41,37 @@ A slug provided by two sources stops the engine.
 
 ## Apply modules
 
-Inject `Seed4JModulesApplicationService`:
-
 ```java
-@Component
-class ApplyCommand {
+// true: commit each applied module in the project git repository
+Seed4JModuleProperties properties = new Seed4JModuleProperties(projectFolder, true, Map.of("baseName", "myapp"));
 
-  private final Seed4JModulesApplicationService modules;
-
-  ApplyCommand(Seed4JModulesApplicationService modules) {
-    this.modules = modules;
-  }
-
-  void apply(String projectFolder) {
-    // true: commit each applied module in the project git repository
-    Seed4JModuleProperties properties = new Seed4JModuleProperties(projectFolder, true, Map.of("baseName", "myapp"));
-
-    modules.apply(new Seed4JModulesToApply(List.of(new Seed4JModuleSlug("init"), new Seed4JModuleSlug("maven-java")), properties));
-  }
-}
+engine.apply(new Seed4JModulesToApply(List.of(new Seed4JModuleSlug("init"), new Seed4JModuleSlug("maven-java")), properties));
 ```
 
-It also gives the available modules (`resources()`), their landscape (`landscape()`) and the presets (`getPresets()`).
+It also gives the available modules (`modules()`), their landscape (`landscape()`) and the presets (`presets()`).
 
-The modules applied to a project are recorded in its `.seed4j/modules` folder. `JavaProjectHistories` reads them back.
-
-Each applied module is published as a `Seed4JModuleApplied` Spring application event.
+The modules applied to a project are recorded in its `.seed4j/modules` folder: `history(projectFolder)` reads them back.
 
 ## Configuration
 
-| Property                        | Description                                      | Default   |
-| ------------------------------- | ------------------------------------------------ | --------- |
-| `seed4j.hidden-resources.slugs` | Slugs of the modules to hide                     | none      |
-| `seed4j.hidden-resources.tags`  | Tags of the modules to hide                      | none      |
-| `seed4j.preset-folder`          | Classpath folder of the presets (`*.json` files) | `presets` |
+`Seed4JEngine.builder()` changes some parts of the engine; `Seed4JEngine.create()` is `Seed4JEngine.builder().build()`.
+
+```java
+Seed4JEngine engine = Seed4JEngine.builder()
+  .hiddenModules(new Seed4JHiddenModules(List.of("angular-core"), List.of("client")))
+  .eventsListener(moduleApplied -> statistics.add(moduleApplied))
+  .presetFolder("my-presets")
+  .build();
+```
+
+| Method           | Description                                                            | Default      |
+| ---------------- | ---------------------------------------------------------------------- | ------------ |
+| `hiddenModules`  | Modules to hide, by slug or by tag (and the modules depending on them) | none         |
+| `eventsListener` | Receives each applied module (`Seed4JModuleApplied`)                   | does nothing |
+| `presetFolder`   | Classpath folder of the presets (`*.json` files)                       | `presets`    |
+
+The other methods (`modules`, `javaVersions`, `projectDependencies`, `presets`) replace parts of the engine in tests.
+
+## Native image
+
+The engine jar ships its GraalVM metadata (`META-INF/native-image`): a native application needs no configuration for it.

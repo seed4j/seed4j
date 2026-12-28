@@ -130,6 +130,11 @@ A module is a single package of `seed4j-core-modules`, `com.seed4j.generator.my_
    - Java deps → `seed4j-core-modules/src/main/resources/generator/dependencies/pom.xml`
    - NPM deps → `seed4j-core-modules/src/main/resources/generator/dependencies/common/package.json` (or framework-specific folder)
    - Docker images → `seed4j-core-modules/src/main/resources/generator/dependencies/Dockerfile`
+   - These files are declared by `Seed4JCoreDependenciesVersions` (`com.seed4j.shared.dependencies`), a
+     `Seed4JDependenciesVersionsProvider`: a new npm framework folder is a new `Seed4JNodePackagesVersionSource` value.
+     The engine reads the versions files declared by each module source (seed4j-core-modules, extensions): a module
+     uses the versions of its own source first. `EngineResourcesPathsTest` keeps seed4j-core-modules paths out of the
+     engine.
 
 6. **CI integration**: add the module to `tests-ci/generate.sh` and `.github/workflows/github-actions.yml`.
 

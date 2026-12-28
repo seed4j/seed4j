@@ -14,7 +14,7 @@ class UnknownDockerImageExceptionTest {
     UnknownDockerImageException exception = new UnknownDockerImageException(new DockerImageName("image name"));
 
     assertThat(exception.getMessage()).isEqualTo(
-      "Can't find image image name, forgot to add it to src/main/resources/generator/dependencies/Dockerfile?"
+      "Can't find image image name, declare it in your dependencies versions files (Dockerfile)"
     );
     assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
     assertThat(exception.key()).isEqualTo(DockerErrorKey.UNKNOWN_DOCKER_IMAGE);

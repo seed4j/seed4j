@@ -15,7 +15,7 @@ class UnknownJavaVersionSlugExceptionTest {
     UnknownJavaVersionSlugException exception = new UnknownJavaVersionSlugException(new VersionSlug("version-slug"));
 
     assertThat(exception.getMessage()).isEqualTo(
-      "Can't find property version-slug.version, forgot to add it in \"src/main/resources/generator/dependencies/pom.xml\"?"
+      "Can't find property version-slug.version, declare it in your dependencies versions files (Maven pom.xml or Gradle versions catalog)"
     );
     assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
     assertThat(exception.key()).isEqualTo(JavaDependencyErrorKey.UNKNOWN_VERSION);

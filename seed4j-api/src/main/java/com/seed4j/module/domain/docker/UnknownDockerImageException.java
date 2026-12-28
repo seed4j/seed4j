@@ -14,7 +14,7 @@ public class UnknownDockerImageException extends GeneratorException {
     return new StringBuilder()
       .append("Can't find image ")
       .append(imageName.get())
-      .append(", forgot to add it to src/main/resources/generator/dependencies/Dockerfile?")
+      .append(", declare it in your dependencies versions files (Dockerfile)")
       .toString();
   }
 }

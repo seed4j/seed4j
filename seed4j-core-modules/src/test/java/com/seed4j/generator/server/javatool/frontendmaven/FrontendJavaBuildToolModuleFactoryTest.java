@@ -2,11 +2,11 @@ package com.seed4j.generator.server.javatool.frontendmaven;
 
 import static com.seed4j.module.domain.nodejs.NodePackageManager.NPM;
 import static com.seed4j.module.domain.nodejs.NodePackageManager.PNPM;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleBuildFile;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleLibsVersionFile;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.pomFile;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;

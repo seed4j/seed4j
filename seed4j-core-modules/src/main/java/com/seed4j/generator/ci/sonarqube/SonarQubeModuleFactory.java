@@ -9,7 +9,7 @@ import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
 import static com.seed4j.module.domain.Seed4JModule.to;
 import static com.seed4j.module.domain.Seed4JModule.toSrcMainDocker;
 import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.INITIALIZE;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.docker.DockerImages;

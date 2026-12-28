@@ -3,7 +3,6 @@ package com.seed4j.shared.dependencies;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource;
 import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
 import java.util.ArrayList;
 import java.util.Arrays;

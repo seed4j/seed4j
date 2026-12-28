@@ -2,7 +2,7 @@ package com.seed4j.generator.client.vue.router;
 
 import static com.seed4j.generator.typescript.common.domain.VitestShortcuts.vitestCoverageExclusion;
 import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.VUE;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.VUE;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.file.Seed4JDestination;

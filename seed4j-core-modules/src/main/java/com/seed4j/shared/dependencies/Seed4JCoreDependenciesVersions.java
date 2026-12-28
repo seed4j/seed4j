@@ -1,7 +1,6 @@
 package com.seed4j.shared.dependencies;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource;
 import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
 import com.seed4j.module.domain.resource.Seed4JDependenciesVersionsProvider;
 

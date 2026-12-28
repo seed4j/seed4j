@@ -1,7 +1,7 @@
 package com.seed4j.generator.client.vue.pinia;
 
 import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.VUE;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.VUE;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.properties.Seed4JModuleProperties;

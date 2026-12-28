@@ -1,8 +1,8 @@
 package com.seed4j.generator.client.react.security.jwt;
 
 import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.REACT;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.REACT;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.file.Seed4JDestination;

@@ -64,7 +64,7 @@ class FileSystemSeed4JModulesRepository implements Seed4JModulesRepository {
 
     changes.preActions().run();
 
-    files.create(changes.projectFolder(), changes.filesToAdd());
+    files.create(changes.source(), changes.projectFolder(), changes.filesToAdd());
     files.move(changes.projectFolder(), changes.filesToMove());
     files.delete(changes.projectFolder(), changes.filesToDelete());
     javaBuild.handle(changes.indentation(), changes.projectFolder(), changes.context(), changes.javaBuildCommands());
@@ -75,6 +75,7 @@ class FileSystemSeed4JModulesRepository implements Seed4JModulesRepository {
     springFactories.handle(changes.projectFolder(), changes.springFactories());
     gitIgnore.handle(changes.projectFolder(), changes.gitIgnore());
     packageJson.handle(
+      changes.source(),
       changes.indentation(),
       changes.projectFolder(),
       changes.nodePackageManager(),

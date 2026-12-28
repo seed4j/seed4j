@@ -67,8 +67,10 @@ import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.module.infrastructure.secondary.FileSystemProjectFiles;
 import com.seed4j.module.infrastructure.secondary.FileSystemReplacer;
 import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModuleFiles;
+import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -81,6 +83,7 @@ class GradleCommandHandlerTest {
 
   private static final FileSystemSeed4JModuleFiles files = new FileSystemSeed4JModuleFiles(
     new FileSystemProjectFiles(),
+    Seed4JModuleSources.of(List.of()),
     TemplateRenderer.NOOP
   );
   private static final FileSystemReplacer fileReplacer = new FileSystemReplacer(TemplateRenderer.NOOP);

@@ -19,6 +19,7 @@ import com.seed4j.module.infrastructure.secondary.FileSystemProjectFiles;
 import com.seed4j.module.infrastructure.secondary.FileSystemReplacer;
 import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModuleFiles;
 import com.seed4j.module.infrastructure.secondary.javabuild.FileSystemProjectJavaBuildToolRepository;
+import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +28,7 @@ class FileSystemJavaBuildCommandsHandlerTest {
 
   private static final FileSystemJavaBuildCommandsHandler handler = new FileSystemJavaBuildCommandsHandler(
     new FileSystemProjectJavaBuildToolRepository(),
-    new FileSystemSeed4JModuleFiles(new FileSystemProjectFiles(), TemplateRenderer.NOOP),
+    new FileSystemSeed4JModuleFiles(new FileSystemProjectFiles(), Seed4JModuleSources.of(List.of()), TemplateRenderer.NOOP),
     new FileSystemReplacer(TemplateRenderer.NOOP)
   );
 

@@ -20,7 +20,7 @@ import java.util.stream.Stream;
 /**
  * Reads the versions out of the versions files formats.
  */
-final class VersionsFiles {
+public final class VersionsFiles {
 
   private static final Pattern MAVEN_VERSIONS_PATTERN = Pattern.compile("<([^>]+)\\.version>([^>]+)</");
   private static final Pattern NPM_DEV_DEPENDENCIES_PATTERN = Pattern.compile("\"devDependencies\"\\s*:\\s*\\{([^}]*)}", Pattern.DOTALL);
@@ -30,7 +30,7 @@ final class VersionsFiles {
 
   private VersionsFiles() {}
 
-  static List<JavaDependencyVersion> maven(String content) {
+  public static List<JavaDependencyVersion> maven(String content) {
     return MAVEN_VERSIONS_PATTERN.matcher(content)
       .results()
       .map(result -> new JavaDependencyVersion(result.group(1), result.group(2)))

@@ -28,7 +28,9 @@ import com.seed4j.module.domain.nodejs.NodeVersions;
 import com.seed4j.module.domain.packagejson.Seed4JModulePackageJson;
 import com.seed4j.module.domain.packagejson.Seed4JModulePackageJson.Seed4JModulePackageJsonBuilder;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.infrastructure.secondary.file.MustacheTemplateRenderer;
+import com.seed4j.module.infrastructure.secondary.source.Seed4JSourcesVersions;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -46,12 +48,19 @@ class FileSystemPackageJsonHandlerTest {
 
   private final NodeVersions nodeVersions = mock(NodeVersions.class);
 
-  private final FileSystemPackageJsonHandler packageJson = new FileSystemPackageJsonHandler(nodeVersions, new MustacheTemplateRenderer());
+  private final FileSystemPackageJsonHandler packageJson = new FileSystemPackageJsonHandler(versions(), new MustacheTemplateRenderer());
+
+  private Seed4JSourcesVersions versions() {
+    Seed4JSourcesVersions versions = mock(Seed4JSourcesVersions.class);
+    when(versions.node(Seed4JModuleSourceId.UNKNOWN)).thenReturn(nodeVersions);
+
+    return versions;
+  }
 
   @Test
   void shouldHandleEmptyPackageJsonCommandsOnProjectWithoutPackageJson() {
     assertThatCode(() ->
-      packageJson.handle(Indentation.DEFAULT, emptyFolder(), NPM, packageJson(), emptyModuleContext())
+      packageJson.handle(Seed4JModuleSourceId.UNKNOWN, Indentation.DEFAULT, emptyFolder(), NPM, packageJson(), emptyModuleContext())
     ).doesNotThrowAnyException();
   }
 
@@ -59,6 +68,7 @@ class FileSystemPackageJsonHandlerTest {
   void shouldNotHandleCommandsOnProjectWithoutPackageJson() {
     assertThatThrownBy(() ->
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         emptyFolder(),
         NPM,
@@ -79,6 +89,7 @@ class FileSystemPackageJsonHandlerTest {
     Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
     packageJson.handle(
+      Seed4JModuleSourceId.UNKNOWN,
       Indentation.DEFAULT,
       folder,
       NPM,
@@ -94,6 +105,7 @@ class FileSystemPackageJsonHandlerTest {
     Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
     packageJson.handle(
+      Seed4JModuleSourceId.UNKNOWN,
       Indentation.DEFAULT,
       folder,
       NPM,
@@ -128,7 +140,14 @@ class FileSystemPackageJsonHandlerTest {
     void shouldAddTypeToPackageJsonWithoutType() {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
-      packageJson.handle(Indentation.DEFAULT, folder, NPM, packageJson(p -> p.type(MODULE)), emptyModuleContext());
+      packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
+        Indentation.DEFAULT,
+        folder,
+        NPM,
+        packageJson(p -> p.type(MODULE)),
+        emptyModuleContext()
+      );
 
       assertPackageJsonContent(
         folder,
@@ -143,7 +162,14 @@ class FileSystemPackageJsonHandlerTest {
     void shouldReplaceExistingType() {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
-      packageJson.handle(Indentation.DEFAULT, folder, NPM, packageJson(p -> p.type(COMMONJS)), emptyModuleContext());
+      packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
+        Indentation.DEFAULT,
+        folder,
+        NPM,
+        packageJson(p -> p.type(COMMONJS)),
+        emptyModuleContext()
+      );
 
       assertPackageJsonContent(
         folder,
@@ -163,6 +189,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -186,6 +213,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -193,6 +221,7 @@ class FileSystemPackageJsonHandlerTest {
         emptyModuleContext()
       );
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -216,6 +245,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -223,6 +253,7 @@ class FileSystemPackageJsonHandlerTest {
         emptyModuleContext()
       );
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -245,6 +276,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -260,6 +292,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         PNPM,
@@ -281,6 +314,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         PNPM,
@@ -288,6 +322,7 @@ class FileSystemPackageJsonHandlerTest {
         emptyModuleContext()
       );
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         PNPM,
@@ -295,6 +330,7 @@ class FileSystemPackageJsonHandlerTest {
         emptyModuleContext()
       );
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         PNPM,
@@ -316,6 +352,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -338,6 +375,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         PNPM,
@@ -364,6 +402,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -387,6 +426,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -413,6 +453,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node-template/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -435,6 +476,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -459,6 +501,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node-multiple-scripts/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -487,6 +530,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -512,6 +556,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -536,6 +581,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -559,6 +605,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -583,6 +630,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -614,6 +662,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/empty-node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -639,6 +688,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -663,6 +713,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -686,6 +737,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,
@@ -710,6 +762,7 @@ class FileSystemPackageJsonHandlerTest {
       Seed4JProjectFolder folder = projectWithPackageJson("src/test/resources/projects/node/package.json");
 
       packageJson.handle(
+        Seed4JModuleSourceId.UNKNOWN,
         Indentation.DEFAULT,
         folder,
         NPM,

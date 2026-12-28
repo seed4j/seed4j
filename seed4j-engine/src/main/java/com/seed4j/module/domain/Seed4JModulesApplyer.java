@@ -10,11 +10,13 @@ import com.seed4j.module.domain.git.GitRepository;
 import com.seed4j.module.domain.javabuild.JavaBuildTool;
 import com.seed4j.module.domain.javabuild.ProjectJavaBuildToolRepository;
 import com.seed4j.module.domain.javabuild.command.JavaBuildCommands;
+import com.seed4j.module.domain.javadependency.JavaDependenciesVersions;
 import com.seed4j.module.domain.javadependency.JavaDependenciesVersionsRepository;
 import com.seed4j.module.domain.javadependency.ProjectJavaDependenciesRepository;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.replacement.ContentReplacer;
 import com.seed4j.module.domain.replacement.ContentReplacers;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.domain.startupcommand.DockerComposeStartupCommandLine;
 import com.seed4j.module.domain.startupcommand.GradleStartupCommandLine;
 import com.seed4j.module.domain.startupcommand.MavenStartupCommandLine;
@@ -75,9 +77,12 @@ public class Seed4JModulesApplyer {
     log.info("Apply module: {}", moduleToApply.slug());
 
     Seed4JModule module = modules.resources().build(moduleToApply.slug(), moduleToApply.properties());
+    Seed4JModuleSourceId source = modules.resources().source(moduleToApply.slug());
+    JavaDependenciesVersions versions = javaVersions.get(source);
     // @formatter:off
     var builder = Seed4JModuleChanges
       .builder()
+      .source(source)
       .context(contextWithJavaBuildTool(module))
       .projectFolder(module.projectFolder())
       .indentation(module.indentation())
@@ -87,13 +92,13 @@ public class Seed4JModulesApplyer {
       .replacers(buildReplacers(module))
       .startupCommands(buildStartupCommands(module))
       .javaBuildCommands(
-        buildDependenciesChanges(module)
-          .merge(buildJavaCompilerChanges(module))
-          .merge(buildPluginsChanges(module))
-          .merge(buildMavenBuildExtensionsChanges(module))
+        buildDependenciesChanges(module, versions)
+          .merge(buildJavaCompilerChanges(module, versions))
+          .merge(buildPluginsChanges(module, versions))
+          .merge(buildMavenBuildExtensionsChanges(module, versions))
           .merge(buildPropertiesChanges(module))
-          .merge(buildProfilesChanges(module))
-          .merge(buildGradlePluginsChanges(module))
+          .merge(buildProfilesChanges(module, versions))
+          .merge(buildGradlePluginsChanges(module, versions))
           .merge(buildGradleConfigurationsChanges(module))
       )
       .nodePackageManager(moduleToApply.properties().nodePackageManager())
@@ -192,35 +197,35 @@ public class Seed4JModulesApplyer {
     return "Apply module: %s".formatted(moduleToApply.slug().get());
   }
 
-  private JavaBuildCommands buildGradlePluginsChanges(Seed4JModule module) {
-    return module.gradlePlugins().buildChanges(javaVersions.get());
+  private JavaBuildCommands buildGradlePluginsChanges(Seed4JModule module, JavaDependenciesVersions versions) {
+    return module.gradlePlugins().buildChanges(versions);
   }
 
-  private JavaBuildCommands buildDependenciesChanges(Seed4JModule module) {
-    return module.javaDependencies().buildChanges(javaVersions.get(), projectDependencies.get(module.projectFolder()));
+  private JavaBuildCommands buildDependenciesChanges(Seed4JModule module, JavaDependenciesVersions versions) {
+    return module.javaDependencies().buildChanges(versions, projectDependencies.get(module.projectFolder()));
   }
 
-  private JavaBuildCommands buildJavaCompilerChanges(Seed4JModule module) {
-    return module.javaCompiler().buildChanges(javaVersions.get(), projectDependencies.get(module.projectFolder()));
+  private JavaBuildCommands buildJavaCompilerChanges(Seed4JModule module, JavaDependenciesVersions versions) {
+    return module.javaCompiler().buildChanges(versions, projectDependencies.get(module.projectFolder()));
   }
 
   private JavaBuildCommands buildPropertiesChanges(Seed4JModule module) {
     return module.javaBuildProperties().buildChanges();
   }
 
-  private JavaBuildCommands buildProfilesChanges(Seed4JModule module) {
-    return module.javaBuildProfiles().buildChanges(javaVersions.get(), projectDependencies.get(module.projectFolder()));
+  private JavaBuildCommands buildProfilesChanges(Seed4JModule module, JavaDependenciesVersions versions) {
+    return module.javaBuildProfiles().buildChanges(versions, projectDependencies.get(module.projectFolder()));
   }
 
-  private JavaBuildCommands buildPluginsChanges(Seed4JModule module) {
-    return module.mavenPlugins().buildChanges(javaVersions.get(), projectDependencies.get(module.projectFolder()));
+  private JavaBuildCommands buildPluginsChanges(Seed4JModule module, JavaDependenciesVersions versions) {
+    return module.mavenPlugins().buildChanges(versions, projectDependencies.get(module.projectFolder()));
   }
 
   private JavaBuildCommands buildGradleConfigurationsChanges(Seed4JModule module) {
     return module.gradleConfigurations().buildChanges();
   }
 
-  private JavaBuildCommands buildMavenBuildExtensionsChanges(Seed4JModule module) {
-    return module.mavenBuildExtensions().buildChanges(javaVersions.get());
+  private JavaBuildCommands buildMavenBuildExtensionsChanges(Seed4JModule module, JavaDependenciesVersions versions) {
+    return module.mavenBuildExtensions().buildChanges(versions);
   }
 }

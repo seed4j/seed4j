@@ -5,7 +5,6 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import com.seed4j.module.domain.ProjectFiles;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.shared.error.domain.Assert;
-import com.seed4j.shared.error.domain.GeneratorException;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,10 +20,12 @@ class SourcedProjectFiles implements ProjectFiles {
 
   private final Seed4JModuleSourceId own;
   private final List<Seed4JModuleSource> sources;
+  private final ProjectFiles host;
 
-  SourcedProjectFiles(Seed4JModuleSourceId own, List<Seed4JModuleSource> sources) {
+  SourcedProjectFiles(Seed4JModuleSourceId own, List<Seed4JModuleSource> sources, ProjectFiles host) {
     this.own = own;
     this.sources = sources;
+    this.host = host;
   }
 
   @Override
@@ -41,7 +42,7 @@ class SourcedProjectFiles implements ProjectFiles {
       .filter(source -> source.contains(path))
       .toList();
     if (containing.isEmpty()) {
-      throw GeneratorException.technicalError("Can't find file: " + path);
+      return host.readBytes(path);
     }
 
     Seed4JModuleSource first = containing.getFirst();

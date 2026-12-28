@@ -17,6 +17,8 @@ import com.seed4j.module.domain.packagejson.PackageNames;
 import com.seed4j.module.domain.packagejson.Scripts;
 import com.seed4j.module.domain.packagejson.Seed4JModulePackageJson;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
+import com.seed4j.module.infrastructure.secondary.source.Seed4JSourcesVersions;
 import com.seed4j.shared.collection.domain.Seed4JCollections;
 import com.seed4j.shared.error.domain.Assert;
 import com.seed4j.shared.error.domain.GeneratorException;
@@ -43,24 +45,26 @@ class FileSystemPackageJsonHandler {
   private static final String LINE_END = ",";
   private static final String LINE_SEPARATOR = LINE_END + LINE_BREAK;
 
-  private final NodeVersions nodeVersions;
+  private final Seed4JSourcesVersions versions;
   private final TemplateRenderer templateRenderer;
 
-  public FileSystemPackageJsonHandler(NodeVersions nodeVersions, TemplateRenderer templateRenderer) {
-    Assert.notNull("nodeVersions", nodeVersions);
+  public FileSystemPackageJsonHandler(Seed4JSourcesVersions versions, TemplateRenderer templateRenderer) {
+    Assert.notNull("versions", versions);
     Assert.notNull("templateRenderer", templateRenderer);
 
-    this.nodeVersions = nodeVersions;
+    this.versions = versions;
     this.templateRenderer = templateRenderer;
   }
 
   public void handle(
+    Seed4JModuleSourceId source,
     Indentation indentation,
     Seed4JProjectFolder projectFolder,
     NodePackageManager nodePackageManager,
     Seed4JModulePackageJson packageJson,
     Seed4JModuleContext context
   ) {
+    Assert.notNull("source", source);
     Assert.notNull("indentation", indentation);
     Assert.notNull("projectFolder", projectFolder);
     Assert.notNull("nodePackageManager", nodePackageManager);
@@ -72,12 +76,13 @@ class FileSystemPackageJsonHandler {
     }
 
     Path file = getPackageJsonFile(projectFolder);
+    NodeVersions nodeVersions = versions.node(source);
 
     String content = readContent(file);
     content = replaceType(indentation, packageJson.nodeModuleFormat(), content);
     content = replaceScripts(indentation, packageJson.scripts(), content);
-    content = replaceDevDependencies(indentation, packageJson.devDependencies(), content);
-    content = replaceDependencies(indentation, packageJson.dependencies(), content);
+    content = replaceDevDependencies(indentation, packageJson.devDependencies(), nodeVersions, content);
+    content = replaceDependencies(indentation, packageJson.dependencies(), nodeVersions, content);
     content = removeDependencies(indentation, packageJson.dependenciesToRemove(), content);
     content = removeDevDependencies(indentation, packageJson.devDependenciesToRemove(), content);
     if (nodePackageManager == NodePackageManager.NPM) {
@@ -141,12 +146,17 @@ class FileSystemPackageJsonHandler {
       .toList();
   }
 
-  private String replaceDevDependencies(Indentation indentation, PackageJsonDependencies devDependencies, String content) {
+  private String replaceDevDependencies(
+    Indentation indentation,
+    PackageJsonDependencies devDependencies,
+    NodeVersions nodeVersions,
+    String content
+  ) {
     return JsonAction.replace()
       .blockName("devDependencies")
       .jsonContent(content)
       .indentation(indentation)
-      .entries(dependenciesEntries(devDependencies))
+      .entries(dependenciesEntries(devDependencies, nodeVersions))
       .apply();
   }
 
@@ -159,12 +169,17 @@ class FileSystemPackageJsonHandler {
       .apply();
   }
 
-  private String replaceDependencies(Indentation indentation, PackageJsonDependencies dependencies, String content) {
+  private String replaceDependencies(
+    Indentation indentation,
+    PackageJsonDependencies dependencies,
+    NodeVersions nodeVersions,
+    String content
+  ) {
     return JsonAction.replace()
       .blockName("dependencies")
       .jsonContent(content)
       .indentation(indentation)
-      .entries(dependenciesEntries(dependencies))
+      .entries(dependenciesEntries(dependencies, nodeVersions))
       .apply();
   }
 
@@ -210,10 +225,10 @@ class FileSystemPackageJsonHandler {
       .apply();
   }
 
-  private List<JsonEntry> dependenciesEntries(PackageJsonDependencies dependencies) {
+  private List<JsonEntry> dependenciesEntries(PackageJsonDependencies dependencies, NodeVersions nodeVersions) {
     return dependencies
       .stream()
-      .map(dependency -> JsonEntry.string(dependency.packageName().get(), getNpmVersion(dependency)))
+      .map(dependency -> JsonEntry.string(dependency.packageName().get(), getNpmVersion(dependency, nodeVersions)))
       .toList();
   }
 
@@ -224,7 +239,7 @@ class FileSystemPackageJsonHandler {
       .toList();
   }
 
-  private String getNpmVersion(PackageJsonDependency dependency) {
+  private static String getNpmVersion(PackageJsonDependency dependency, NodeVersions nodeVersions) {
     PackageName packageName = dependency.versionPackageName().orElse(dependency.packageName());
     return nodeVersions.get(packageName.get(), dependency.versionSource()).get();
   }

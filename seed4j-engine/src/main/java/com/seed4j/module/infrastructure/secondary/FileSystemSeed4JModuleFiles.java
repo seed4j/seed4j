@@ -11,6 +11,8 @@ import com.seed4j.module.domain.file.Seed4JTemplatedFile;
 import com.seed4j.module.domain.file.Seed4JTemplatedFiles;
 import com.seed4j.module.domain.file.TemplateRenderer;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
+import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import com.seed4j.shared.error.domain.GeneratorException;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
@@ -30,11 +32,13 @@ public class FileSystemSeed4JModuleFiles {
   private static final Logger log = LoggerFactory.getLogger(FileSystemSeed4JModuleFiles.class);
   private static final Set<PosixFilePermission> EXECUTABLE_FILE_PERMISSIONS = buildExecutableFilePermission();
 
-  private final ProjectFiles files;
+  private final ProjectFiles engineFiles;
+  private final Seed4JModuleSources sources;
   private final TemplateRenderer templateRenderer;
 
-  public FileSystemSeed4JModuleFiles(ProjectFiles files, TemplateRenderer templateRenderer) {
-    this.files = files;
+  public FileSystemSeed4JModuleFiles(ProjectFiles engineFiles, Seed4JModuleSources sources, TemplateRenderer templateRenderer) {
+    this.engineFiles = engineFiles;
+    this.sources = sources;
     this.templateRenderer = templateRenderer;
   }
 
@@ -42,11 +46,21 @@ public class FileSystemSeed4JModuleFiles {
     return Set.of(OWNER_READ, OWNER_WRITE, OWNER_EXECUTE, GROUP_READ, GROUP_WRITE, GROUP_EXECUTE);
   }
 
+  /**
+   * Creates files from the templates of the engine itself.
+   */
   public void create(Seed4JProjectFolder projectFolder, Seed4JTemplatedFiles files) {
-    files.get().forEach(writeFile(projectFolder));
+    files.get().forEach(writeFile(projectFolder, engineFiles));
   }
 
-  private Consumer<Seed4JTemplatedFile> writeFile(Seed4JProjectFolder projectFolder) {
+  /**
+   * Creates files from the templates of a module, read from its source first, then from the other sources and the engine.
+   */
+  public void create(Seed4JModuleSourceId source, Seed4JProjectFolder projectFolder, Seed4JTemplatedFiles files) {
+    files.get().forEach(writeFile(projectFolder, sources.files(source, engineFiles)));
+  }
+
+  private Consumer<Seed4JTemplatedFile> writeFile(Seed4JProjectFolder projectFolder, ProjectFiles files) {
     return file -> {
       Path filePath = file.path(projectFolder);
 

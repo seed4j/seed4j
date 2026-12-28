@@ -71,8 +71,14 @@ public final class Seed4JModuleSources {
     return Stream.concat(ownSource, others).toList();
   }
 
-  public ProjectFiles files(Seed4JModuleSourceId own) {
-    return new SourcedProjectFiles(own, prioritized(own));
+  /**
+   * The files of a module: read from its source first, then from the other sources, then from the host classpath (the
+   * templates of seed4j-api and seed4j-engine).
+   */
+  public ProjectFiles files(Seed4JModuleSourceId own, ProjectFiles host) {
+    Assert.notNull("host", host);
+
+    return new SourcedProjectFiles(own, prioritized(own), host);
   }
 
   public record SourceContent(

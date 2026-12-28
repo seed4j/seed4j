@@ -1,4 +1,4 @@
-package com.seed4j.module.infrastructure.secondary;
+package com.seed4j.module.infrastructure.secondary.source;
 
 import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.defaultModuleResource;
 import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.defaultModuleResourceBuilder;
@@ -18,14 +18,12 @@ import com.seed4j.UnitTest;
 import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
 import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
+import com.seed4j.module.domain.resource.Seed4JHiddenModules;
 import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
 import com.seed4j.module.domain.resource.Seed4JModuleServices;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
-import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSource;
-import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources.SourceContent;
-import com.seed4j.module.infrastructure.secondary.source.Seed4JSourcesVersions;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -36,9 +34,8 @@ import org.junit.jupiter.api.io.TempDir;
 
 @UnitTest
 @ExtendWith(LogsSpyExtension.class)
-class Seed4JModulesResourcesConfigurationTest {
+class Seed4JModuleSourcesResourcesTest {
 
-  private static final Seed4JModulesResourcesConfiguration configuration = new Seed4JModulesResourcesConfiguration();
   private static final NodeLazyPackagesInstaller installer = mock(NodeLazyPackagesInstaller.class);
 
   @Logs
@@ -46,19 +43,18 @@ class Seed4JModulesResourcesConfigurationTest {
 
   @Test
   void shouldGetAllResourcesWithoutHiddenResources() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of(), List.of());
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactlyElementsOf(moduleResourcesCollection());
   }
 
   @Test
   void shouldGetAllResourcesWithoutHiddenAndNestedDependenciesResources() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
-    hiddenResources.setSlugs(List.of("module-a"));
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of("module-a"), List.of());
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleNestedResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleNestedResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactly(defaultModuleResource());
     logs.shouldHave(Level.INFO, "The following modules are hidden: module-a, module-b, module-c.");
@@ -66,10 +62,9 @@ class Seed4JModulesResourcesConfigurationTest {
 
   @Test
   void shouldGetAllResourcesWithoutHiddenAndNestedModuleAndFeatureDependenciesResources() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
-    hiddenResources.setSlugs(List.of("module-a"));
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of("module-a"), List.of());
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleNestedModuleAndFeatureResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleNestedModuleAndFeatureResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactly(defaultModuleResource());
     logs.shouldHave(Level.INFO, "The following modules are hidden: module-a, module-b, module-c, module-d, module-e, module-f.");
@@ -77,11 +72,10 @@ class Seed4JModulesResourcesConfigurationTest {
 
   @Test
   void shouldGetAllResourcesKeepingFeatureDependentOnesWhenOnlySlugIsHidden() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
-    hiddenResources.setSlugs(List.of("module-d"));
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of("module-d"), List.of());
     List<Seed4JModuleResource> expectedResources = expectedResourcesWhenOnlyModuleDIsHidden();
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleNestedFeatureResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleNestedFeatureResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactlyElementsOf(expectedResources);
     logs.shouldHave(Level.INFO, "The following modules are hidden: module-d.");
@@ -89,11 +83,10 @@ class Seed4JModulesResourcesConfigurationTest {
 
   @Test
   void shouldHideFeatureDependentResourcesTransitivelyWhenAllBaseFeatureModulesAreHidden() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
-    hiddenResources.setSlugs(List.of("module-d", "module-e"));
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of("module-d", "module-e"), List.of());
     List<Seed4JModuleResource> expectedResources = expectedResourcesWhenClientCoreIsHidden();
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleNestedFeatureResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleNestedFeatureResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactlyElementsOf(expectedResources);
     logs.shouldHave(Level.INFO, "The following modules are hidden: module-d, module-e, module-f, module-g.");
@@ -101,20 +94,18 @@ class Seed4JModulesResourcesConfigurationTest {
 
   @Test
   void shouldHideResourcesBySlugs() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
-    hiddenResources.setSlugs(List.of("another-module", "yet-another-module"));
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of("another-module", "yet-another-module"), List.of());
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactly(defaultModuleResource());
   }
 
   @Test
   void shouldHideResourcesByTags() {
-    Seed4JHiddenResourcesProperties hiddenResources = new Seed4JHiddenResourcesProperties();
-    hiddenResources.setTags(List.of("tag2", "tag3"));
+    Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of(), List.of("tag2", "tag3"));
 
-    Seed4JModulesResources resources = seed4JModulesResources(hiddenResources, moduleResourcesCollection());
+    Seed4JModulesResources resources = seed4JModulesResources(hiddenModules, moduleResourcesCollection());
 
     assertThat(resources.stream()).usingRecursiveFieldByFieldElementComparator().containsExactly(defaultModuleResource());
   }
@@ -130,7 +121,7 @@ class Seed4JModulesResourcesConfigurationTest {
       )
     );
 
-    Seed4JModulesResources resources = seed4JModulesResources(new Seed4JHiddenResourcesProperties(), sources);
+    Seed4JModulesResources resources = seed4JModulesResources(new Seed4JHiddenModules(List.of(), List.of()), sources);
 
     assertThat(resources.source(defaultModuleResource().slug())).isEqualTo(coreSource.id());
     assertThat(resources.source(new Seed4JModuleSlug("provided-module"))).isEqualTo(extensionSource.id());
@@ -158,7 +149,7 @@ class Seed4JModulesResourcesConfigurationTest {
       )
     );
 
-    seed4JModulesResources(new Seed4JHiddenResourcesProperties(), sources);
+    seed4JModulesResources(new Seed4JHiddenModules(List.of(), List.of()), sources);
 
     assertThat(receivedServices)
       .singleElement()
@@ -169,13 +160,13 @@ class Seed4JModulesResourcesConfigurationTest {
   }
 
   private static Seed4JModulesResources seed4JModulesResources(
-    Seed4JHiddenResourcesProperties hiddenResources,
+    Seed4JHiddenModules hiddenModules,
     Collection<Seed4JModuleResource> modulesResources
   ) {
     Seed4JModuleSources sources = Seed4JModuleSources.of(
       List.of(
         new SourceContent(
-          Seed4JModuleSource.classpath(Seed4JModulesResourcesConfigurationTest.class.getClassLoader()),
+          Seed4JModuleSource.classpath(Seed4JModuleSourcesResourcesTest.class.getClassLoader()),
           modulesResources
             .stream()
             .<Seed4JModuleResourceProvider>map(resource -> _ -> resource)
@@ -185,14 +176,11 @@ class Seed4JModulesResourcesConfigurationTest {
       )
     );
 
-    return seed4JModulesResources(hiddenResources, sources);
+    return seed4JModulesResources(hiddenModules, sources);
   }
 
-  private static Seed4JModulesResources seed4JModulesResources(
-    Seed4JHiddenResourcesProperties hiddenResources,
-    Seed4JModuleSources sources
-  ) {
-    return configuration.seed4JModulesResources(hiddenResources, sources, new Seed4JSourcesVersions(sources), installer);
+  private static Seed4JModulesResources seed4JModulesResources(Seed4JHiddenModules hiddenModules, Seed4JModuleSources sources) {
+    return sources.resources(new Seed4JSourcesVersions(sources), hiddenModules, installer);
   }
 
   private static List<Seed4JModuleResource> expectedResourcesWhenOnlyModuleDIsHidden() {

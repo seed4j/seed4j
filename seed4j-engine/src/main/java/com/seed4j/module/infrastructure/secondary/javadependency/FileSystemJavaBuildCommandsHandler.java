@@ -27,9 +27,7 @@ import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModuleFiles;
 import com.seed4j.module.infrastructure.secondary.javadependency.gradle.GradleCommandHandler;
 import com.seed4j.module.infrastructure.secondary.javadependency.maven.MavenCommandHandler;
 import com.seed4j.shared.error.domain.Assert;
-import org.springframework.stereotype.Service;
 
-@Service
 public class FileSystemJavaBuildCommandsHandler {
 
   private final ProjectJavaBuildToolRepository javaBuildTools;

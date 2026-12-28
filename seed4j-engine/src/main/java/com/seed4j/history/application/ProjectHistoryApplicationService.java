@@ -5,9 +5,7 @@ import com.seed4j.history.domain.ProjectActionsAppender;
 import com.seed4j.history.domain.ProjectHistory;
 import com.seed4j.history.domain.ProjectHistoryRepository;
 import com.seed4j.history.domain.ProjectPath;
-import org.springframework.stereotype.Service;
 
-@Service
 public class ProjectHistoryApplicationService {
 
   private final ProjectHistoryRepository histories;

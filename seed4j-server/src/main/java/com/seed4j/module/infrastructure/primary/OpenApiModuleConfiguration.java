@@ -1,5 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
+import com.seed4j.engine.Seed4JEngine;
 import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.properties.Seed4JPropertyDefaultValue;
 import com.seed4j.module.domain.properties.Seed4JPropertyDescription;
@@ -48,7 +49,9 @@ class OpenApiModuleConfiguration {
   private static final String JSON_MEDIA_TYPE = "application/json";
 
   @Bean
-  OpenApiCustomizer openApiModules(Seed4JModulesResources modules) {
+  OpenApiCustomizer openApiModules(Seed4JEngine engine) {
+    Seed4JModulesResources modules = engine.modules();
+
     return openApi -> {
       openApi
         .schema(MODULE_PROPERTIES_DEFINITION_SCHEMA_NAME, modulePropertyDefinitionSchema())

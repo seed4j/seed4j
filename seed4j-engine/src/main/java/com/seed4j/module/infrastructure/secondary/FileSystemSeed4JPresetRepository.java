@@ -10,12 +10,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Repository;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
-@Repository
 public class FileSystemSeed4JPresetRepository implements Seed4JPresetRepository {
 
   private static final String ROOT_FOLDER = "/";
@@ -24,11 +21,7 @@ public class FileSystemSeed4JPresetRepository implements Seed4JPresetRepository 
   private final ProjectFiles projectFiles;
   private final PresetName presetName;
 
-  public FileSystemSeed4JPresetRepository(
-    ObjectMapper json,
-    ProjectFiles projectFiles,
-    @Value("${seed4j.preset-folder:presets}") String presetFolderName
-  ) {
+  public FileSystemSeed4JPresetRepository(ObjectMapper json, ProjectFiles projectFiles, String presetFolderName) {
     this.json = json;
     this.projectFiles = projectFiles;
     this.presetName = PresetName.from(presetFolderName);

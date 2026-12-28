@@ -23,9 +23,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
-import org.springframework.stereotype.Service;
 
-@Service
 public class FileSystemProjectFiles implements ProjectFiles {
 
   private static final String SLASH = "/";

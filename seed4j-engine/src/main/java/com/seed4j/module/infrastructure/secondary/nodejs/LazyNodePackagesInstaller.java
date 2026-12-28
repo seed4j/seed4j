@@ -15,12 +15,10 @@ import java.util.concurrent.TimeUnit;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 
 /**
  * Launches install of Node.js packages with the specified {@link NodePackageManager} if its command is detected and if an existing lock file is present.
  */
-@Service
 @ExcludeFromGeneratedCodeCoverage(reason = "Hard to test, requires npm/pnpm installed")
 public class LazyNodePackagesInstaller implements NodeLazyPackagesInstaller {
 

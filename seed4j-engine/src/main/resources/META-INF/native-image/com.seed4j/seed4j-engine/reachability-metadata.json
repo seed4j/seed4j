@@ -1,0 +1,240 @@
+{
+  "reflection": [
+    {
+      "type": "com.seed4j.history.infrastructure.secondary.PersistedProjectHistory",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.seed4j.history.infrastructure.secondary.PersistedProjectAction",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.seed4j.history.domain.ProjectHistory",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.seed4j.history.domain.ProjectAction",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.seed4j.module.infrastructure.secondary.PersistedPresets",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.seed4j.module.infrastructure.secondary.PersistedPreset",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "com.electronwill.nightconfig.toml.TomlFormat",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.api.MergeCommand$ConflictStyle",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.api.MergeCommand$FastForwardMode",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.api.MergeCommand$FastForwardMode$Merge",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.diff.DiffAlgorithm$SupportedAlgorithm",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.internal.JGitText",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CommitConfig$CleanupMode",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.util.sha1.SHA1$Sha1Implementation",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$AutoCRLF",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$CheckStat",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$EOL",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$EolStreamType",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$HideDotFiles",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$SymLinks",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$LogRefUpdates",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    },
+    {
+      "type": "org.eclipse.jgit.lib.CoreConfig$TrustStat",
+      "allDeclaredFields": true,
+      "allPublicFields": true,
+      "allDeclaredMethods": true,
+      "allPublicMethods": true,
+      "allDeclaredConstructors": true,
+      "allPublicConstructors": true,
+      "unsafeAllocated": true
+    }
+  ],
+  "resources": [
+    {
+      "glob": "generator/**"
+    },
+    {
+      "glob": "presets"
+    },
+    {
+      "glob": "presets/**"
+    }
+  ],
+  "bundles": [
+    {
+      "name": "org.eclipse.jgit.internal.JGitText"
+    }
+  ]
+}

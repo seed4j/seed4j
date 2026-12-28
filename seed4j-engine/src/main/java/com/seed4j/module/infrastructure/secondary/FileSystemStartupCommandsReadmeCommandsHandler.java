@@ -10,9 +10,7 @@ import com.seed4j.module.domain.replacement.*;
 import com.seed4j.module.domain.startupcommand.Seed4JStartupCommand;
 import com.seed4j.module.domain.startupcommand.Seed4JStartupCommands;
 import com.seed4j.shared.error.domain.Assert;
-import org.springframework.stereotype.Service;
 
-@Service
 public class FileSystemStartupCommandsReadmeCommandsHandler {
 
   private static final Seed4JProjectFilePath README = path("README.md");

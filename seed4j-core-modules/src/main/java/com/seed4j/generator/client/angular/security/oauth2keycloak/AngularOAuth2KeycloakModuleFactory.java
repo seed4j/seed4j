@@ -1,8 +1,8 @@
 package com.seed4j.generator.client.angular.security.oauth2keycloak;
 
 import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.module.domain.replacement.ReplacementCondition.notMatchingRegex;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
 import com.seed4j.module.domain.Indentation;
 import com.seed4j.module.domain.Seed4JModule;

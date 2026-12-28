@@ -1,7 +1,7 @@
 package com.seed4j.generator.client.angular.tailwind;
 
 import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.ANGULAR;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.ANGULAR;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.file.Seed4JDestination;

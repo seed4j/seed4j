@@ -60,10 +60,10 @@ public interface NodeVersions {
    * The version of Node.js.
    */
   default NodePackageVersion nodeVersion() {
-    return get("node", Seed4JNodePackagesVersionSource.COMMON.build());
+    return get("node", NodePackagesVersionSource.COMMON);
   }
 
   default NodePackageVersion packageManagerVersion(NodePackageManager nodePackageManager) {
-    return get(nodePackageManager.packageName(), Seed4JNodePackagesVersionSource.COMMON.build());
+    return get(nodePackageManager.packageName(), NodePackagesVersionSource.COMMON);
   }
 }

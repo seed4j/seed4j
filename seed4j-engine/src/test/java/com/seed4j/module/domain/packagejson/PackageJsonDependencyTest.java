@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.packagejson;
 
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.module.domain.nodejs.TestNodePackagesVersionSource.COMMON;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

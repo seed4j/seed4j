@@ -1,0 +1,121 @@
+package com.seed4j.module.infrastructure.secondary.source;
+
+import com.seed4j.module.domain.ProjectFiles;
+import com.seed4j.module.domain.resource.Seed4JDependenciesVersionsProvider;
+import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
+import com.seed4j.shared.error.domain.Assert;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.ServiceLoader;
+import java.util.stream.Stream;
+
+/**
+ * The module sources, in discovery order, with the providers each one declares.
+ */
+public final class Seed4JModuleSources {
+
+  private final List<SourceContent> sources;
+
+  private Seed4JModuleSources(List<SourceContent> sources) {
+    this.sources = List.copyOf(sources);
+  }
+
+  public static Seed4JModuleSources load(ClassLoader loader) {
+    Assert.notNull("loader", loader);
+
+    Map<Seed4JModuleSourceId, SourceContentBuilder> builders = new LinkedHashMap<>();
+    ServiceLoader.load(Seed4JModuleResourceProvider.class, loader)
+      .stream()
+      .forEach(provider -> builderFor(builders, provider.type()).modules.add(provider.get()));
+    ServiceLoader.load(Seed4JDependenciesVersionsProvider.class, loader)
+      .stream()
+      .forEach(provider -> builderFor(builders, provider.type()).versions.add(provider.get()));
+
+    return new Seed4JModuleSources(builders.values().stream().map(SourceContentBuilder::build).toList());
+  }
+
+  private static SourceContentBuilder builderFor(Map<Seed4JModuleSourceId, SourceContentBuilder> builders, Class<?> providerType) {
+    Seed4JModuleSource source = Seed4JModuleSource.of(providerType);
+
+    return builders.computeIfAbsent(source.id(), id -> new SourceContentBuilder(source));
+  }
+
+  public static Seed4JModuleSources of(List<SourceContent> sources) {
+    Assert.notNull("sources", sources);
+
+    return new Seed4JModuleSources(sources);
+  }
+
+  public List<SourceContent> all() {
+    return sources;
+  }
+
+  /**
+   * The first discovered source: on a test classpath, the folders of the project under test, whose classes come first.
+   */
+  public Seed4JModuleSourceId first() {
+    return sources
+      .stream()
+      .findFirst()
+      .map(content -> content.source().id())
+      .orElse(Seed4JModuleSourceId.UNKNOWN);
+  }
+
+  /**
+   * The sources to read for a module: its own source first, then the others in discovery order.
+   */
+  public List<Seed4JModuleSource> prioritized(Seed4JModuleSourceId own) {
+    Assert.notNull("own", own);
+
+    Stream<Seed4JModuleSource> ownSource = sources
+      .stream()
+      .map(SourceContent::source)
+      .filter(source -> source.id().equals(own));
+    Stream<Seed4JModuleSource> others = sources
+      .stream()
+      .map(SourceContent::source)
+      .filter(source -> !source.id().equals(own));
+
+    return Stream.concat(ownSource, others).toList();
+  }
+
+  /**
+   * The files of a module: read from its source first, then from the other sources, then from the host classpath (the
+   * templates of seed4j-api and seed4j-engine).
+   */
+  public ProjectFiles files(Seed4JModuleSourceId own, ProjectFiles host) {
+    Assert.notNull("host", host);
+
+    return new SourcedProjectFiles(own, prioritized(own), host);
+  }
+
+  public record SourceContent(
+    Seed4JModuleSource source,
+    List<Seed4JModuleResourceProvider> modules,
+    List<Seed4JDependenciesVersionsProvider> versions
+  ) {
+    public SourceContent {
+      Assert.notNull("source", source);
+      modules = List.copyOf(modules);
+      versions = List.copyOf(versions);
+    }
+  }
+
+  private static final class SourceContentBuilder {
+
+    private final Seed4JModuleSource source;
+    private final List<Seed4JModuleResourceProvider> modules = new ArrayList<>();
+    private final List<Seed4JDependenciesVersionsProvider> versions = new ArrayList<>();
+
+    private SourceContentBuilder(Seed4JModuleSource source) {
+      this.source = source;
+    }
+
+    private SourceContent build() {
+      return new SourceContent(source, modules, versions);
+    }
+  }
+}

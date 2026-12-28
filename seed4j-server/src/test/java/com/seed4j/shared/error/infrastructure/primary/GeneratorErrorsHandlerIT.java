@@ -24,9 +24,7 @@ class GeneratorErrorsHandlerIT {
       .andExpect(status().isInternalServerError())
       .andExpect(jsonPath("title").value("Unknown docker image"))
       .andExpect(
-        jsonPath("detail").value(
-          "Image \"unknown-image\" is unknown, forgot to add it to src/main/resources/generator/dependencies/Dockerfile?"
-        )
+        jsonPath("detail").value("Image \"unknown-image\" is unknown, declare it in your dependencies versions files (Dockerfile)")
       )
       .andExpect(jsonPath("key").value("unknown-docker-image"));
   }
@@ -39,7 +37,7 @@ class GeneratorErrorsHandlerIT {
       .andExpect(jsonPath("title").value("Image docker inconnue"))
       .andExpect(
         jsonPath("detail").value(
-          "L'image \"unknown-image\" n'est pas connue, avez-vous oublié de l'ajouter dans src/main/resources/generator/dependencies/Dockerfile ?"
+          "L'image \"unknown-image\" n'est pas connue, déclarez-la dans vos fichiers de versions des dépendances (Dockerfile)"
         )
       )
       .andExpect(jsonPath("key").value("unknown-docker-image"));

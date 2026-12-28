@@ -1,9 +1,9 @@
 package com.seed4j.generator.ci.github.actions;
 
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleBuildFile;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.pomFile;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;

@@ -13,8 +13,8 @@ import static com.seed4j.module.domain.Seed4JModule.scriptCommand;
 import static com.seed4j.module.domain.Seed4JModule.scriptKey;
 import static com.seed4j.module.domain.Seed4JModule.to;
 import static com.seed4j.module.domain.Seed4JModule.toSrcMainResources;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.module.domain.replacement.ReplacementCondition.notMatchingRegex;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.Seed4JProjectFilePath;

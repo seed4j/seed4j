@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class NodePackagesVersionsTest {
 
-  private static final NodePackagesVersionSource COMMON = Seed4JNodePackagesVersionSource.COMMON.build();
-  private static final NodePackagesVersionSource VUE = Seed4JNodePackagesVersionSource.VUE.build();
+  private static final NodePackagesVersionSource COMMON = TestNodePackagesVersionSource.COMMON.build();
+  private static final NodePackagesVersionSource VUE = TestNodePackagesVersionSource.VUE.build();
 
   @Test
   void shouldNotVersionFromUnknownSource() {

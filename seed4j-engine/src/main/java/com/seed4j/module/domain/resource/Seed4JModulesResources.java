@@ -6,7 +6,9 @@ import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.landscape.Seed4JFeatureDependency;
 import com.seed4j.module.domain.landscape.Seed4JModuleDependency;
 import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.shared.error.domain.Assert;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -27,18 +29,54 @@ public class Seed4JModulesResources {
   private static final Logger log = LoggerFactory.getLogger(Seed4JModulesResources.class);
 
   private final Map<Seed4JModuleSlug, Seed4JModuleResource> resources;
+  private final Map<Seed4JModuleSlug, Seed4JModuleSourceId> sources;
 
   public Seed4JModulesResources(Collection<Seed4JModuleResource> modulesResources, Seed4JHiddenModules hiddenModules) {
-    Assert.field("modulesResources", modulesResources).notEmpty().noNullElement();
+    this(Map.of(Seed4JModuleSourceId.UNKNOWN, notNullResources(modulesResources)), hiddenModules);
+  }
+
+  public Seed4JModulesResources(
+    Map<Seed4JModuleSourceId, ? extends Collection<Seed4JModuleResource>> resourcesBySource,
+    Seed4JHiddenModules hiddenModules
+  ) {
+    Assert.notNull("resourcesBySource", resourcesBySource);
     Assert.notNull("seedHiddenModules", hiddenModules);
 
-    assertUniqueSlugs(modulesResources);
+    Collection<Seed4JModuleResource> modulesResources = resourcesBySource.values().stream().flatMap(Collection::stream).toList();
+    Assert.field("modulesResources", modulesResources).notEmpty().noNullElement();
+
+    sources = Collections.unmodifiableMap(sourcesBySlug(resourcesBySource));
 
     resources = Collections.unmodifiableMap(
       removeHiddenModules(modulesResources, hiddenModules).collect(
         Collectors.toMap(Seed4JModuleResource::slug, Function.identity(), (x, y) -> y, LinkedHashMap::new)
       )
     );
+  }
+
+  private static Collection<Seed4JModuleResource> notNullResources(Collection<Seed4JModuleResource> modulesResources) {
+    Assert.notNull("modulesResources", modulesResources);
+
+    return modulesResources;
+  }
+
+  private static Map<Seed4JModuleSlug, Seed4JModuleSourceId> sourcesBySlug(
+    Map<Seed4JModuleSourceId, ? extends Collection<Seed4JModuleResource>> resourcesBySource
+  ) {
+    Map<Seed4JModuleSlug, List<Seed4JModuleSourceId>> declarations = new LinkedHashMap<>();
+    resourcesBySource.forEach((source, resources) ->
+      resources.forEach(resource -> declarations.computeIfAbsent(resource.slug(), _ -> new ArrayList<>()).add(source))
+    );
+
+    declarations.forEach((slug, declaringSources) -> {
+      if (declaringSources.size() > 1) {
+        throw new DuplicatedSlugException(slug, declaringSources);
+      }
+    });
+
+    Map<Seed4JModuleSlug, Seed4JModuleSourceId> sourcesBySlug = new LinkedHashMap<>();
+    declarations.forEach((slug, declaringSources) -> sourcesBySlug.put(slug, declaringSources.getFirst()));
+    return sourcesBySlug;
   }
 
   private Stream<Seed4JModuleResource> removeHiddenModules(
@@ -209,16 +247,6 @@ public class Seed4JModulesResources {
     return slug -> !initialSlugs.contains(slug);
   }
 
-  private void assertUniqueSlugs(Collection<Seed4JModuleResource> modulesResources) {
-    if (duplicatedSlug(modulesResources)) {
-      throw new DuplicatedSlugException();
-    }
-  }
-
-  private boolean duplicatedSlug(Collection<Seed4JModuleResource> modulesResources) {
-    return modulesResources.stream().map(Seed4JModuleResource::slug).collect(Collectors.toSet()).size() != modulesResources.size();
-  }
-
   public Stream<Seed4JModuleResource> stream() {
     return resources.values().stream();
   }
@@ -228,6 +256,15 @@ public class Seed4JModulesResources {
     assertKnownSlug(slug);
 
     return resources.get(slug);
+  }
+
+  /**
+   * The source providing the module, {@link Seed4JModuleSourceId#UNKNOWN} for resources built without source.
+   */
+  public Seed4JModuleSourceId source(Seed4JModuleSlug slug) {
+    assertKnownSlug(slug);
+
+    return sources.getOrDefault(slug, Seed4JModuleSourceId.UNKNOWN);
   }
 
   public Seed4JModule build(Seed4JModuleSlug slug, Seed4JModuleProperties properties) {

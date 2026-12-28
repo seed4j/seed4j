@@ -18,4 +18,11 @@ class Seed4JModuleOrganizationTest {
     assertThat(organization.feature()).isEmpty();
     assertThat(organization.dependencies()).containsExactly(new Seed4JModuleDependency(new Seed4JModuleSlug("spring-boot")));
   }
+
+  @Test
+  void shouldDependOnModuleBySlug() {
+    Seed4JModuleOrganization organization = Seed4JModuleOrganization.builder().addDependency("spring-boot").build();
+
+    assertThat(organization.dependencies()).containsExactly(new Seed4JModuleDependency(new Seed4JModuleSlug("spring-boot")));
+  }
 }

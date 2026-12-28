@@ -13,6 +13,7 @@ import com.seed4j.module.domain.packagejson.Seed4JModulePackageJson;
 import com.seed4j.module.domain.postaction.Seed4JModulePostActions;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.replacement.ContentReplacers;
+import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.domain.standalonedocker.Seed4JModuleDockerComposeFile;
 import com.seed4j.module.domain.startupcommand.Seed4JStartupCommands;
 import com.seed4j.shared.error.domain.Assert;
@@ -22,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 @SuppressWarnings("java:S6539")
 public final class Seed4JModuleChanges {
 
+  private final Seed4JModuleSourceId source;
   private final Seed4JModuleContext context;
   private final Seed4JProjectFolder projectFolder;
   private final Indentation indentation;
@@ -44,6 +46,7 @@ public final class Seed4JModuleChanges {
   private final Seed4JModuleDockerComposeFile dockerComposeFile;
 
   private Seed4JModuleChanges(Seed4JModuleChangesBuilder builder) {
+    Assert.notNull("source", builder.source);
     Assert.notNull("context", builder.context);
     Assert.notNull("projectFolder", builder.projectFolder);
     Assert.notNull("indentation", builder.indentation);
@@ -65,6 +68,7 @@ public final class Seed4JModuleChanges {
     Assert.notNull("gitIgnore", builder.gitIgnore);
     Assert.notNull("dockerComposeFile", builder.dockerComposeFile);
 
+    source = builder.source;
     context = builder.context;
     projectFolder = builder.projectFolder;
     indentation = builder.indentation;
@@ -87,8 +91,12 @@ public final class Seed4JModuleChanges {
     dockerComposeFile = builder.dockerComposeFile;
   }
 
-  public static Seed4JModuleChangesContextBuilder builder() {
+  public static Seed4JModuleChangesSourceBuilder builder() {
     return new Seed4JModuleChangesBuilder();
+  }
+
+  public Seed4JModuleSourceId source() {
+    return source;
   }
 
   public Seed4JModuleContext context() {
@@ -174,6 +182,7 @@ public final class Seed4JModuleChanges {
 
   private static final class Seed4JModuleChangesBuilder
     implements
+      Seed4JModuleChangesSourceBuilder,
       Seed4JModuleChangesContextBuilder,
       Seed4JModuleChangesProjectFolderBuilder,
       Seed4JModuleChangesIndentationBuilder,
@@ -195,6 +204,7 @@ public final class Seed4JModuleChanges {
       Seed4JModuleChangesDockerComposeFileBuilder
   {
 
+    private @Nullable Seed4JModuleSourceId source;
     private @Nullable Seed4JModuleContext context;
     private @Nullable Seed4JProjectFolder projectFolder;
     private @Nullable Seed4JTemplatedFiles filesToAdd;
@@ -215,6 +225,13 @@ public final class Seed4JModuleChanges {
     private @Nullable SpringFactories springFactories;
     private @Nullable Seed4JModuleGitIgnore gitIgnore;
     private @Nullable Seed4JModuleDockerComposeFile dockerComposeFile;
+
+    @Override
+    public Seed4JModuleChangesContextBuilder source(Seed4JModuleSourceId source) {
+      this.source = source;
+
+      return this;
+    }
 
     @Override
     public Seed4JModuleChangesProjectFolderBuilder context(Seed4JModuleContext context) {
@@ -357,6 +374,10 @@ public final class Seed4JModuleChanges {
 
       return this;
     }
+  }
+
+  public interface Seed4JModuleChangesSourceBuilder {
+    Seed4JModuleChangesContextBuilder source(Seed4JModuleSourceId source);
   }
 
   public interface Seed4JModuleChangesContextBuilder {

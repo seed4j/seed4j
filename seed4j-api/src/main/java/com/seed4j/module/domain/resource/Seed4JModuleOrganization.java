@@ -70,6 +70,16 @@ public final class Seed4JModuleOrganization {
       return addDependency(module.build());
     }
 
+    /**
+     * Depends on a module by its slug, for example a module of another extension or of seed4j-core-modules.
+     *
+     * @param moduleSlug
+     *          slug of the module this module depends on
+     */
+    public Seed4JModuleOrganizationBuilder addDependency(String moduleSlug) {
+      return addDependency(new Seed4JModuleSlug(moduleSlug));
+    }
+
     private Seed4JModuleOrganizationBuilder addDependency(Seed4JModuleSlug module) {
       dependencies.add(new Seed4JModuleDependency(module));
 

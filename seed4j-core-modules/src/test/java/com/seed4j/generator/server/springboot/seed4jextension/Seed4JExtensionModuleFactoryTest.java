@@ -77,6 +77,8 @@ class Seed4JExtensionModuleFactoryTest {
               </dependency>
           """
         )
+        .containing("<artifactId>auto-service-annotations</artifactId>")
+        .containing("<artifactId>auto-service</artifactId>")
         .containing(
           """
               <dependency>
@@ -140,14 +142,19 @@ class Seed4JExtensionModuleFactoryTest {
         "src/main/java/com/seed4j/growth/shared/dependencies",
         "package-info.java",
         "domain/MyAppNodePackagesVersionSource.java",
-        "infrastructure/secondary/MyAppNodePackagesVersionsReader.java",
-        "infrastructure/secondary/MyAppMavenDependenciesReader.java"
+        "infrastructure/secondary/MyAppDependenciesVersions.java"
       )
-      .hasPrefixedFiles(
-        "src/test/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary",
-        "MyAppNodePackagesVersionsReaderTest.java",
-        "MyAppMavenDependenciesReaderTest.java"
+      .doNotHaveFiles(
+        "src/main/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppNodePackagesVersionsReader.java",
+        "src/main/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppMavenDependenciesReader.java"
       )
+      .hasFile("src/main/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppDependenciesVersions.java")
+        .containing("@AutoService(Seed4JDependenciesVersionsProvider.class)")
+        .containing("DEPENDENCIES = \"/generator/my-app-dependencies/\"")
+        .containing(".maven(DEPENDENCIES + \"pom.xml\")")
+        .containing(".npm(MY_APP, DEPENDENCIES + \"my-app/package.json\")")
+        .and()
+      .hasFiles("src/test/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppDependenciesVersionsTest.java")
       .hasFile("src/main/java/com/seed4j/growth/shared/dependencies/domain/MyAppNodePackagesVersionSource.java")
         .containing(
         """

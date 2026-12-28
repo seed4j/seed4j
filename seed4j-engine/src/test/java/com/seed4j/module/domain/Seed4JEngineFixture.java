@@ -36,8 +36,8 @@ import static com.seed4j.module.domain.Seed4JModule.to;
 import static com.seed4j.module.domain.Seed4JModule.versionSlug;
 import static com.seed4j.module.domain.Seed4JModulesFixture.propertiesBuilder;
 import static com.seed4j.module.domain.Seed4JModulesFixture.testModuleProperties;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.ANGULAR;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.module.domain.nodejs.TestNodePackagesVersionSource.ANGULAR;
+import static com.seed4j.module.domain.nodejs.TestNodePackagesVersionSource.COMMON;
 
 import com.seed4j.module.domain.buildproperties.BuildProperty;
 import com.seed4j.module.domain.buildproperties.PropertyKey;

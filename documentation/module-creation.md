@@ -99,16 +99,16 @@ And this is it for this part of the documentation... Of course, you can do a lot
 
 - **Docker versions**
   - You can add the docker images required for your module in the `seed4j-core-modules/src/main/resources/generator/dependencies/Dockerfile`
-  - These dependencies are resolved using the [FileSystemDockerImagesReader](../seed4j-engine/src/main/java/com/seed4j/module/infrastructure/secondary/docker/FileSystemDockerImagesReader.java), an implementation of the `DockerImagesReader` bean to read from a local file.
 
 - **Java versions**
   - You can add the java dependencies required for your module in the `seed4j-core-modules/src/main/resources/generator/dependencies/pom.xml`
-  - These dependencies are resolved using [FileSystemMavenDependenciesReader](../seed4j-engine/src/main/java/com/seed4j/module/infrastructure/secondary/javadependency/FileSystemMavenDependenciesReader.java), an implementation of the `JavaDependenciesReader` bean to read from a local file.
 
 - **NPM versions**
   - Common npm dependencies can be added in the `seed4j-core-modules/src/main/resources/generator/dependencies/common/package.json`
   - Framework specific npm dependencies can be added in the `package.json` of the respective framework folders. For e.g.: `seed4j-core-modules/src/main/resources/generator/dependencies/react/package.json`
-  - These dependencies are resolved using [FileSystemNodePackagesVersionReader](../seed4j-engine/src/main/java/com/seed4j/module/infrastructure/secondary/nodejs/FileSystemNodePackagesVersionReader.java), an implementation of the `NodePackagesVersionsReader` bean to read from a local file.
+  - A new framework folder is a new `Seed4JNodePackagesVersionSource` value (`com.seed4j.shared.dependencies`).
+
+These files are declared by [Seed4JCoreDependenciesVersions](../seed4j-core-modules/src/main/java/com/seed4j/shared/dependencies/Seed4JCoreDependenciesVersions.java), a `Seed4JDependenciesVersionsProvider` discovered by the engine with `ServiceLoader`. An extension declares its own files the same way: for its modules, its versions are used first, then the versions of seed4j-core-modules.
 
 ## Creating Seed4JModuleResource
 

@@ -34,6 +34,17 @@ public class MyCliApp {
 
 The application needs at least one module: the official modules, or an extension.
 
+## Module sources
+
+The engine finds the modules with `ServiceLoader`: each jar of the classpath declaring a `Seed4JModuleResourceProvider`
+or a `Seed4JDependenciesVersionsProvider` (seed4j-core-modules, an extension) is a module source. Both are declared with
+`@AutoService`. The folders of the classpath (the project under development: its main and test classes and resources,
+in one or several folders depending on the build tool) together make one source.
+
+A module uses the versions and the templates of its own source first, then those of the other sources: an extension can
+use another version than seed4j-core-modules for its own modules, without changing the modules of seed4j-core-modules.
+A slug provided by two sources stops the engine.
+
 ## Apply modules
 
 Inject `Seed4JModulesApplicationService`:

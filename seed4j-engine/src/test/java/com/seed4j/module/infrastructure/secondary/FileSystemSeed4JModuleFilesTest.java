@@ -22,6 +22,7 @@ import com.seed4j.module.domain.file.Seed4JTemplatedFile;
 import com.seed4j.module.domain.file.Seed4JTemplatedFiles;
 import com.seed4j.module.domain.file.TemplateRenderer;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import com.seed4j.shared.error.domain.Assert;
 import com.seed4j.shared.error.domain.GeneratorException;
 import java.io.IOException;
@@ -37,6 +38,7 @@ class FileSystemSeed4JModuleFilesTest {
 
   private static final FileSystemSeed4JModuleFiles files = new FileSystemSeed4JModuleFiles(
     new FileSystemProjectFiles(),
+    Seed4JModuleSources.of(List.of()),
     TemplateRenderer.NOOP
   );
 

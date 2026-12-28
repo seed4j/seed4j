@@ -119,38 +119,40 @@ You can now run `CucumberTest` and ensure that it is failing as expected:
 }
 ```
 
-To be used by Seed4J, the `Seed4JModuleResource` needs to be a Spring bean so, let's create a configuration in `{{packageName}}.my_module.infrastructure.primary`:
+To be used by Seed4J, the `Seed4JModuleResource` is returned by a `Seed4JModuleResourceProvider`, discovered with the
+Java `ServiceLoader`: let's create it in the `{{packageName}}.my_module` package, next to the factory:
 
 ```java
-import static {{packageName}}.slug.domain.MyAppModuleSlug.*;
+import static {{packageName}}.shared.slug.domain.MyAppModuleSlug.*;
 
-import {{packageName}}.my_module.application.MyModuleApplicationService;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import com.google.auto.service.AutoService;
 import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
 import com.seed4j.module.domain.resource.Seed4JModuleResource;
+import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
+import com.seed4j.module.domain.resource.Seed4JModuleServices;
 
-@Configuration
-class MyModuleModuleConfiguration {
+@AutoService(Seed4JModuleResourceProvider.class)
+public class MyModuleResource implements Seed4JModuleResourceProvider {
 
-  @Bean
-  Seed4JModuleResource myModule(MyModuleApplicationService myModules) {
-    return Seed4JModuleResource
-      .builder()
+  @Override
+  public Seed4JModuleResource get(Seed4JModuleServices services) {
+    return Seed4JModuleResource.builder()
       .slug(MY_MODULE)
       .propertiesDefinition(Seed4JModulePropertiesDefinition.builder().addBasePackage().build())
       .apiDoc("Group", "This is my module")
       .standalone()
       .tags("server")
-      .factory(myModules::buildModule);
+      .factory(new MyModuleFactory()::buildModule);
   }
 }
 
 ```
 
-In fact, you don't really have choices here, the `Seed4JModuleResource.builder()` is fluent and will only let you go to the next possible step. The most confusing one may be the last one `.factory(myModules::buildModule)` which is, in fact, a method called to build the module.
+In fact, you don't really have choices here, the `Seed4JModuleResource.builder()` is fluent and will only let you go to the next possible step. The most confusing one may be the last one `.factory(...)` which is, in fact, a method called to build the module. When your factory needs the dependencies versions (Docker images, npm packages), give it the `services`: they resolve the versions declared by this extension first.
 
-You'll need to create the MyAppModuleSlug.MY_MODULE enum, which was mentioned earlier. Let's create it in the `{{packageName}}.slug.domain` package:
+The provider must be a public class with a public constructor without arguments: `@AutoService` declares it in `META-INF/services` at compile time.
+
+You'll need to create the MyAppModuleSlug.MY_MODULE enum, which was mentioned earlier. It already exists in the `{{packageName}}.shared.slug.domain` package:
 
 ```java
 import java.util.Map;
@@ -184,25 +186,6 @@ public enum MyAppModuleSlug implements Seed4JModuleSlugFactory {
 
 ```
 
-For this to work, we'll need to add a simple orchestration class in `{{packageName}}.my_module.application`:
-
-```java
-@Service
-public class MyModuleApplicationService {
-
-  private final MyModuleFactory factory;
-
-  public MyModuleApplicationService() {
-    factory = new MyModuleFactory();
-  }
-
-  public Seed4JModule buildModule(Seed4JModuleProperties properties) {
-    return factory.buildModule(properties);
-  }
-}
-
-```
-
 In your `Seed4JModuleResource` you can define additional properties and an organization to display your module in the landscape (replacing `.standalone()`). Here again, you have a lot of examples to rely on.
 
 ## Hide modules
@@ -212,80 +195,17 @@ You can hide modules from your custom instance in project configuration with:
 - `seed4j.hidden-resources.slugs`: To disable including its dependencies by slugs
 - `seed4j.hidden-resources.tags`: To disable by tags
 
-## Docker versions
+## Dependencies versions
 
-To define custom docker versions you'll need to define a `DockerImagesReader` spring bean, example:
+The versions used by the modules of this extension are read from files declared by
+`{{packageName}}.shared.dependencies.infrastructure.secondary.*DependenciesVersions`, a
+`Seed4JDependenciesVersionsProvider`:
 
-```java
-@Repository
-class MyDockerImagesReader implements DockerImagesReader {
+- Java versions: `src/main/resources/generator/*-dependencies/pom.xml`;
+- npm versions: `src/main/resources/generator/*-dependencies/*/package.json`, used with the
+  `*NodePackagesVersionSource` of `{{packageName}}.shared.dependencies.domain`;
+- Docker images: add a Dockerfile and declare it with `.docker(...)`.
 
-  @Override
-  public DockerImageVersions get() {
-    return new DockerImageVersions(List.of(new DockerImageVersion("tomcat", "1.2.3")));
-  }
-}
-
-```
-
-Of course you can add any version resolution logic you want in the implementation. You can have a look at [FileSystemDockerImagesReader](https://github.com/seed4j/seed4j/blob/main/src/main/java/com/seed4j/module/infrastructure/secondary/docker/FileSystemDockerImagesReader.java) for an implementation reading from a local file (managed by dependabot).
-
-## Java versions
-
-To define custom java dependencies versions you'll need to define a `JavaDependenciesReader` spring bean, example:
-
-```java
-@Repository
-class MyJavaDependenciesReader implements JavaDependenciesReader {
-
-  @Override
-  public JavaDependenciesVersions get() {
-    return new JavaDependenciesVersions(List.of(new JavaDependencyVersion("json-web-token", "1.2.3")));
-  }
-}
-
-```
-
-Of course you can add any version resolution logic you want in the implementation. You can have a look at [FileSystemMavenDependenciesReader](https://github.com/seed4j/seed4j/blob/main/src/main/java/com/seed4j/module/infrastructure/secondary/javadependency/FileSystemMavenDependenciesReader.java) for an implementation reading from a local file (managed by dependabot).
-
-You can add it in your tests using
-
-```java
-TestSeed4JModules.register(myReader);
-```
-
-And remove it using
-
-```java
-TestSeed4JModules.unregisterReaders();
-```
-
-## Npm versions
-
-To define custom npm dependencies you'll need to define a `NpmVersionsReader` spring bean, example:
-
-```java
-@Repository
-class MyNpmVersionsReader implements NpmVersionsReader {
-
-  @Override
-  public NpmPackagesVersions get() {
-    return NpmPackagesVersions.builder().put(NpmVersionSource.COMMON, packages(new NpmPackage("vue", "1.2.7"))).build();
-  }
-}
-
-```
-
-Of course you can add any version resolution logic you want in the implementation. You can have a look at [FileSystemNpmVersionReader](https://github.com/seed4j/seed4j/blob/main/src/main/java/com/seed4j/module/infrastructure/secondary/npm/FileSystemNpmVersionReader.java) for an implementation reading from a local file (managed by dependabot).
-
-You can add it in your tests using
-
-```java
-TestSeed4JModules.register(myReader);
-```
-
-And remove it using
-
-```java
-TestSeed4JModules.unregisterReaders();
-```
+Those files are managed by Renovate or Dependabot like any other build file. For a module of this extension, a version
+declared by this extension is used first, then the versions of seed4j-core-modules: you only declare the versions
+you add or want to override. The same files are used by your tests (`assertThatModule(...)`) and by the application.

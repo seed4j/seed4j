@@ -17,7 +17,7 @@ class UnknownJavaVersionSlugException extends GeneratorException {
     return new StringBuilder()
       .append("Can't find property ")
       .append(slug.propertyName())
-      .append(", forgot to add it in \"src/main/resources/generator/dependencies/pom.xml\"?")
+      .append(", declare it in your dependencies versions files (Maven pom.xml or Gradle versions catalog)")
       .toString();
   }
 }

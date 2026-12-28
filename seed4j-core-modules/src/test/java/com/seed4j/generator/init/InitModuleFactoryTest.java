@@ -2,10 +2,10 @@ package com.seed4j.generator.init;
 
 import static com.seed4j.module.domain.nodejs.NodePackageManager.NPM;
 import static com.seed4j.module.domain.nodejs.NodePackageManager.PNPM;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModule;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeDependency;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeScript;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;

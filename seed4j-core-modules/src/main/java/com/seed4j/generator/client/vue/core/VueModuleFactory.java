@@ -4,8 +4,8 @@ import static com.seed4j.generator.typescript.common.domain.EslintShortcuts.esli
 import static com.seed4j.generator.typescript.common.domain.TsConfigShortcuts.tsConfigCompilerOption;
 import static com.seed4j.generator.typescript.common.domain.VitestShortcuts.vitestCoverageExclusion;
 import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON;
-import static com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.VUE;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.VUE;
 
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.file.Seed4JDestination;

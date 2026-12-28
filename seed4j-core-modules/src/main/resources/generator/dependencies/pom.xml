@@ -27,6 +27,7 @@
     <reflections.version>0.10.2</reflections.version>
     <json-web-token.version>0.13.0</json-web-token.version>
     <commons-lang3.version>3.22.0</commons-lang3.version>
+    <auto-service.version>1.1.1</auto-service.version>
     <ehcache.version>3.12.0</ehcache.version>
     <thymeleaf-layout-dialect.version>4.0.1</thymeleaf-layout-dialect.version>
     <htmx-webjars.version>4.0.2</htmx-webjars.version>
@@ -361,6 +362,11 @@
         <artifactId>cassandra-unit</artifactId>
         <version>${cassandraunit.version}</version>
         <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.google.auto.service</groupId>
+        <artifactId>auto-service</artifactId>
+        <version>${auto-service.version}</version>
       </dependency>
       <dependency>
         <groupId>com.approvaltests</groupId>

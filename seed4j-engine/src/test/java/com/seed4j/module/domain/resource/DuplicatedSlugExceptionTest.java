@@ -25,4 +25,14 @@ class DuplicatedSlugExceptionTest {
     assertThat(exception.key()).isEqualTo(ResourceErrorKey.DUPLICATED_SLUG);
     assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
   }
+
+  @Test
+  void shouldNameSourceOnceForDuplicateInsideSource() {
+    DuplicatedSlugException exception = new DuplicatedSlugException(
+      new Seed4JModuleSlug("dummy"),
+      List.of(Seed4JModuleSourceId.UNKNOWN, Seed4JModuleSourceId.UNKNOWN)
+    );
+
+    assertThat(exception.getMessage()).isEqualTo("Module dummy is provided several times by source unknown, ensure that slugs are unique");
+  }
 }

@@ -7,6 +7,7 @@ import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.shared.error.domain.Assert;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,20 +38,30 @@ class SourcedProjectFiles implements ProjectFiles {
   public byte[] readBytes(String path) {
     Assert.notBlank("path", path);
 
+    for (Seed4JModuleSource source : sources) {
+      Optional<byte[]> content = source.read(path);
+      if (content.isPresent()) {
+        warnAmbiguous(path, source);
+
+        return content.orElseThrow();
+      }
+    }
+
+    return host.readBytes(path);
+  }
+
+  private void warnAmbiguous(String path, Seed4JModuleSource used) {
+    if (used.id().equals(own)) {
+      return;
+    }
+
     List<Seed4JModuleSource> containing = sources
       .stream()
-      .filter(source -> source.contains(path))
+      .filter(source -> source == used || source.contains(path))
       .toList();
-    if (containing.isEmpty()) {
-      return host.readBytes(path);
+    if (containing.size() > 1) {
+      log.warn("{} found in several sources, using {}: {}", path, used, names(containing));
     }
-
-    Seed4JModuleSource first = containing.getFirst();
-    if (!first.id().equals(own) && containing.size() > 1) {
-      log.warn("{} found in several sources, using {}: {}", path, first, names(containing));
-    }
-
-    return first.read(path).orElseThrow();
   }
 
   private static String names(List<Seed4JModuleSource> sources) {

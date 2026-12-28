@@ -39,4 +39,17 @@ class Seed4JModuleSourcesTest {
     assertThat(sources.prioritized(sourceB.id())).containsExactly(sourceB, sourceA, sourceC);
     assertThat(sources.prioritized(Seed4JModuleSourceId.UNKNOWN)).containsExactly(sourceA, sourceB, sourceC);
   }
+
+  @Test
+  void shouldGiveFirstDiscoveredSource(@TempDir Path a, @TempDir Path b) {
+    Seed4JModuleSource sourceA = sourceWith(a);
+    Seed4JModuleSources sources = Seed4JModuleSources.of(List.of(content(sourceA), content(sourceWith(b))));
+
+    assertThat(sources.first()).isEqualTo(sourceA.id());
+  }
+
+  @Test
+  void shouldGiveUnknownFirstSourceWithoutSource() {
+    assertThat(Seed4JModuleSources.of(List.of()).first()).isEqualTo(Seed4JModuleSourceId.UNKNOWN);
+  }
 }

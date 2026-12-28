@@ -24,8 +24,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Applies a module in tests with the module sources of the test classpath: the module under test, seed4j-core-modules
- * and the other extensions it depends on, with their dependencies versions files.
+ * Applies a module in tests with the module sources of the test classpath: the module under test (the first source,
+ * its classes come first on the classpath), seed4j-core-modules and the other extensions it depends on, with their
+ * dependencies versions files.
  */
 public final class TestSeed4JModules {
 
@@ -36,7 +37,7 @@ public final class TestSeed4JModules {
   private TestSeed4JModules() {}
 
   static void apply(Seed4JModule module) {
-    apply(module, CLASSPATH_SOURCES, CLASSPATH_VERSIONS, Seed4JModuleSourceId.UNKNOWN);
+    apply(module, CLASSPATH_SOURCES, CLASSPATH_VERSIONS, CLASSPATH_SOURCES.first());
   }
 
   private static void apply(Seed4JModule module, Seed4JModuleSources sources, Seed4JSourcesVersions versions, Seed4JModuleSourceId source) {

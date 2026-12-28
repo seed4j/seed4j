@@ -54,6 +54,17 @@ public final class Seed4JModuleSources {
   }
 
   /**
+   * The first discovered source: on a test classpath, the project under test, whose classes come first.
+   */
+  public Seed4JModuleSourceId first() {
+    return sources
+      .stream()
+      .findFirst()
+      .map(content -> content.source().id())
+      .orElse(Seed4JModuleSourceId.UNKNOWN);
+  }
+
+  /**
    * The sources to read for a module: its own source first, then the others in discovery order.
    */
   public List<Seed4JModuleSource> prioritized(Seed4JModuleSourceId own) {

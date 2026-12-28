@@ -32,7 +32,7 @@ public final class TestSeed4JModules {
   private TestSeed4JModules() {}
 
   static void apply(Seed4JModule module) {
-    apply(module, CLASSPATH_SOURCES, CLASSPATH_VERSIONS, Seed4JModuleSourceId.UNKNOWN);
+    apply(module, CLASSPATH_SOURCES, CLASSPATH_VERSIONS, CLASSPATH_SOURCES.first());
   }
 
   static void apply(Seed4JModule module, Seed4JModuleSources sources, Seed4JModuleSourceId source) {

@@ -17,11 +17,11 @@ import org.junit.jupiter.api.io.TempDir;
 class Seed4JModuleSourcesTest {
 
   @Test
-  void shouldGroupProvidersBySourceRoot() {
+  void shouldGroupProvidersOfClasspathFoldersInOneSource() {
     Seed4JModuleSources sources = Seed4JModuleSources.load(getClass().getClassLoader());
 
     assertThat(sources.all())
-      .filteredOn(content -> content.source().id().value().endsWith("/test-classes/"))
+      .filteredOn(content -> content.source().id().equals(new Seed4JModuleSourceId("folders")))
       .singleElement()
       .satisfies(content -> {
         assertThat(content.modules()).hasAtLeastOneElementOfType(TestModuleResourceProvider.class);

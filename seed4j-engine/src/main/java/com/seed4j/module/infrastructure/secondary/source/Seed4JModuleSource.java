@@ -14,7 +14,13 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.security.CodeSource;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -23,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 public final class Seed4JModuleSource {
 
   private static final Seed4JModuleSourceId CLASSPATH_ID = new Seed4JModuleSourceId("classpath");
+  private static final Seed4JModuleSourceId FOLDERS_ID = new Seed4JModuleSourceId("folders");
   private static final String NATIVE_IMAGE_PROPERTY = "org.graalvm.nativeimage.imagecode";
   private static final String SLASH = "/";
   private static final String HEX_DIGITS = "0123456789ABCDEF";
@@ -30,10 +37,12 @@ public final class Seed4JModuleSource {
   private static final String KEPT_IN_URI_PATH = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~/";
 
   private final Seed4JModuleSourceId id;
+  private final String description;
   private final ResourceOpener opener;
 
-  private Seed4JModuleSource(Seed4JModuleSourceId id, ResourceOpener opener) {
+  private Seed4JModuleSource(Seed4JModuleSourceId id, String description, ResourceOpener opener) {
     this.id = id;
+    this.description = description;
     this.opener = opener;
   }
 
@@ -44,8 +53,9 @@ public final class Seed4JModuleSource {
   }
 
   /**
-   * The source of the given provider type: the root of its code source, or the classpath in a native image (its code
-   * source is the executable) or when it has no location.
+   * The source of the given provider type: the root of its jar, the folders of the classpath when it comes from a folder
+   * (the project under development, whose classes and resources can be in several folders), or the classpath in a native
+   * image (its code source is the executable) or when it has no location.
    */
   public static Seed4JModuleSource of(Class<?> providerType) {
     return of(providerType, System.getProperty(NATIVE_IMAGE_PROPERTY));
@@ -59,7 +69,53 @@ public final class Seed4JModuleSource {
       return classpath(classLoaderOf(providerType));
     }
 
-    return rooted(codeSource.getLocation());
+    URL location = codeSource.getLocation();
+    if (isFolder(location)) {
+      return folders(classLoaderOf(providerType), location);
+    }
+
+    return rooted(location);
+  }
+
+  /**
+   * One source made of the folders of the class loader and of the provider folder: classes and resources of the project
+   * under development (main and test, or the split classes and resources folders of Gradle).
+   */
+  static Seed4JModuleSource folders(ClassLoader loader, URL providerFolder) {
+    Set<URI> roots = new LinkedHashSet<>();
+    roots.add(normalize(providerFolder));
+    classpathFolders(loader).forEach(folder -> roots.add(normalize(folder)));
+
+    String description = roots
+      .stream()
+      .map(URI::toString)
+      .collect(Collectors.joining(", ", FOLDERS_ID + " (", ")"));
+    return new Seed4JModuleSource(FOLDERS_ID, description, relativePath -> openFirst(roots, relativePath));
+  }
+
+  @ExcludeFromGeneratedCodeCoverage(reason = "The error handling is an hard to test implementation detail")
+  private static List<URL> classpathFolders(ClassLoader loader) {
+    try {
+      return Collections.list(loader.getResources(""));
+    } catch (IOException e) {
+      throw GeneratorException.technicalError("Error listing the classpath folders: " + e.getMessage(), e);
+    }
+  }
+
+  private static @Nullable InputStream openFirst(Collection<URI> roots, String relativePath) throws IOException {
+    for (URI root : roots) {
+      try {
+        return toUrl(root, relativePath).openStream();
+      } catch (FileNotFoundException e) {
+        // not in this folder, try the next one
+      }
+    }
+
+    return null;
+  }
+
+  private static boolean isFolder(URL location) {
+    return "file".equals(location.getProtocol()) && location.toString().endsWith(SLASH);
   }
 
   private static ClassLoader classLoaderOf(Class<?> providerType) {
@@ -75,7 +131,7 @@ public final class Seed4JModuleSource {
     Assert.notNull("root", root);
 
     URI normalized = normalize(root);
-    return new Seed4JModuleSource(new Seed4JModuleSourceId(normalized.toString()), relativePath ->
+    return new Seed4JModuleSource(new Seed4JModuleSourceId(normalized.toString()), normalized.toString(), relativePath ->
       toUrl(normalized, relativePath).openStream()
     );
   }
@@ -87,7 +143,7 @@ public final class Seed4JModuleSource {
       return URI.create(location);
     }
 
-    if ("file".equals(root.getProtocol()) && location.endsWith(SLASH)) {
+    if (isFolder(root)) {
       return URI.create(location);
     }
 
@@ -97,7 +153,7 @@ public final class Seed4JModuleSource {
   public static Seed4JModuleSource classpath(ClassLoader classLoader) {
     Assert.notNull("classLoader", classLoader);
 
-    return new Seed4JModuleSource(CLASSPATH_ID, classLoader::getResourceAsStream);
+    return new Seed4JModuleSource(CLASSPATH_ID, CLASSPATH_ID.value(), classLoader::getResourceAsStream);
   }
 
   public Seed4JModuleSourceId id() {
@@ -165,6 +221,6 @@ public final class Seed4JModuleSource {
 
   @Override
   public String toString() {
-    return id.toString();
+    return description;
   }
 }

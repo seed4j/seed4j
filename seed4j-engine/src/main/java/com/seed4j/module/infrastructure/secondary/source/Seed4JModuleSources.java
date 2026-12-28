@@ -54,7 +54,7 @@ public final class Seed4JModuleSources {
   }
 
   /**
-   * The first discovered source: on a test classpath, the project under test, whose classes come first.
+   * The first discovered source: on a test classpath, the folders of the project under test, whose classes come first.
    */
   public Seed4JModuleSourceId first() {
     return sources

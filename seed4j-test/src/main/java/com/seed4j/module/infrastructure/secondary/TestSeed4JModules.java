@@ -24,8 +24,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Applies a module in tests with the module sources of the test classpath: the module under test (the first source,
- * its classes come first on the classpath), seed4j-core-modules and the other extensions it depends on, with their
+ * Applies a module in tests with the module sources of the test classpath: the project under test (the folders of the
+ * classpath, its classes come first), seed4j-core-modules and the other extensions it depends on, with their
  * dependencies versions files.
  */
 public final class TestSeed4JModules {

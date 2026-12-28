@@ -13,6 +13,7 @@ import java.io.OutputStream;
 import java.net.JarURLConnection;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.net.URLConnection;
 import java.net.URLStreamHandler;
 import java.nio.file.Files;
@@ -111,8 +112,47 @@ class Seed4JModuleSourceTest {
   }
 
   @Test
-  void shouldIdentifySourceByProviderRoot() {
-    assertThat(Seed4JModuleSource.of(Seed4JModuleSourceTest.class).id().value()).endsWith("/test-classes/");
+  void shouldGroupClasspathFoldersInOneSource() {
+    Seed4JModuleSource source = Seed4JModuleSource.of(Seed4JModuleSourceTest.class);
+
+    assertThat(source.id()).isEqualTo(new Seed4JModuleSourceId("folders"));
+    assertThat(source.toString()).startsWith("folders (").contains("/test-classes/").contains("/classes/");
+    assertThat(source.read("/generator/dependencies/pom.xml")).as("test resource").isPresent();
+    assertThat(source.read("/generator/buildtool/gradle/buildSrc/settings.gradle.kts.mustache")).as("main resource").isPresent();
+  }
+
+  @Test
+  void shouldIdentifyJarSourceByJarRoot() {
+    Seed4JModuleSource source = Seed4JModuleSource.of(Test.class);
+
+    assertThat(source.id().value()).startsWith("jar:file:").contains("junit-jupiter-api").endsWith("!/");
+    assertThat(source).hasToString(source.id().value());
+  }
+
+  @Test
+  void shouldReadResourcesFolderSplitFromClassesFolder(@TempDir Path classes, @TempDir Path resources) throws IOException {
+    write(resources.resolve("generator/a.txt"), "resources");
+
+    try (URLClassLoader loader = new URLClassLoader(new URL[] { classes.toUri().toURL(), resources.toUri().toURL() }, null)) {
+      Seed4JModuleSource source = Seed4JModuleSource.folders(loader, classes.toUri().toURL());
+
+      assertThat(source.id()).isEqualTo(new Seed4JModuleSourceId("folders"));
+      assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content ->
+        assertThat(new String(content, UTF_8)).isEqualTo("resources")
+      );
+      assertThat(source.read("/generator/missing.txt")).isEmpty();
+    }
+  }
+
+  @Test
+  void shouldReadProviderFolderNotListedByClassLoader(@TempDir Path classes, @TempDir Path other) throws IOException {
+    write(classes.resolve("generator/a.txt"), "classes");
+
+    try (URLClassLoader loader = new URLClassLoader(new URL[] { other.toUri().toURL() }, null)) {
+      Seed4JModuleSource source = Seed4JModuleSource.folders(loader, classes.toUri().toURL());
+
+      assertThat(source.read("/generator/a.txt")).isPresent();
+    }
   }
 
   @Test

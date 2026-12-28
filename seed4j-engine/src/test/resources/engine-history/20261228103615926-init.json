@@ -1,0 +1,15 @@
+{
+  "module": "init",
+  "date": "2026-12-28T10:36:15.926065482Z",
+  "properties": {
+    "projectName": "Growth Project",
+    "serverPort": 8081,
+    "baseName": "seed4jextension",
+    "packageName": "com.seed4j.seed4jextension",
+    "nodePackageManager": "npm",
+    "jwtBase64Secret": "NmE2NDhmMmQ5OWQzYzk4NmE4NjNlMmQzNmU3ZTU4ZDY2MmUxOWEwZGI4YTk4NDY0MTk4MmQyMWZlNDNlM2FjYg==",
+    "date": "2021-12-03T10:15:30.00Z",
+    "kafkaClusterId": "7870e9ec-dd1f-4562-86a2-df2199d5db1a",
+    "springConfigurationFormat": "yaml"
+  }
+}

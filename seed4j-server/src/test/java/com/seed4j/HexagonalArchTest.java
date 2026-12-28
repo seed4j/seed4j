@@ -155,9 +155,9 @@ class HexagonalArchTest {
         .haveSimpleNameStartingWith("Java")
         .should()
         .onlyHaveDependentClassesThat()
-        .resideInAPackage("..secondary..")
+        .resideInAnyPackage("..secondary..", "com.seed4j.engine")
         .because(
-          "To interact between two contexts, secondary from context 'A' should call a primary Java adapter (naming convention starting with 'Java') from context 'B'"
+          "To interact between two contexts, secondary from context 'A' should call a primary Java adapter (naming convention starting with 'Java') from context 'B' (the engine entry point assembles all the contexts)"
         )
         .check(classes);
     }

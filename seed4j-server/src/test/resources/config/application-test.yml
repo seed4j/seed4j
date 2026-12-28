@@ -14,8 +14,7 @@ seed4j:
   hidden-resources:
     slugs:
     tags:
-  preset:
-    folder: presets
+  preset-folder: test-presets
 
 server:
   port: 0

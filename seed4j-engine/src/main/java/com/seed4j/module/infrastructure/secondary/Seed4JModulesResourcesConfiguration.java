@@ -1,17 +1,13 @@
 package com.seed4j.module.infrastructure.secondary;
 
+import com.seed4j.engine.Seed4JEngine;
+import com.seed4j.module.domain.Seed4JModuleEvents;
 import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
 import com.seed4j.module.domain.resource.Seed4JHiddenModules;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
-import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
-import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources.SourceContent;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JSourcesVersions;
-import com.seed4j.module.infrastructure.secondary.source.SourceSeed4JModuleServices;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,6 +17,19 @@ import org.springframework.context.annotation.ImportRuntimeHints;
 @ImportRuntimeHints(NativeHints.class)
 @EnableConfigurationProperties(Seed4JHiddenResourcesProperties.class)
 class Seed4JModulesResourcesConfiguration {
+
+  @Bean
+  Seed4JEngine seed4JEngine(
+    Seed4JHiddenResourcesProperties hiddenResources,
+    Seed4JModuleEvents events,
+    @Value("${seed4j.preset-folder:presets}") String presetFolder
+  ) {
+    return Seed4JEngine.builder()
+      .hiddenModules(new Seed4JHiddenModules(hiddenResources.getSlugs(), hiddenResources.getTags()))
+      .eventsListener(events)
+      .presetFolder(presetFolder)
+      .build();
+  }
 
   @Bean
   Seed4JModuleSources seed4JModuleSources() {
@@ -39,27 +48,6 @@ class Seed4JModulesResourcesConfiguration {
     Seed4JSourcesVersions versions,
     NodeLazyPackagesInstaller installer
   ) {
-    Map<Seed4JModuleSourceId, List<Seed4JModuleResource>> resourcesBySource = new LinkedHashMap<>();
-    sources.all().forEach(content -> resourcesBySource.put(content.source().id(), resources(content, versions, installer)));
-
-    return new Seed4JModulesResources(
-      resourcesBySource,
-      new Seed4JHiddenModules(excludedResources.getSlugs(), excludedResources.getTags())
-    );
-  }
-
-  private static List<Seed4JModuleResource> resources(
-    SourceContent content,
-    Seed4JSourcesVersions versions,
-    NodeLazyPackagesInstaller installer
-  ) {
-    Seed4JModuleSourceId source = content.source().id();
-    SourceSeed4JModuleServices services = new SourceSeed4JModuleServices(versions.docker(source), versions.node(source), installer);
-
-    return content
-      .modules()
-      .stream()
-      .map(provider -> provider.get(services))
-      .toList();
+    return sources.resources(versions, new Seed4JHiddenModules(excludedResources.getSlugs(), excludedResources.getTags()), installer);
   }
 }

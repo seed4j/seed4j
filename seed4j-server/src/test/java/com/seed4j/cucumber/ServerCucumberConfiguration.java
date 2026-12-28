@@ -2,7 +2,6 @@ package com.seed4j.cucumber;
 
 import com.seed4j.Seed4JApp;
 import com.seed4j.cucumber.rest.CucumberRestTestContext;
-import com.seed4j.project.infrastructure.secondary.FakedFileSystemProjectFilesConfiguration;
 import io.cucumber.java.Before;
 import io.cucumber.spring.CucumberContextConfiguration;
 import java.nio.charset.StandardCharsets;
@@ -21,11 +20,7 @@ import org.springframework.test.context.ActiveProfiles;
 @CucumberContextConfiguration
 @AutoConfigureRestTestClient
 @SpringBootTest(
-  classes = {
-    Seed4JApp.class,
-    FakedFileSystemProjectFilesConfiguration.class,
-    ServerCucumberConfiguration.CucumberRestTestClientConfiguration.class,
-  },
+  classes = { Seed4JApp.class, ServerCucumberConfiguration.CucumberRestTestClientConfiguration.class },
   webEnvironment = WebEnvironment.RANDOM_PORT
 )
 public class ServerCucumberConfiguration {

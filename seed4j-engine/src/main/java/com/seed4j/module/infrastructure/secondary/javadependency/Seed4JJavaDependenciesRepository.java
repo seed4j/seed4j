@@ -8,7 +8,7 @@ import java.util.function.Function;
 import org.springframework.stereotype.Repository;
 
 @Repository
-class Seed4JJavaDependenciesRepository implements ProjectJavaDependenciesRepository {
+public class Seed4JJavaDependenciesRepository implements ProjectJavaDependenciesRepository {
 
   private final Function<Seed4JProjectFolder, ProjectJavaDependencies> javaDependencies;
 

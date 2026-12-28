@@ -13,7 +13,7 @@ import com.seed4j.shared.error.domain.Assert;
 import org.springframework.stereotype.Service;
 
 @Service
-class FileSystemStartupCommandsReadmeCommandsHandler {
+public class FileSystemStartupCommandsReadmeCommandsHandler {
 
   private static final Seed4JProjectFilePath README = path("README.md");
   private static final TextNeedleBeforeReplacer SEED4J_STARTUP_COMMAND_SECTION_NEEDLE = lineBeforeText(

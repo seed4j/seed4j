@@ -1,8 +1,12 @@
 package com.seed4j.module.infrastructure.secondary.source;
 
 import com.seed4j.module.domain.ProjectFiles;
+import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
 import com.seed4j.module.domain.resource.Seed4JDependenciesVersionsProvider;
+import com.seed4j.module.domain.resource.Seed4JHiddenModules;
+import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
+import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.shared.error.domain.Assert;
 import java.util.ArrayList;
@@ -92,6 +96,24 @@ public final class Seed4JModuleSources {
     return new SourcedProjectFiles(own, prioritized(own), host);
   }
 
+  /**
+   * The modules of the sources, each built with the services of its source.
+   */
+  public Seed4JModulesResources resources(
+    Seed4JSourcesVersions versions,
+    Seed4JHiddenModules hiddenModules,
+    NodeLazyPackagesInstaller installer
+  ) {
+    Assert.notNull("versions", versions);
+    Assert.notNull("hiddenModules", hiddenModules);
+    Assert.notNull("installer", installer);
+
+    Map<Seed4JModuleSourceId, List<Seed4JModuleResource>> resourcesBySource = new LinkedHashMap<>();
+    sources.forEach(content -> resourcesBySource.put(content.source().id(), content.resources(versions, installer)));
+
+    return new Seed4JModulesResources(resourcesBySource, hiddenModules);
+  }
+
   public record SourceContent(
     Seed4JModuleSource source,
     List<Seed4JModuleResourceProvider> modules,
@@ -101,6 +123,16 @@ public final class Seed4JModuleSources {
       Assert.notNull("source", source);
       modules = List.copyOf(modules);
       versions = List.copyOf(versions);
+    }
+
+    private List<Seed4JModuleResource> resources(Seed4JSourcesVersions sourcesVersions, NodeLazyPackagesInstaller installer) {
+      Seed4JModuleSourceId id = source.id();
+      SourceSeed4JModuleServices services = new SourceSeed4JModuleServices(sourcesVersions.docker(id), sourcesVersions.node(id), installer);
+
+      return modules
+        .stream()
+        .map(provider -> provider.get(services))
+        .toList();
     }
   }
 

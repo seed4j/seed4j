@@ -26,7 +26,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectWriter;
 
 @Repository
-class FileSystemProjectHistoryRepository implements ProjectHistoryRepository {
+public class FileSystemProjectHistoryRepository implements ProjectHistoryRepository {
 
   private static final String PATH_PARAMETER = "path";
 

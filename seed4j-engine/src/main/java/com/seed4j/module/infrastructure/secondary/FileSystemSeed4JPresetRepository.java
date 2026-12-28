@@ -16,7 +16,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 @Repository
-class FileSystemSeed4JPresetRepository implements Seed4JPresetRepository {
+public class FileSystemSeed4JPresetRepository implements Seed4JPresetRepository {
 
   private static final String ROOT_FOLDER = "/";
 

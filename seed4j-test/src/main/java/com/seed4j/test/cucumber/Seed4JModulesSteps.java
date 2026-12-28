@@ -2,7 +2,7 @@ package com.seed4j.test.cucumber;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.seed4j.module.application.Seed4JModulesApplicationService;
+import com.seed4j.engine.Seed4JEngine;
 import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
 import com.seed4j.module.domain.Seed4JModulesToApply;
@@ -33,10 +33,10 @@ public class Seed4JModulesSteps {
     8080
   );
 
-  private final Seed4JModulesApplicationService modules;
+  private final Seed4JEngine modules;
   private @Nullable Seed4JModulePropertiesDefinition propertiesDefinition;
 
-  public Seed4JModulesSteps(Seed4JModulesApplicationService modules) {
+  public Seed4JModulesSteps(Seed4JEngine modules) {
     this.modules = modules;
   }
 
@@ -102,7 +102,7 @@ public class Seed4JModulesSteps {
 
   @When("I get module {string} properties definition")
   public void getModulePropertiesDefinition(String moduleSlug) {
-    propertiesDefinition = modules.resources().get(new Seed4JModuleSlug(moduleSlug)).propertiesDefinition();
+    propertiesDefinition = modules.modules().get(new Seed4JModuleSlug(moduleSlug)).propertiesDefinition();
   }
 
   @Then("I should have properties definitions")

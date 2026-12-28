@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 @ExcludeFromGeneratedCodeCoverage(reason = "Hard to test, requires npm/pnpm installed")
-class LazyNodePackagesInstaller implements NodeLazyPackagesInstaller {
+public class LazyNodePackagesInstaller implements NodeLazyPackagesInstaller {
 
   private static final Logger log = LoggerFactory.getLogger(LazyNodePackagesInstaller.class);
   private final NodePackageManagerInstallationReader nodePackageManagerInstallationReader = new NodePackageManagerInstallationReader();

@@ -9,7 +9,7 @@ import com.seed4j.shared.error.domain.Assert;
 import org.springframework.stereotype.Repository;
 
 @Repository
-class FileSystemSeed4JModulesRepository implements Seed4JModulesRepository {
+public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepository {
 
   public static final String TEST_META_INF_FOLDER = "src/test/resources/META-INF/";
 

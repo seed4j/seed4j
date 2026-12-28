@@ -6,7 +6,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
 import com.seed4j.history.infrastructure.primary.JavaProjectHistories;
-import com.seed4j.module.application.Seed4JModulesApplicationService;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import java.util.stream.Stream;
@@ -33,9 +32,9 @@ class Seed4JEngineAutoConfigurationTest {
         .logStartupInfo(false)
         .run()
     ) {
-      Seed4JModulesApplicationService modules = context.getBean(Seed4JModulesApplicationService.class);
+      Seed4JEngine engine = context.getBean(Seed4JEngine.class);
 
-      assertThat(modules.resources().get(defaultModuleResource().slug())).isNotNull();
+      assertThat(engine.modules().get(defaultModuleResource().slug())).isNotNull();
       assertThat(context.getBean(JavaProjectHistories.class)).isNotNull();
     }
   }

@@ -9,11 +9,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-final class SourceFolders {
+public final class SourceFolders {
 
   private SourceFolders() {}
 
-  static Seed4JModuleSource sourceWith(Path root, String... pathsAndContents) {
+  public static Seed4JModuleSource sourceWith(Path root, String... pathsAndContents) {
     try {
       for (int i = 0; i < pathsAndContents.length; i += 2) {
         Path file = root.resolve(pathsAndContents[i].substring(1));
@@ -28,7 +28,7 @@ final class SourceFolders {
     }
   }
 
-  static Seed4JModuleSources.SourceContent content(Seed4JModuleSource source) {
+  public static Seed4JModuleSources.SourceContent content(Seed4JModuleSource source) {
     return new Seed4JModuleSources.SourceContent(source, List.of(), List.of());
   }
 }

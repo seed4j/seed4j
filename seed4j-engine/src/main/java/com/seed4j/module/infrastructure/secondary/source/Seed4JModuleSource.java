@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 public final class Seed4JModuleSource {
 
   private static final Seed4JModuleSourceId CLASSPATH_ID = new Seed4JModuleSourceId("classpath");
+  private static final String NATIVE_IMAGE_PROPERTY = "org.graalvm.nativeimage.imagecode";
   private static final String SLASH = "/";
 
   private final Seed4JModuleSourceId id;
@@ -38,13 +39,18 @@ public final class Seed4JModuleSource {
   }
 
   /**
-   * The source of the given provider type: the root of its code source, or the classpath when it has no location (native image).
+   * The source of the given provider type: the root of its code source, or the classpath in a native image (its code
+   * source is the executable) or when it has no location.
    */
   public static Seed4JModuleSource of(Class<?> providerType) {
+    return of(providerType, System.getProperty(NATIVE_IMAGE_PROPERTY));
+  }
+
+  static Seed4JModuleSource of(Class<?> providerType, @Nullable String nativeImageCode) {
     Assert.notNull("providerType", providerType);
 
     CodeSource codeSource = providerType.getProtectionDomain().getCodeSource();
-    if (codeSource == null || codeSource.getLocation() == null) {
+    if (nativeImageCode != null || codeSource == null || codeSource.getLocation() == null) {
       return classpath(classLoaderOf(providerType));
     }
 

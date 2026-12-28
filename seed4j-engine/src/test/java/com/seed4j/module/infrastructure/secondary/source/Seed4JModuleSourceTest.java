@@ -91,6 +91,14 @@ class Seed4JModuleSourceTest {
   }
 
   @Test
+  void shouldUseClasspathSourceInNativeImage() {
+    Seed4JModuleSource source = Seed4JModuleSource.of(Seed4JModuleSourceTest.class, "runtime");
+
+    assertThat(source.id()).isEqualTo(new Seed4JModuleSourceId("classpath"));
+    assertThat(source.read("/generator/dependencies/pom.xml")).isPresent();
+  }
+
+  @Test
   void shouldFallBackToClasspathSourceWithoutCodeSource() {
     Seed4JModuleSource source = Seed4JModuleSource.of(String.class);
 

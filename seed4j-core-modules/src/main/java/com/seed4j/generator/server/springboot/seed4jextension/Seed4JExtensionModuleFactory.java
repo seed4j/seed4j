@@ -9,6 +9,7 @@ import static com.seed4j.module.domain.Seed4JModule.comment;
 import static com.seed4j.module.domain.Seed4JModule.documentationTitle;
 import static com.seed4j.module.domain.Seed4JModule.from;
 import static com.seed4j.module.domain.Seed4JModule.groupId;
+import static com.seed4j.module.domain.Seed4JModule.javaAnnotationProcessor;
 import static com.seed4j.module.domain.Seed4JModule.javaDependency;
 import static com.seed4j.module.domain.Seed4JModule.lineBeforeText;
 import static com.seed4j.module.domain.Seed4JModule.path;
@@ -38,6 +39,8 @@ class Seed4JExtensionModuleFactory {
 
   private static final String SEED4J = "seed4j";
   private static final String DOMAIN = "domain";
+  private static final String AUTO_SERVICE_GROUP = "com.google.auto.service";
+  private static final String AUTO_SERVICE = "auto-service";
   private static final String SHARED = "shared";
   private static final String INFRASTRUCTURE = "infrastructure";
   private static final String SECONDARY = "secondary";
@@ -76,8 +79,12 @@ class Seed4JExtensionModuleFactory {
         .addDependency(seed4jDependency())
         .addDependency(seed4jTestDependency())
         .addDependency(seed4jTestToolsDependency())
+        .addDependency(autoServiceAnnotationsDependency())
         .addTestDependency(groupId("com.approvaltests"), artifactId("approvaltests"), versionSlug("approvaltests"))
       .and()
+      .javaCompiler()
+        .addAnnotationProcessor(javaAnnotationProcessor().groupId(AUTO_SERVICE_GROUP).artifactId("auto-service").versionSlug(AUTO_SERVICE).build())
+        .and()
       .mandatoryReplacements()
         .in(mainClassFile(properties))
           .add(text("@SpringBootApplication"), springBootApplicationWithSeed4J(properties))
@@ -153,20 +160,12 @@ class Seed4JExtensionModuleFactory {
             npmMainDestination.append(DOMAIN).append(baseName + "NodePackagesVersionSource.java")
           )
           .add(
-            DEPENDENCIES_MAIN_SOURCE.append(INFRASTRUCTURE).append(SECONDARY).template("NodePackagesVersionsReader.java"),
-            npmMainDestination.append(INFRASTRUCTURE).append(SECONDARY).append(baseName + "NodePackagesVersionsReader.java")
+            DEPENDENCIES_MAIN_SOURCE.append(INFRASTRUCTURE).append(SECONDARY).template("DependenciesVersions.java"),
+            npmMainDestination.append(INFRASTRUCTURE).append(SECONDARY).append(baseName + "DependenciesVersions.java")
           )
           .add(
-            DEPENDENCIES_MAIN_SOURCE.append(INFRASTRUCTURE).append(SECONDARY).template("MavenDependenciesReader.java"),
-            npmMainDestination.append(INFRASTRUCTURE).append(SECONDARY).append(baseName + "MavenDependenciesReader.java")
-          )
-          .add(
-            DEPENDENCIES_TEST_SOURCE.append(INFRASTRUCTURE).append(SECONDARY).template("NodePackagesVersionsReaderTest.java"),
-            npmTestDestination.append(INFRASTRUCTURE).append(SECONDARY).append(baseName + "NodePackagesVersionsReaderTest.java")
-          )
-          .add(
-            DEPENDENCIES_TEST_SOURCE.append(INFRASTRUCTURE).append(SECONDARY).template("MavenDependenciesReaderTest.java"),
-            npmTestDestination.append(INFRASTRUCTURE).append(SECONDARY).append(baseName + "MavenDependenciesReaderTest.java")
+            DEPENDENCIES_TEST_SOURCE.append(INFRASTRUCTURE).append(SECONDARY).template("DependenciesVersionsTest.java"),
+            npmTestDestination.append(INFRASTRUCTURE).append(SECONDARY).append(baseName + "DependenciesVersionsTest.java")
           )
           .add(
             SOURCE.file("package.json"),
@@ -196,6 +195,15 @@ class Seed4JExtensionModuleFactory {
           .add(SLUG_SOURCE.append(DOMAIN).template("FeatureSlug.java"), slugDestination.append(DOMAIN).append(baseName + "FeatureSlug.java"))
           .add(SLUG_SOURCE.append(DOMAIN).template("ModuleSlug.java"), slugDestination.append(DOMAIN).append(baseName + "ModuleSlug.java"));
     // @formatter:on
+  }
+
+  private JavaDependency autoServiceAnnotationsDependency() {
+    return javaDependency()
+      .groupId(AUTO_SERVICE_GROUP)
+      .artifactId("auto-service-annotations")
+      .versionSlug(AUTO_SERVICE)
+      .scope(JavaDependencyScope.PROVIDED)
+      .build();
   }
 
   private JavaDependency seed4jDependency() {

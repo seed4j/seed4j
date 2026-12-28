@@ -1,0 +1,23 @@
+package {{ packageName }}.shared.dependencies.infrastructure.secondary;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import {{ packageName }}.UnitTest;
+
+@UnitTest
+class {{ baseName }}DependenciesVersionsTest {
+
+  @Test
+  void shouldDeclareExistingFiles() {
+    Seed4JDependenciesVersions versions = new {{ baseName }}DependenciesVersions().get();
+    List<String> paths = new ArrayList<>();
+    versions.maven().ifPresent(paths::add);
+    paths.addAll(versions.npm().values());
+
+    assertThat(paths).hasSize(2).allSatisfy(path -> assertThat(getClass().getResource(path)).as(path).isNotNull());
+  }
+}

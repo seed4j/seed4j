@@ -25,6 +25,9 @@ import org.junit.jupiter.api.io.TempDir;
 @UnitTest
 class Seed4JModuleSourceTest {
 
+  // characters a template path can hold but an URI path can't: front routes, spaces, fragments, escapes, non ASCII
+  private static final String UNSAFE_PATH = "generator/routes/[slug]/My page #1 100%é.svelte.mustache";
+
   @Test
   void shouldReadFromFolderRoot(@TempDir Path root) throws IOException {
     write(root.resolve("generator/a.txt"), "folder");
@@ -44,6 +47,28 @@ class Seed4JModuleSourceTest {
     Seed4JModuleSource source = Seed4JModuleSource.rooted(root.toUri().toURL());
 
     assertThat(source.read("\\generator\\a.txt")).isPresent();
+  }
+
+  @Test
+  void shouldReadFolderPathWithUriReservedCharacters(@TempDir Path root) throws IOException {
+    write(root.resolve(UNSAFE_PATH), "folder");
+
+    Seed4JModuleSource source = Seed4JModuleSource.rooted(root.toUri().toURL());
+
+    assertThat(source.read("/" + UNSAFE_PATH)).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("folder"));
+  }
+
+  @Test
+  void shouldReadJarPathWithUriReservedCharacters(@TempDir Path folder) throws IOException {
+    Path jar = jarWith(folder, UNSAFE_PATH, "jar");
+
+    Seed4JModuleSource source = Seed4JModuleSource.rooted(jar.toUri().toURL());
+
+    try {
+      assertThat(source.read("/" + UNSAFE_PATH)).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
+    } finally {
+      releaseCachedJar(jar);
+    }
   }
 
   @Test

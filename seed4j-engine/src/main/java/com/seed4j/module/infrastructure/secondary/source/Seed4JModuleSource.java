@@ -1,5 +1,7 @@
 package com.seed4j.module.infrastructure.secondary.source;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.shared.error.domain.Assert;
 import com.seed4j.shared.error.domain.GeneratorException;
@@ -23,6 +25,8 @@ public final class Seed4JModuleSource {
   private static final Seed4JModuleSourceId CLASSPATH_ID = new Seed4JModuleSourceId("classpath");
   private static final String NATIVE_IMAGE_PROPERTY = "org.graalvm.nativeimage.imagecode";
   private static final String SLASH = "/";
+  private static final String HEX_DIGITS = "0123456789ABCDEF";
+  private static final String UNRESERVED_SYMBOLS = "-._~";
 
   private final Seed4JModuleSourceId id;
   private final ResourceOpener opener;
@@ -124,10 +128,37 @@ public final class Seed4JModuleSource {
   @ExcludeFromGeneratedCodeCoverage(reason = "The error handling is an hard to test implementation detail")
   private static URL toUrl(URI root, String relativePath) throws MalformedURLException {
     try {
-      return new URI(root.toString() + relativePath).toURL();
+      return new URI(root.toString() + encoded(relativePath)).toURL();
     } catch (URISyntaxException e) {
       throw new MalformedURLException(e.getMessage());
     }
+  }
+
+  // a resource path is not an URI path: escape each byte out of the unreserved characters (RFC 3986), keeping the separators
+  private static String encoded(String relativePath) {
+    StringBuilder encoded = new StringBuilder();
+
+    for (byte character : relativePath.getBytes(UTF_8)) {
+      if (character == '/' || isUnreserved(character)) {
+        encoded.append((char) character);
+      } else {
+        encoded
+          .append('%')
+          .append(HEX_DIGITS.charAt((character >> 4) & 0xF))
+          .append(HEX_DIGITS.charAt(character & 0xF));
+      }
+    }
+
+    return encoded.toString();
+  }
+
+  private static boolean isUnreserved(byte character) {
+    return (
+      (character >= 'a' && character <= 'z')
+      || (character >= 'A' && character <= 'Z')
+      || (character >= '0' && character <= '9')
+      || UNRESERVED_SYMBOLS.indexOf(character) >= 0
+    );
   }
 
   private static String relative(String path) {

@@ -36,8 +36,8 @@ public class Seed4JModulesSteps {
   private final Seed4JEngine modules;
   private @Nullable Seed4JModulePropertiesDefinition propertiesDefinition;
 
-  public Seed4JModulesSteps(Seed4JEngine modules) {
-    this.modules = modules;
+  public Seed4JModulesSteps() {
+    this.modules = TestSeed4JEngine.engine();
   }
 
   @Before

@@ -188,6 +188,11 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-spring</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <groupId>com.seed4j</groupId>
       <artifactId>seed4j-engine</artifactId>
       <type>test-jar</type>

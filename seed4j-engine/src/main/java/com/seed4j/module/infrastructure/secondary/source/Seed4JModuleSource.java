@@ -26,7 +26,8 @@ public final class Seed4JModuleSource {
   private static final String NATIVE_IMAGE_PROPERTY = "org.graalvm.nativeimage.imagecode";
   private static final String SLASH = "/";
   private static final String HEX_DIGITS = "0123456789ABCDEF";
-  private static final String UNRESERVED_SYMBOLS = "-._~";
+  // the unreserved characters of RFC 3986 and the path separator
+  private static final String KEPT_IN_URI_PATH = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~/";
 
   private final Seed4JModuleSourceId id;
   private final ResourceOpener opener;
@@ -134,12 +135,12 @@ public final class Seed4JModuleSource {
     }
   }
 
-  // a resource path is not an URI path: escape each byte out of the unreserved characters (RFC 3986), keeping the separators
+  // a resource path is not an URI path: escape each byte that is not kept as is
   private static String encoded(String relativePath) {
     StringBuilder encoded = new StringBuilder();
 
     for (byte character : relativePath.getBytes(UTF_8)) {
-      if (character == '/' || isUnreserved(character)) {
+      if (KEPT_IN_URI_PATH.indexOf(character) >= 0) {
         encoded.append((char) character);
       } else {
         encoded
@@ -150,15 +151,6 @@ public final class Seed4JModuleSource {
     }
 
     return encoded.toString();
-  }
-
-  private static boolean isUnreserved(byte character) {
-    return (
-      (character >= 'a' && character <= 'z')
-      || (character >= 'A' && character <= 'Z')
-      || (character >= '0' && character <= '9')
-      || UNRESERVED_SYMBOLS.indexOf(character) >= 0
-    );
   }
 
   private static String relative(String path) {

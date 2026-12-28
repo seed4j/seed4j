@@ -1,9 +1,9 @@
 package com.seed4j.module.infrastructure.secondary.source;
 
-import com.seed4j.module.domain.javadependency.JavaDependenciesVersions;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javadependency.JavaDependenciesVersions;
 import com.seed4j.module.domain.javadependency.JavaDependenciesVersionsRepository;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.Assert;
 
 public class SourcesJavaDependenciesVersionsRepository implements JavaDependenciesVersionsRepository {
 

@@ -1,15 +1,18 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import static com.seed4j.module.domain.replacement.ReplacementCondition.notContainingReplacement;
+import static com.seed4j.api.replacement.ReplacementCondition.notContainingReplacement;
 
-import com.seed4j.module.domain.Seed4JModuleContext;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
-import com.seed4j.module.domain.gitignore.GitIgnoreEntry;
-import com.seed4j.module.domain.gitignore.Seed4JModuleGitIgnore;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.module.domain.replacement.*;
-import com.seed4j.shared.error.domain.Assert;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Seed4JModuleContext;
+import com.seed4j.api.Seed4JProjectFilePath;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.gitignore.GitIgnoreEntry;
+import com.seed4j.api.gitignore.Seed4JModuleGitIgnore;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.replacement.EndOfFileReplacer;
+import com.seed4j.api.replacement.MandatoryFileReplacer;
+import com.seed4j.api.replacement.MandatoryReplacer;
+import com.seed4j.module.domain.replacement.ContentReplacers;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.nio.file.Files;

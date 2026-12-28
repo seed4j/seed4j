@@ -1,9 +1,9 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.module.domain.javaproperties.ApplicationPropertyComment;
-import com.seed4j.module.domain.javaproperties.ApplicationPropertyComments;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javaproperties.ApplicationPropertyComment;
+import com.seed4j.api.javaproperties.ApplicationPropertyComments;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.util.function.Consumer;
 
 class FileSystemApplicationPropertyCommentsCommandsHandler {

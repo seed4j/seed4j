@@ -1,8 +1,8 @@
 package com.seed4j.shared.error.infrastructure.primary;
 
-import com.seed4j.shared.error.domain.ErrorKey;
-import com.seed4j.shared.error.domain.ErrorStatus;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.ErrorKey;
+import com.seed4j.api.error.ErrorStatus;
+import com.seed4j.api.error.GeneratorException;
 import java.util.Locale;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;

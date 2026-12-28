@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.javadependency.maven;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum MavenDependencyErrorKey implements ErrorKey {
   MALFORMED_ADDITIONAL_INFORMATION("malformed-java-dependency-additional-information"),

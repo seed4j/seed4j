@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.git;
 
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
 
 class GitInitException extends GeneratorException {
 

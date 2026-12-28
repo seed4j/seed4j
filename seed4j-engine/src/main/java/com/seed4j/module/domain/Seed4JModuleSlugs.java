@@ -1,6 +1,7 @@
 package com.seed4j.module.domain;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.Assert;
 import java.util.Collection;
 
 public record Seed4JModuleSlugs(Collection<Seed4JModuleSlug> modules) {

@@ -1,10 +1,10 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.properties.Seed4JPropertyDefaultValue;
-import com.seed4j.module.domain.properties.Seed4JPropertyDescription;
-import com.seed4j.module.domain.properties.Seed4JPropertyType;
-import com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.properties.Seed4JPropertyDefaultValue;
+import com.seed4j.api.properties.Seed4JPropertyDescription;
+import com.seed4j.api.properties.Seed4JPropertyType;
+import com.seed4j.api.resource.Seed4JModulePropertyDefinition;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import org.jspecify.annotations.Nullable;

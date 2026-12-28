@@ -1,6 +1,6 @@
 package com.seed4j.shared.memoizer.domain;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;

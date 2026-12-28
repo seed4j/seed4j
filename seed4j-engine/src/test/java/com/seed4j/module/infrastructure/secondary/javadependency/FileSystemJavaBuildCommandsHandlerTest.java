@@ -10,11 +10,11 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.file.TemplateRenderer;
-import com.seed4j.module.domain.javabuild.command.JavaBuildCommands;
-import com.seed4j.module.domain.javabuild.command.SetVersion;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.file.TemplateRenderer;
+import com.seed4j.api.javabuild.command.JavaBuildCommands;
+import com.seed4j.api.javabuild.command.SetVersion;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.module.infrastructure.secondary.FileSystemProjectFiles;
 import com.seed4j.module.infrastructure.secondary.FileSystemReplacer;
 import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModuleFiles;

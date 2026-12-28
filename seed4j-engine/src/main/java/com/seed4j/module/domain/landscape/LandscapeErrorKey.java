@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.landscape;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum LandscapeErrorKey implements ErrorKey {
   DUPLICATED_SLUG("duplicated-landscape-slug"),

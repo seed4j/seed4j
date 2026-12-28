@@ -1,23 +1,23 @@
 package com.seed4j.generator.server.documentation.jqassistant;
 
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.groupId;
-import static com.seed4j.module.domain.Seed4JModule.javaDependency;
-import static com.seed4j.module.domain.Seed4JModule.lineBeforeText;
-import static com.seed4j.module.domain.Seed4JModule.mavenPlugin;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.path;
-import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.VERIFY;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.groupId;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.lineBeforeText;
+import static com.seed4j.api.Seed4JModule.mavenPlugin;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.pluginExecution;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.VERIFY;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.javabuild.GroupId;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin.MavenPluginOptionalBuilder;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javabuild.GroupId;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.mavenplugin.MavenPlugin.MavenPluginOptionalBuilder;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class JQAssistantModuleFactory {
 

@@ -1,7 +1,7 @@
 package com.seed4j.generator.client.tikui;
 
+import static com.seed4j.api.nodejs.NodePackageManager.PNPM;
 import static com.seed4j.module.domain.Seed4JModulesFixture.propertiesBuilder;
-import static com.seed4j.module.domain.nodejs.NodePackageManager.PNPM;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.ModuleFile;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.Seed4JModuleAsserter;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
@@ -12,8 +12,8 @@ import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.resource.FakeSeed4JModuleServices;
 import java.util.Set;
 import org.junit.jupiter.api.Nested;

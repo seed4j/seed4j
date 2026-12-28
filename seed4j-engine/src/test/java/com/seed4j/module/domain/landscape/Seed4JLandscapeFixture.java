@@ -1,11 +1,13 @@
 package com.seed4j.module.domain.landscape;
 
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.*;
+import static com.seed4j.api.resource.Seed4JModuleRank.*;
 import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.*;
 
-import com.seed4j.module.domain.Seed4JFeatureSlug;
-import com.seed4j.module.domain.Seed4JModuleSlug;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
+import com.seed4j.api.Seed4JFeatureSlug;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
+import com.seed4j.api.moduledependency.Seed4JModuleDependency;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import java.util.Collection;
 import java.util.List;

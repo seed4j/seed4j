@@ -1,21 +1,21 @@
 package com.seed4j.generator.client.angular.security.jwt;
 
-import static com.seed4j.module.domain.Seed4JModule.fileStart;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.lineBeforeText;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.path;
-import static com.seed4j.module.domain.Seed4JModule.regex;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.replacement.ReplacementCondition.notMatchingRegex;
+import static com.seed4j.api.Seed4JModule.fileStart;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.lineBeforeText;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.regex;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.replacement.ReplacementCondition.notMatchingRegex;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.replacement.ElementReplacer;
-import com.seed4j.module.domain.replacement.TextNeedleBeforeReplacer;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.replacement.ElementReplacer;
+import com.seed4j.api.replacement.TextNeedleBeforeReplacer;
 import java.util.regex.Pattern;
 
 class AngularJwtModuleFactory {

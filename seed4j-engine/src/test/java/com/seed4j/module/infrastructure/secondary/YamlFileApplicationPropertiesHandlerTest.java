@@ -2,16 +2,16 @@ package com.seed4j.module.infrastructure.secondary;
 
 import static com.seed4j.TestFileUtils.content;
 import static com.seed4j.TestFileUtils.loadDefaultProperties;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.javaproperties.Comment;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.javaproperties.Comment;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

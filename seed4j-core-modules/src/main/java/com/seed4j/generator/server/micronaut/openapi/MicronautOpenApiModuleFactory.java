@@ -1,18 +1,18 @@
 package com.seed4j.generator.server.micronaut.openapi;
 
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.javaAnnotationProcessor;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.javaAnnotationProcessor;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
-import static com.seed4j.module.domain.Seed4JModule.to;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class MicronautOpenApiModuleFactory {
 

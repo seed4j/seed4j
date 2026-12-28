@@ -1,13 +1,13 @@
 package com.seed4j.generator.client.tools.cypress;
 
-import static com.seed4j.module.domain.nodejs.NodePackageManager.PNPM;
+import static com.seed4j.api.nodejs.NodePackageManager.PNPM;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.*;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

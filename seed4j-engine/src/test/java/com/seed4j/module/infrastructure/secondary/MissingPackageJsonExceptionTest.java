@@ -3,8 +3,8 @@ package com.seed4j.module.infrastructure.secondary;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.ErrorStatus;
+import com.seed4j.api.error.ErrorStatus;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

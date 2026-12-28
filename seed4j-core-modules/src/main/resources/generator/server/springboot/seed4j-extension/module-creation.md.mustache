@@ -21,9 +21,9 @@ import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions
 import org.junit.jupiter.api.Test;
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.Seed4JModule;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 @UnitTest
 class MyModuleFactoryTest {
@@ -54,7 +54,7 @@ A few things to note here:
 So, now that we have a first test we can do a simple implementation:
 
 ```java
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 
 public class MyModuleFactory {
 
@@ -126,10 +126,10 @@ Java `ServiceLoader`: let's create it in the `{{packageName}}.my_module` package
 import static {{packageName}}.shared.slug.domain.MyAppModuleSlug.*;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 @AutoService(Seed4JModuleResourceProvider.class)
 public class MyModuleResource implements Seed4JModuleResourceProvider {
@@ -160,7 +160,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import com.seed4j.module.domain.resource.Seed4JModuleSlugFactory;
+import com.seed4j.api.resource.Seed4JModuleSlugFactory;
 
 public enum MyAppModuleSlug implements Seed4JModuleSlugFactory {
   MY_MODULE("my-module");

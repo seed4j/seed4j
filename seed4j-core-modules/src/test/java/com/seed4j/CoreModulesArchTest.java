@@ -2,7 +2,7 @@ package com.seed4j;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.Dependency;
 import com.tngtech.archunit.core.domain.JavaClass;

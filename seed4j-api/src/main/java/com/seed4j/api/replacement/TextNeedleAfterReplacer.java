@@ -1,0 +1,32 @@
+package com.seed4j.api.replacement;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import java.util.function.BiFunction;
+
+public record TextNeedleAfterReplacer(ReplacementCondition condition, String text) implements ElementReplacer {
+  public TextNeedleAfterReplacer {
+    Assert.notNull("condition", condition);
+    Assert.notBlank("text", text);
+  }
+
+  @Override
+  public boolean notMatchIn(String content) {
+    Assert.notNull("content", content);
+
+    return !content.contains(text());
+  }
+
+  @Override
+  public BiFunction<String, String, String> replacement() {
+    return (content, replacement) -> {
+      String replacementBlock = Seed4JModule.LINE_BREAK + replacement;
+      return content.replaceAll(this.text, this.text + replacementBlock);
+    };
+  }
+
+  @Override
+  public String searchMatcher() {
+    return text();
+  }
+}

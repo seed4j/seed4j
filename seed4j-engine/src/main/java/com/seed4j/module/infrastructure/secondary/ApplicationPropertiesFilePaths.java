@@ -1,7 +1,7 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.module.domain.javaproperties.ApplicationPropertiesFile;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;

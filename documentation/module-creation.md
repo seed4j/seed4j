@@ -20,9 +20,9 @@ import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -52,7 +52,7 @@ A few things to note here:
 So, now that we have a first test, we can do a simple implementation:
 
 ```java
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 
 class MyModuleFactory {
 

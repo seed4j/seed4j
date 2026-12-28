@@ -1,14 +1,14 @@
 package com.seed4j.module.infrastructure.secondary.source;
 
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
-import com.seed4j.module.domain.resource.Seed4JDependenciesVersionsProvider;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
+import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
 import com.seed4j.module.domain.resource.Seed4JHiddenModules;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

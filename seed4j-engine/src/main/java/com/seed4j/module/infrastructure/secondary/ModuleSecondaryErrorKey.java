@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum ModuleSecondaryErrorKey implements ErrorKey {
   MISSING_PACKAGE_JSON("missing-package-json"),

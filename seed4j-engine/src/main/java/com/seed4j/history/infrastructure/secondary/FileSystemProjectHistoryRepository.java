@@ -1,11 +1,11 @@
 package com.seed4j.history.infrastructure.secondary;
 
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.history.domain.ProjectAction;
 import com.seed4j.history.domain.ProjectHistory;
 import com.seed4j.history.domain.ProjectHistoryRepository;
 import com.seed4j.history.domain.ProjectPath;
-import com.seed4j.shared.error.domain.Assert;
-import com.seed4j.shared.error.domain.GeneratorException;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.nio.file.Files;

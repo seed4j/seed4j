@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.nodejs;
 
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 
 @ExcludeFromGeneratedCodeCoverage

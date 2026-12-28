@@ -1,14 +1,14 @@
 package com.seed4j.generator.server.logback.domain;
 
-import static com.seed4j.module.domain.Seed4JModule.lineBeforeText;
+import static com.seed4j.api.Seed4JModule.lineBeforeText;
 
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.LogLevel;
-import com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
-import com.seed4j.module.domain.replacement.OptionalReplacer;
-import com.seed4j.module.domain.replacement.TextNeedleBeforeReplacer;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.LogLevel;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
+import com.seed4j.api.Seed4JProjectFilePath;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.replacement.OptionalReplacer;
+import com.seed4j.api.replacement.TextNeedleBeforeReplacer;
 import java.util.function.Consumer;
 
 public final class LogbackShortcuts {

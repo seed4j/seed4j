@@ -1,19 +1,19 @@
 package com.seed4j.generator.server.micronaut.dbmigration.liquibase;
 
+import static com.seed4j.api.Seed4JModule.artifactId;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.groupId;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
-import static com.seed4j.module.domain.Seed4JModule.artifactId;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.groupId;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
-import static com.seed4j.module.domain.Seed4JModule.to;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class MicronautLiquibaseModuleFactory {
 

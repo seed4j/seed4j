@@ -123,6 +123,44 @@ class RecipeTest implements RewriteTest {
   }
 
   @Test
+  void shouldReplaceStaticStarImportOfModuleByExplicitImports() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.module.domain.Seed4JModule.*;
+
+        import com.seed4j.module.domain.Seed4JModule;
+        import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+
+        class MyModuleFactory {
+
+          Seed4JModule buildModule(Seed4JModuleProperties properties) {
+            return moduleBuilder(properties).build();
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.api.Seed4JModule;
+        import com.seed4j.api.properties.Seed4JModuleProperties;
+
+        import static com.seed4j.api.Seed4JModule.moduleBuilder;
+
+        class MyModuleFactory {
+
+          Seed4JModule buildModule(Seed4JModuleProperties properties) {
+            return moduleBuilder(properties).build();
+          }
+        }
+        """
+      )
+    );
+  }
+
+  @Test
   void shouldKeepImportOfQualifiedNestedType() {
     rewriteRun(
       java(

@@ -1,6 +1,6 @@
 package com.seed4j.project.domain.download;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.util.Locale;
 
 public record ProjectName(String name) {

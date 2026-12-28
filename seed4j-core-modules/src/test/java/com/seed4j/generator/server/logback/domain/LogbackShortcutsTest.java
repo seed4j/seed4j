@@ -1,18 +1,18 @@
 package com.seed4j.generator.server.logback.domain;
 
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.generator.server.logback.domain.LogbackShortcuts.logbackLogger;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.path;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModule;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.testLogbackFile;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.LogLevel;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.LogLevel;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

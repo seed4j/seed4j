@@ -1,12 +1,14 @@
 package com.seed4j.module.infrastructure.secondary;
 
 import static com.seed4j.TestFileUtils.*;
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javaproperties.*;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.javaproperties.SpringFactories;
+import com.seed4j.api.javaproperties.SpringFactory;
+import com.seed4j.api.javaproperties.SpringFactoryType;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;

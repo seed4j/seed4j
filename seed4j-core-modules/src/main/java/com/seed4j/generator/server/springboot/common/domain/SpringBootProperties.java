@@ -1,6 +1,6 @@
 package com.seed4j.generator.server.springboot.common.domain;
 
-import com.seed4j.module.domain.javaproperties.ApplicationPropertiesFile;
+import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
 
 /**
  * Spring Boot application properties files, to use with {@code applicationProperties(...)}: files are searched in

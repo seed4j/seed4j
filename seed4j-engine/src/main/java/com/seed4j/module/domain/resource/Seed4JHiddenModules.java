@@ -1,6 +1,7 @@
 package com.seed4j.module.domain.resource;
 
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.resource.Seed4JModuleTag;
 import com.seed4j.shared.collection.domain.Seed4JCollections;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.util.Collection;

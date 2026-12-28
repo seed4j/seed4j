@@ -1,12 +1,12 @@
 package com.seed4j.generator.server.springboot.cucumbercommon.domain;
 
-import static com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.javaDependency;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
 
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 public final class CucumbersModules {
 

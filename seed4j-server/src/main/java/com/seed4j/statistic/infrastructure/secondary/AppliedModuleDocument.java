@@ -1,6 +1,6 @@
 package com.seed4j.statistic.infrastructure.secondary;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import com.seed4j.statistic.domain.AppliedModule;
 import java.time.Instant;

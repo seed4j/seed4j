@@ -1,11 +1,11 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import static com.seed4j.module.domain.Seed4JModule.LINE_BREAK;
+import static com.seed4j.api.Seed4JModule.LINE_BREAK;
 
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.startupcommand.DockerComposeFile;
-import com.seed4j.shared.error.domain.Assert;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.startupcommand.DockerComposeFile;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.nio.file.Files;

@@ -3,7 +3,7 @@ package com.seed4j.module.infrastructure.secondary.javadependency.maven;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
+import com.seed4j.api.javadependency.JavaDependencyScope;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;

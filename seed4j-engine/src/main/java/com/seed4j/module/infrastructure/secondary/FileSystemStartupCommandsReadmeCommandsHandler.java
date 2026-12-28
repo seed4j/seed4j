@@ -1,15 +1,18 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import static com.seed4j.module.domain.Seed4JModule.lineBeforeText;
-import static com.seed4j.module.domain.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.lineBeforeText;
+import static com.seed4j.api.Seed4JModule.path;
 
-import com.seed4j.module.domain.Seed4JModuleContext;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.module.domain.replacement.*;
-import com.seed4j.module.domain.startupcommand.Seed4JStartupCommand;
-import com.seed4j.module.domain.startupcommand.Seed4JStartupCommands;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModuleContext;
+import com.seed4j.api.Seed4JProjectFilePath;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.replacement.OptionalFileReplacer;
+import com.seed4j.api.replacement.OptionalReplacer;
+import com.seed4j.api.replacement.TextNeedleBeforeReplacer;
+import com.seed4j.api.startupcommand.Seed4JStartupCommand;
+import com.seed4j.api.startupcommand.Seed4JStartupCommands;
+import com.seed4j.module.domain.replacement.ContentReplacers;
 
 public class FileSystemStartupCommandsReadmeCommandsHandler {
 

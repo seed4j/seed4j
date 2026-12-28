@@ -1,7 +1,7 @@
 package com.seed4j.generator.server.javatool.frontendmaven;
 
-import static com.seed4j.module.domain.nodejs.NodePackageManager.NPM;
-import static com.seed4j.module.domain.nodejs.NodePackageManager.PNPM;
+import static com.seed4j.api.nodejs.NodePackageManager.NPM;
+import static com.seed4j.api.nodejs.NodePackageManager.PNPM;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleBuildFile;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleLibsVersionFile;
@@ -10,9 +10,9 @@ import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COM
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.nodejs.NodePackage;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.nodejs.NodePackage;
 import com.seed4j.module.domain.resource.FakeSeed4JModuleServices;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

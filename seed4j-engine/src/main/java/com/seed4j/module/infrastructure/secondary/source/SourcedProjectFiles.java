@@ -2,9 +2,9 @@ package com.seed4j.module.infrastructure.secondary.source;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-import com.seed4j.module.domain.ProjectFiles;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.error.Assert;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

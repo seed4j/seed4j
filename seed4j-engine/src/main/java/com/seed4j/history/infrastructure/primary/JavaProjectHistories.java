@@ -1,5 +1,6 @@
 package com.seed4j.history.infrastructure.primary;
 
+import com.seed4j.api.error.Assert;
 import com.seed4j.history.application.ProjectHistoryApplicationService;
 import com.seed4j.history.domain.ProjectAction;
 import com.seed4j.history.domain.ProjectActionToAppend;
@@ -7,7 +8,6 @@ import com.seed4j.history.domain.ProjectHistory;
 import com.seed4j.history.domain.ProjectPath;
 import com.seed4j.module.domain.AppliedModulesHistory;
 import com.seed4j.module.domain.Seed4JModuleApplied;
-import com.seed4j.shared.error.domain.Assert;
 
 public class JavaProjectHistories implements AppliedModulesHistory {
 

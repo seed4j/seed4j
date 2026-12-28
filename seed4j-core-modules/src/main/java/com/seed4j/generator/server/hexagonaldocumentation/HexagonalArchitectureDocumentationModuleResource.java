@@ -3,9 +3,9 @@ package com.seed4j.generator.server.hexagonaldocumentation;
 import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.APPLICATION_SERVICE_HEXAGONAL_ARCHITECTURE_DOCUMENTATION;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 @AutoService(Seed4JModuleResourceProvider.class)
 public class HexagonalArchitectureDocumentationModuleResource implements Seed4JModuleResourceProvider {

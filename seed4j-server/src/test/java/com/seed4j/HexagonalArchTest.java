@@ -28,6 +28,9 @@ class HexagonalArchTest {
   private static final String ROOT_PACKAGE = "com.seed4j";
   private static final String WIRE_PACKAGES = ROOT_PACKAGE.concat(".wire..");
 
+  // seed4j-api is the model shared by the modules and the engine: every domain can use it
+  private static final String API_PACKAGES = ROOT_PACKAGE.concat(".api..");
+
   // only the engine and the server are made of business contexts and shared kernels
   private static final List<Path> CONTEXTS_MODULES = Stream.of(".", "../seed4j-engine").map(Path::of).toList();
 
@@ -187,7 +190,7 @@ class HexagonalArchTest {
     }
 
     private String[] authorizedDomainPackages() {
-      return Stream.of(List.of("..domain.."), vanillaPackages, commonToolsAndUtilsPackages, sharedKernelsPackages)
+      return Stream.of(List.of("..domain..", API_PACKAGES), vanillaPackages, commonToolsAndUtilsPackages, sharedKernelsPackages)
         .flatMap(Collection::stream)
         .toArray(String[]::new);
     }

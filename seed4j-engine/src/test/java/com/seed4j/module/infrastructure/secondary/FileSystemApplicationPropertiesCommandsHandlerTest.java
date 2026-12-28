@@ -7,9 +7,9 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javaproperties.ApplicationProperties;
-import com.seed4j.module.domain.javaproperties.ApplicationProperty;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.javaproperties.ApplicationProperties;
+import com.seed4j.api.javaproperties.ApplicationProperty;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;

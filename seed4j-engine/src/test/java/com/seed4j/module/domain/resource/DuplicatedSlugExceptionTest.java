@@ -3,9 +3,9 @@ package com.seed4j.module.domain.resource;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.ErrorStatus;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.ErrorStatus;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +22,7 @@ class DuplicatedSlugExceptionTest {
     assertThat(exception.getMessage()).isEqualTo(
       "Module dummy is provided by several sources (core, extension), ensure that slugs are unique"
     );
-    assertThat(exception.key()).isEqualTo(ResourceErrorKey.DUPLICATED_SLUG);
+    assertThat(exception.key()).isEqualTo(ModulesResourcesErrorKey.DUPLICATED_SLUG);
     assertThat(exception.status()).isEqualTo(ErrorStatus.INTERNAL_SERVER_ERROR);
   }
 

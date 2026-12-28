@@ -1,13 +1,14 @@
 package com.seed4j.module.domain.resource;
 
-import com.seed4j.module.domain.Seed4JFeatureSlug;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.Seed4JModuleSlug;
-import com.seed4j.module.domain.landscape.Seed4JFeatureDependency;
-import com.seed4j.module.domain.landscape.Seed4JModuleDependency;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.Seed4JFeatureSlug;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.moduledependency.Seed4JFeatureDependency;
+import com.seed4j.api.moduledependency.Seed4JModuleDependency;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;

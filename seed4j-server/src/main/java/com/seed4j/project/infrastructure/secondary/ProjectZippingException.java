@@ -1,6 +1,6 @@
 package com.seed4j.project.infrastructure.secondary;
 
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
 
 class ProjectZippingException extends GeneratorException {
 

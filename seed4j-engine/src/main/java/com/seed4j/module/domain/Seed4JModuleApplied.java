@@ -1,7 +1,8 @@
 package com.seed4j.module.domain;
 
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import java.time.Instant;
 
 public record Seed4JModuleApplied(Seed4JModuleSlug slug, Seed4JModuleProperties properties, Instant time) {

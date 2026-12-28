@@ -1,16 +1,16 @@
 package com.seed4j.module.infrastructure.secondary.javadependency.maven;
 
-import com.seed4j.module.domain.javabuild.VersionSlug;
-import com.seed4j.module.domain.javadependency.JavaAnnotationProcessor;
-import com.seed4j.module.domain.javadependency.JavaAnnotationProcessors;
-import com.seed4j.module.domain.javadependency.JavaDependencies;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
-import com.seed4j.module.domain.javadependency.ProjectJavaDependencies;
-import com.seed4j.module.domain.javadependency.ProjectJavaDependenciesVersions;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.javabuild.VersionSlug;
+import com.seed4j.api.javadependency.JavaAnnotationProcessor;
+import com.seed4j.api.javadependency.JavaAnnotationProcessors;
+import com.seed4j.api.javadependency.JavaDependencies;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
+import com.seed4j.api.javadependency.ProjectJavaDependencies;
+import com.seed4j.api.javadependency.ProjectJavaDependenciesVersions;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.module.infrastructure.secondary.javadependency.Seed4JProjectFolderJavaDependenciesReader;
-import com.seed4j.shared.error.domain.GeneratorException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;

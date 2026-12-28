@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.nodejs;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum NodeErrorKey implements ErrorKey {
   INSTALL_ERROR("install-error");

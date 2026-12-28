@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.git;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum GitErrorKey implements ErrorKey {
   COMMIT_ERROR("git-commit-error"),

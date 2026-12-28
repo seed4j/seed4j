@@ -1,8 +1,8 @@
 package com.seed4j.shared.dependencies;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
-import com.seed4j.module.domain.resource.Seed4JDependenciesVersionsProvider;
+import com.seed4j.api.resource.Seed4JDependenciesVersions;
+import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
 
 @AutoService(Seed4JDependenciesVersionsProvider.class)
 public class Seed4JCoreDependenciesVersions implements Seed4JDependenciesVersionsProvider {

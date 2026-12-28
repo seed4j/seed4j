@@ -1,7 +1,7 @@
 package com.seed4j.module.domain.preset;
 
+import com.seed4j.api.error.Assert;
 import com.seed4j.shared.collection.domain.Seed4JCollections;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;

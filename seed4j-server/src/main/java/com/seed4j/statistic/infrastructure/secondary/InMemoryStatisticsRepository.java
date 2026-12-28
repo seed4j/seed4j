@@ -1,7 +1,7 @@
 package com.seed4j.statistic.infrastructure.secondary;
 
-import com.seed4j.module.domain.Seed4JModuleSlug;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.Assert;
 import com.seed4j.statistic.domain.AppliedModule;
 import com.seed4j.statistic.domain.Statistics;
 import com.seed4j.statistic.domain.StatisticsRepository;

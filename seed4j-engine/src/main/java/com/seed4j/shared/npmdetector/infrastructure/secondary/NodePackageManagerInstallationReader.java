@@ -1,6 +1,6 @@
 package com.seed4j.shared.npmdetector.infrastructure.secondary;
 
-import com.seed4j.module.domain.nodejs.NodePackageManager;
+import com.seed4j.api.nodejs.NodePackageManager;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;

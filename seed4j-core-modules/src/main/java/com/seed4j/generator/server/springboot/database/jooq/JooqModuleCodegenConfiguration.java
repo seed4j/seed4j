@@ -1,6 +1,6 @@
 package com.seed4j.generator.server.springboot.database.jooq;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 

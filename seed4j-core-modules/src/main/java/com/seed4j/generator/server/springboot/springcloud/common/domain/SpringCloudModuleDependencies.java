@@ -1,11 +1,11 @@
 package com.seed4j.generator.server.springboot.springcloud.common.domain;
 
-import static com.seed4j.module.domain.Seed4JModule.groupId;
+import static com.seed4j.api.Seed4JModule.groupId;
 
-import com.seed4j.module.domain.javabuild.GroupId;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
-import com.seed4j.module.domain.javadependency.JavaDependencyType;
+import com.seed4j.api.javabuild.GroupId;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
+import com.seed4j.api.javadependency.JavaDependencyType;
 
 public final class SpringCloudModuleDependencies {
 

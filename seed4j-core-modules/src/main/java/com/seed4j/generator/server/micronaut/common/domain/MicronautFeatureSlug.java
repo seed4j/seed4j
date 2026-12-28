@@ -1,6 +1,6 @@
 package com.seed4j.generator.server.micronaut.common.domain;
 
-import com.seed4j.module.domain.resource.Seed4JFeatureSlugFactory;
+import com.seed4j.api.resource.Seed4JFeatureSlugFactory;
 
 public enum MicronautFeatureSlug implements Seed4JFeatureSlugFactory {
   MICRONAUT_CACHE("micronaut-cache"),

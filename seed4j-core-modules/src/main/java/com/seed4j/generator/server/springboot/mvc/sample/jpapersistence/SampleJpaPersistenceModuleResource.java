@@ -6,11 +6,11 @@ import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.SAMPLE_JPA_PERS
 import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.SPRING_BOOT_CUCUMBER_JPA_RESET;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 @AutoService(Seed4JModuleResourceProvider.class)
 public class SampleJpaPersistenceModuleResource implements Seed4JModuleResourceProvider {

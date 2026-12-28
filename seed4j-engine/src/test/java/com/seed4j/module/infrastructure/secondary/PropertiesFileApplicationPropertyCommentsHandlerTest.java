@@ -1,8 +1,8 @@
 package com.seed4j.module.infrastructure.secondary;
 
 import static com.seed4j.TestFileUtils.*;
-import static com.seed4j.module.domain.Seed4JModule.comment;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.comment;
+import static com.seed4j.api.Seed4JModule.propertyKey;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 

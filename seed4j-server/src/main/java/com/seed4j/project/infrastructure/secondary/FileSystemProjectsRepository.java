@@ -1,9 +1,9 @@
 package com.seed4j.project.infrastructure.secondary;
 
+import com.seed4j.api.error.Assert;
 import com.seed4j.project.domain.ProjectPath;
 import com.seed4j.project.domain.ProjectsRepository;
 import com.seed4j.project.domain.download.Project;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 

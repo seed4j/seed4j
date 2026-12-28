@@ -2,7 +2,7 @@ package com.seed4j;
 
 import static org.assertj.core.api.Assertions.*;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;

@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(name = "ModuleToApply", description = "Information for a module to apply")

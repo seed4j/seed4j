@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.preset;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 
 public record PresetName(String name) {
   public PresetName {

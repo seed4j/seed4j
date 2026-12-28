@@ -2,7 +2,8 @@ package com.seed4j.module.domain.landscape;
 
 import static java.util.function.Predicate.not;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.stream.Stream;

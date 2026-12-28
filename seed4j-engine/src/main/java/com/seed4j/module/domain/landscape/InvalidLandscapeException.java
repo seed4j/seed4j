@@ -1,7 +1,7 @@
 package com.seed4j.module.domain.landscape;
 
-import com.seed4j.module.domain.Seed4JSlug;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Seed4JSlug;
+import com.seed4j.api.error.GeneratorException;
 import java.util.Collection;
 import java.util.stream.Collectors;
 

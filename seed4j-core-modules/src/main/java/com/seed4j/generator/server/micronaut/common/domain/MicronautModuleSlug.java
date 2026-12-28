@@ -1,9 +1,9 @@
 package com.seed4j.generator.server.micronaut.common.domain;
 
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.RANK_D;
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_D;
 
-import com.seed4j.module.domain.resource.Seed4JModuleRank;
-import com.seed4j.module.domain.resource.Seed4JModuleSlugFactory;
+import com.seed4j.api.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleSlugFactory;
 
 public enum MicronautModuleSlug implements Seed4JModuleSlugFactory {
   MICRONAUT("micronaut"),

@@ -2,20 +2,20 @@ package com.seed4j.module.infrastructure.secondary;
 
 import static com.seed4j.TestFileUtils.content;
 import static com.seed4j.TestFileUtils.loadDefaultProperties;
+import static com.seed4j.api.Seed4JModule.comment;
+import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.module.domain.Seed4JEngineFixture.MAIN_BOOTSTRAP_PROPERTIES_FILE;
 import static com.seed4j.module.domain.Seed4JEngineFixture.MAIN_PROPERTIES_FILE;
 import static com.seed4j.module.domain.Seed4JEngineFixture.TEST_BOOTSTRAP_PROPERTIES_FILE;
 import static com.seed4j.module.domain.Seed4JEngineFixture.TEST_PROPERTIES_FILE;
-import static com.seed4j.module.domain.Seed4JModule.comment;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javaproperties.ApplicationPropertyComment;
-import com.seed4j.module.domain.javaproperties.ApplicationPropertyComments;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.javaproperties.ApplicationPropertyComment;
+import com.seed4j.api.javaproperties.ApplicationPropertyComments;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.List;

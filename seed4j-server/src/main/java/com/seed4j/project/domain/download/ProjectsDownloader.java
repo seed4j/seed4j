@@ -1,9 +1,9 @@
 package com.seed4j.project.domain.download;
 
+import com.seed4j.api.error.Assert;
 import com.seed4j.project.domain.ProjectPath;
 import com.seed4j.project.domain.ProjectsRepository;
 import com.seed4j.project.domain.UnknownProjectException;
-import com.seed4j.shared.error.domain.Assert;
 import com.seed4j.shared.projectfolder.domain.ProjectFolder;
 
 public class ProjectsDownloader {

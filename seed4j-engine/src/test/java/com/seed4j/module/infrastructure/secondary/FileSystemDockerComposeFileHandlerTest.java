@@ -3,16 +3,16 @@ package com.seed4j.module.infrastructure.secondary;
 import static com.seed4j.TestFileUtils.contentNormalizingNewLines;
 import static com.seed4j.TestFileUtils.loadDefaultProperties;
 import static com.seed4j.TestFileUtils.tmpDirForTest;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.module.domain.Seed4JEngineFixture.allProperties;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.module.domain.standalonedocker.Seed4JModuleDockerComposeFile;
-import com.seed4j.module.domain.startupcommand.DockerComposeFile;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.standalonedocker.Seed4JModuleDockerComposeFile;
+import com.seed4j.api.startupcommand.DockerComposeFile;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 

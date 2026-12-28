@@ -1,17 +1,17 @@
 package com.seed4j.generator.server.springboot.mvc.security.oauth2.auth0;
 
-import static com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition.mandatoryStringProperty;
+import static com.seed4j.api.resource.Seed4JModulePropertyDefinition.mandatoryStringProperty;
 import static com.seed4j.shared.slug.domain.Seed4JCoreFeatureSlug.OAUTH_PROVIDER;
 import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.SPRING_BOOT_OAUTH_2;
 import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.SPRING_BOOT_OAUTH_2_AUTH_0;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
-import com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModulePropertyDefinition;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 @AutoService(Seed4JModuleResourceProvider.class)
 public class OAuth2Auth0ModuleResource implements Seed4JModuleResourceProvider {

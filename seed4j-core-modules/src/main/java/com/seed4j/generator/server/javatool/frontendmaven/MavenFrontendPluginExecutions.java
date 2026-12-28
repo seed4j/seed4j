@@ -1,12 +1,12 @@
 package com.seed4j.generator.server.javatool.frontendmaven;
 
-import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.GENERATE_RESOURCES;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.TEST;
+import static com.seed4j.api.Seed4JModule.pluginExecution;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.GENERATE_RESOURCES;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.TEST;
 
-import com.seed4j.module.domain.mavenplugin.MavenPluginExecution;
-import com.seed4j.module.domain.mavenplugin.MavenPluginExecutionGoal;
-import com.seed4j.module.domain.nodejs.NodePackageManager;
+import com.seed4j.api.mavenplugin.MavenPluginExecution;
+import com.seed4j.api.mavenplugin.MavenPluginExecutionGoal;
+import com.seed4j.api.nodejs.NodePackageManager;
 
 final class MavenFrontendPluginExecutions {
 

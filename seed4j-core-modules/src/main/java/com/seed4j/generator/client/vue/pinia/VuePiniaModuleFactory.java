@@ -1,11 +1,11 @@
 package com.seed4j.generator.client.vue.pinia;
 
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.VUE;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class VuePiniaModuleFactory {
 

@@ -1,6 +1,6 @@
 package com.seed4j.project.domain.download;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum DownloadErrorKey implements ErrorKey {
   INVALID_DOWNLOAD("invalid-download-folder");

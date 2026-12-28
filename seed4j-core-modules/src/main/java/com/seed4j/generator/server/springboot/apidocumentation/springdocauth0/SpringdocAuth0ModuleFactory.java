@@ -1,15 +1,15 @@
 package com.seed4j.generator.server.springboot.apidocumentation.springdocauth0;
 
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.generator.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.javaproperties.ApplicationPropertiesFile;
-import com.seed4j.module.domain.javaproperties.PropertyValue;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
+import com.seed4j.api.javaproperties.PropertyValue;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class SpringdocAuth0ModuleFactory {
 

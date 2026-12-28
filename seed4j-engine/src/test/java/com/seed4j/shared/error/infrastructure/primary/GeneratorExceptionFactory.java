@@ -1,6 +1,6 @@
 package com.seed4j.shared.error.infrastructure.primary;
 
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
 
 public final class GeneratorExceptionFactory {
 

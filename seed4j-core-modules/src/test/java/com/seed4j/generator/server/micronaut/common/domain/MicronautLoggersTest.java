@@ -1,17 +1,17 @@
 package com.seed4j.generator.server.micronaut.common.domain;
 
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautLoggers.micronautMainLogger;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautLoggers.micronautTestLogger;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.fileFromClasspath;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.LogLevel;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.LogLevel;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.ModuleFile;
 import org.junit.jupiter.api.Test;
 

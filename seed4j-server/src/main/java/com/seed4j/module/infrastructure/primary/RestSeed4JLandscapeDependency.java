@@ -1,7 +1,7 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.landscape.Seed4JLandscapeDependency;
-import com.seed4j.module.domain.landscape.Seed4JLandscapeElementType;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
+import com.seed4j.api.moduledependency.Seed4JLandscapeElementType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 

@@ -2,10 +2,10 @@ package com.seed4j.module.infrastructure.secondary;
 
 import static com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModulesRepository.*;
 
-import com.seed4j.module.domain.javaproperties.SpringFactories;
-import com.seed4j.module.domain.javaproperties.SpringFactory;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javaproperties.SpringFactories;
+import com.seed4j.api.javaproperties.SpringFactory;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 

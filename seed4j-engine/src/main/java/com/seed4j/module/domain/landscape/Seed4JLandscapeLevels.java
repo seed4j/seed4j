@@ -1,10 +1,11 @@
 package com.seed4j.module.domain.landscape;
 
-import com.seed4j.module.domain.Seed4JFeatureSlug;
-import com.seed4j.module.domain.Seed4JSlug;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
+import com.seed4j.api.Seed4JFeatureSlug;
+import com.seed4j.api.Seed4JSlug;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;

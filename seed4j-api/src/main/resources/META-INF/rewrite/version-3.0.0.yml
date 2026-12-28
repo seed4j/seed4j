@@ -3,6 +3,7 @@ name: com.seed4j.api.UpgradeSeed4JApi_3.0.0
 displayName: Migrate to the seed4j-api 3.0 packages
 description: Moves the seed4j-api types from com.seed4j.module.domain and com.seed4j.shared.error.domain to com.seed4j.api.
 recipeList:
+  - com.seed4j.api.StaticStarImport_Seed4JModule
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: com.seed4j.module.domain.nodejs.Seed4JNodePackagesVersionSource.COMMON
       fullyQualifiedConstantName: com.seed4j.module.domain.nodejs.NodePackagesVersionSource.COMMON
@@ -1122,3 +1123,20 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.TooManyElementsException$TooManyElementsExceptionBuilder
       newFullyQualifiedTypeName: com.seed4j.api.error.TooManyElementsException$TooManyElementsExceptionBuilder
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.seed4j.api.StaticStarImport_Seed4JModule
+displayName: Keep the static star import of Seed4JModule
+description: Keeps the static star import of Seed4JModule, that ChangeType loses.
+preconditions:
+  - org.openrewrite.text.Find:
+      find: 'import static com\.seed4j\.module\.domain\.Seed4JModule\.\*;'
+      regex: true
+recipeList:
+  - org.openrewrite.java.NoStaticImport:
+      methodPattern: 'com.seed4j.module.domain.Seed4JModule *(..)'
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.Seed4JModule
+      newFullyQualifiedTypeName: com.seed4j.api.Seed4JModule
+  - org.openrewrite.java.UseStaticImport:
+      methodPattern: 'com.seed4j.api.Seed4JModule *(..)'

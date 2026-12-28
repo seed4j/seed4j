@@ -1,7 +1,7 @@
 package com.seed4j.module.infrastructure.secondary.javadependency;
 
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 
 class MissingJavaBuildConfigurationException extends GeneratorException {
 

@@ -1,15 +1,15 @@
 package com.seed4j.module.domain.resource;
 
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.GeneratorException;
 import java.util.Collection;
 import java.util.List;
 
 class DuplicatedSlugException extends GeneratorException {
 
   public DuplicatedSlugException(Seed4JModuleSlug slug, Collection<Seed4JModuleSourceId> sources) {
-    super(internalServerError(ResourceErrorKey.DUPLICATED_SLUG).message(buildMessage(slug, sources)));
+    super(internalServerError(ModulesResourcesErrorKey.DUPLICATED_SLUG).message(buildMessage(slug, sources)));
   }
 
   private static String buildMessage(Seed4JModuleSlug slug, Collection<Seed4JModuleSourceId> sources) {

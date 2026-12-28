@@ -1,10 +1,10 @@
 package com.seed4j.shared.slug.domain;
 
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.*;
+import static com.seed4j.api.resource.Seed4JModuleRank.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleRank;
 import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;

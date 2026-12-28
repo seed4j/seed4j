@@ -1,5 +1,6 @@
 package com.seed4j.engine;
 
+import com.seed4j.api.error.Assert;
 import com.seed4j.history.application.ProjectHistoryApplicationService;
 import com.seed4j.history.infrastructure.primary.JavaProjectHistories;
 import com.seed4j.history.infrastructure.primary.ProjectHistorySummary;
@@ -36,7 +37,6 @@ import com.seed4j.module.infrastructure.secondary.nodejs.LazyNodePackagesInstall
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JSourcesVersions;
 import com.seed4j.module.infrastructure.secondary.source.SourcesJavaDependenciesVersionsRepository;
-import com.seed4j.shared.error.domain.Assert;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

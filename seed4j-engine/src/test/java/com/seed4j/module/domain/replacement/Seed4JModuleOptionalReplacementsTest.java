@@ -1,14 +1,16 @@
 package com.seed4j.module.domain.replacement;
 
-import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.replacement.ReplacementCondition.*;
+import static com.seed4j.api.Seed4JModule.*;
+import static com.seed4j.api.replacement.ReplacementCondition.*;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.GeneratedProjectRepository;
+import com.seed4j.api.GeneratedProjectRepository;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.replacement.Seed4JModuleOptionalReplacementsFactory;
+import com.seed4j.api.replacement.TextReplacer;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

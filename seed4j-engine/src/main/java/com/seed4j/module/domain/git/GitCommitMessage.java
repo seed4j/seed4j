@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.git;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 
 public record GitCommitMessage(String message) {
   public GitCommitMessage {

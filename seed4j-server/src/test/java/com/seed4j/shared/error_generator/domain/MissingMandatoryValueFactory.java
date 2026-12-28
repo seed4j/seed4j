@@ -1,6 +1,6 @@
 package com.seed4j.shared.error_generator.domain;
 
-import com.seed4j.shared.error.domain.MissingMandatoryValueException;
+import com.seed4j.api.error.MissingMandatoryValueException;
 
 public final class MissingMandatoryValueFactory {
 

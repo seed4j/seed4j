@@ -1,11 +1,14 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.module.domain.*;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.postaction.Seed4JModuleExecutionContext;
+import com.seed4j.module.domain.AppliedModulesHistory;
+import com.seed4j.module.domain.Seed4JModuleApplied;
+import com.seed4j.module.domain.Seed4JModuleChanges;
+import com.seed4j.module.domain.Seed4JModulesRepository;
 import com.seed4j.module.domain.landscape.Seed4JLandscape;
-import com.seed4j.module.domain.postaction.Seed4JModuleExecutionContext;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import com.seed4j.module.infrastructure.secondary.javadependency.FileSystemJavaBuildCommandsHandler;
-import com.seed4j.shared.error.domain.Assert;
 
 public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepository {
 

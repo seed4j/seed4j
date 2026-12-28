@@ -2,7 +2,7 @@ package com.seed4j;
 
 import static java.nio.file.StandardCopyOption.*;
 
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.io.IOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;

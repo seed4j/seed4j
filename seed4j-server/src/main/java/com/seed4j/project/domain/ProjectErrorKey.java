@@ -1,6 +1,6 @@
 package com.seed4j.project.domain;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum ProjectErrorKey implements ErrorKey {
   UNKNOWN_PROJECT("unknown-project-folder");

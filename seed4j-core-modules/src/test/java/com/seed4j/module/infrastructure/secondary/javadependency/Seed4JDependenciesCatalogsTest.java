@@ -3,8 +3,8 @@ package com.seed4j.module.infrastructure.secondary.javadependency;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javadependency.JavaDependenciesVersions;
-import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
+import com.seed4j.api.javadependency.JavaDependenciesVersions;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
 import com.seed4j.module.infrastructure.secondary.javadependency.gradle.VersionsCatalog;
 import com.seed4j.module.infrastructure.secondary.source.VersionsFiles;
 import java.io.IOException;

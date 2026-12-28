@@ -1,6 +1,6 @@
 package com.seed4j.project.infrastructure.secondary;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum ProjectErrorKey implements ErrorKey {
   FORMATTING_ERROR("project-formatting-error"),

@@ -1,0 +1,29 @@
+package com.seed4j.api.properties;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+
+import com.seed4j.UnitTest;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+@UnitTest
+class Seed4JServerPortTest {
+
+  @Test
+  void shouldGetServerPortFromPort() {
+    assertThat(new Seed4JServerPort(9000).get()).isEqualTo(9000);
+  }
+
+  @ParameterizedTest
+  @CsvSource({ "-90000,com.seed4j.api.error.NumberValueTooLowException", "90000,com.seed4j.api.error.NumberValueTooHighException" })
+  void shouldValidatePortNumbers(int port, Class<Exception> exceptionClass) {
+    assertThatExceptionOfType(exceptionClass).isThrownBy(() -> new Seed4JServerPort(port));
+  }
+
+  @Test
+  void testToStringShowsPortNumber() {
+    assertThat(new Seed4JServerPort(9000)).hasToString("9000");
+  }
+}

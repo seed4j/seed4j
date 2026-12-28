@@ -1,6 +1,6 @@
 package com.seed4j.shared.slug.domain;
 
-import com.seed4j.module.domain.resource.Seed4JFeatureSlugFactory;
+import com.seed4j.api.resource.Seed4JFeatureSlugFactory;
 
 public enum Seed4JCoreFeatureSlug implements Seed4JFeatureSlugFactory {
   ANGULAR_AUTHENTICATION("angular-authentication"),

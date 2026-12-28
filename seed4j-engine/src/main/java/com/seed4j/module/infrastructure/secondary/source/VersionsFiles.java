@@ -1,8 +1,8 @@
 package com.seed4j.module.infrastructure.secondary.source;
 
-import com.seed4j.module.domain.docker.DockerImageVersion;
-import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
-import com.seed4j.module.domain.nodejs.NodePackage;
+import com.seed4j.api.docker.DockerImageVersion;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
+import com.seed4j.api.nodejs.NodePackage;
 import com.seed4j.module.infrastructure.secondary.javadependency.gradle.VersionsCatalog;
 import java.util.Collection;
 import java.util.List;

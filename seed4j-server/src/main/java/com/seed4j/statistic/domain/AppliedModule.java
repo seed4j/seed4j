@@ -1,6 +1,6 @@
 package com.seed4j.statistic.domain;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.time.Instant;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;

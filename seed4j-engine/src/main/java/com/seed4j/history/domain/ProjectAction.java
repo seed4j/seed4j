@@ -1,6 +1,6 @@
 package com.seed4j.history.domain;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.time.Instant;
 import java.util.Map;
 

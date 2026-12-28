@@ -1,26 +1,26 @@
 package com.seed4j.generator.server.micronaut.database.jpa;
 
+import static com.seed4j.api.Seed4JModule.artifactId;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.groupId;
+import static com.seed4j.api.Seed4JModule.javaAnnotationProcessor;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautLoggers.micronautMainLogger;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautLoggers.micronautTestLogger;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
-import static com.seed4j.module.domain.Seed4JModule.artifactId;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.groupId;
-import static com.seed4j.module.domain.Seed4JModule.javaAnnotationProcessor;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
-import static com.seed4j.module.domain.Seed4JModule.toSrcMainJava;
 
-import com.seed4j.module.domain.LogLevel;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.javabuild.GroupId;
-import com.seed4j.module.domain.javaproperties.PropertyKey;
-import com.seed4j.module.domain.javaproperties.PropertyValue;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.LogLevel;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.javabuild.GroupId;
+import com.seed4j.api.javaproperties.PropertyKey;
+import com.seed4j.api.javaproperties.PropertyValue;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class MicronautDataJpaModuleFactory {
 

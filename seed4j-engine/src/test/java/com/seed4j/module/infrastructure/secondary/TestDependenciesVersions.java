@@ -1,8 +1,8 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.module.domain.nodejs.NodePackagesVersionSource;
-import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
-import com.seed4j.module.domain.resource.Seed4JDependenciesVersionsProvider;
+import com.seed4j.api.nodejs.NodePackagesVersionSource;
+import com.seed4j.api.resource.Seed4JDependenciesVersions;
+import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
 import java.util.List;
 
 /**

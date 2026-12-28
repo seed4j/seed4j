@@ -10,6 +10,7 @@ import com.seed4j.shared.error.domain.MissingMandatoryValueException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.JarURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLConnection;
@@ -51,9 +52,13 @@ class Seed4JModuleSourceTest {
 
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jar.toUri().toURL());
 
-    assertThat(source.id().value()).startsWith("jar:file:").endsWith("sample.jar!/");
-    assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
-    assertThat(source.read("/generator/missing.txt")).isEmpty();
+    try {
+      assertThat(source.id().value()).startsWith("jar:file:").endsWith("sample.jar!/");
+      assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
+      assertThat(source.read("/generator/missing.txt")).isEmpty();
+    } finally {
+      releaseCachedJar(jar);
+    }
   }
 
   @Test
@@ -63,8 +68,12 @@ class Seed4JModuleSourceTest {
 
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jarUrl);
 
-    assertThat(source.id().value()).isEqualTo(jarUrl.toString());
-    assertThat(source.read("/generator/a.txt")).isPresent();
+    try {
+      assertThat(source.id().value()).isEqualTo(jarUrl.toString());
+      assertThat(source.read("/generator/a.txt")).isPresent();
+    } finally {
+      releaseCachedJar(jar);
+    }
   }
 
   @Test
@@ -142,6 +151,14 @@ class Seed4JModuleSourceTest {
     protected URLConnection openConnection(URL url) {
       throw new UnsupportedOperationException();
     }
+  }
+
+  // The JDK keeps the jar files read through jar: URLs open in a cache: Windows can't delete the temporary folder until
+  // the cached jar is closed
+  private static void releaseCachedJar(Path jar) throws IOException {
+    URL jarUrl = URI.create("jar:" + jar.toUri() + "!/").toURL();
+
+    ((JarURLConnection) jarUrl.openConnection()).getJarFile().close();
   }
 
   private static Path jarWith(Path folder, String entry, String content) throws IOException {

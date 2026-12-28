@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.application.Seed4JModulesApplicationService;
+import com.seed4j.engine.Seed4JEngine;
 import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
 import com.seed4j.module.domain.properties.Seed4JModuleProperties;
@@ -19,17 +19,17 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api")
 class ModulesResource {
 
-  private final Seed4JModulesApplicationService modules;
+  private final Seed4JEngine modules;
   private final ProjectFolder projectFolder;
 
   private final RestSeed4JModules modulesList;
   private final RestSeed4JLandscape modulesLandscape;
 
-  public ModulesResource(Seed4JModulesApplicationService modules, ProjectFolder projectFolder) {
+  public ModulesResource(Seed4JEngine modules, ProjectFolder projectFolder) {
     this.modules = modules;
     this.projectFolder = projectFolder;
 
-    modulesList = RestSeed4JModules.from(modules.resources());
+    modulesList = RestSeed4JModules.from(modules.modules());
     modulesLandscape = RestSeed4JLandscape.from(modules.landscape());
   }
 
@@ -61,13 +61,13 @@ class ModulesResource {
   @Hidden
   @GetMapping("modules/{slug}")
   public RestSeed4JModulePropertiesDefinition propertiesDefinition(@PathVariable("slug") String slug) {
-    Seed4JModuleResource module = modules.resources().get(new Seed4JModuleSlug(slug));
+    Seed4JModuleResource module = modules.modules().get(new Seed4JModuleSlug(slug));
     return RestSeed4JModulePropertiesDefinition.from(module.propertiesDefinition());
   }
 
   @Operation(summary = "Get presets configuration")
   @GetMapping(path = "/presets", produces = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<RestPresets> getPresets() {
-    return ResponseEntity.ok(RestPresets.from(modules.getPresets()));
+    return ResponseEntity.ok(RestPresets.from(modules.presets()));
   }
 }

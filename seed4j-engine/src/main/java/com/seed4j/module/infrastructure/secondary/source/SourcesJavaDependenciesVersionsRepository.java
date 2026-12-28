@@ -4,9 +4,7 @@ import com.seed4j.module.domain.javadependency.JavaDependenciesVersions;
 import com.seed4j.module.domain.javadependency.JavaDependenciesVersionsRepository;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.shared.error.domain.Assert;
-import org.springframework.stereotype.Repository;
 
-@Repository
 public class SourcesJavaDependenciesVersionsRepository implements JavaDependenciesVersionsRepository {
 
   private final Seed4JSourcesVersions versions;

@@ -5,9 +5,7 @@ import com.seed4j.module.domain.javaproperties.ApplicationProperty;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.shared.error.domain.Assert;
 import java.util.function.Consumer;
-import org.springframework.stereotype.Service;
 
-@Service
 class FileSystemApplicationPropertiesCommandsHandler {
 
   public void handle(Seed4JProjectFolder projectFolder, ApplicationProperties properties) {

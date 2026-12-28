@@ -32,22 +32,9 @@
       <artifactId>seed4j-api</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-context</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-autoconfigure</artifactId>
-    </dependency>
-    <dependency>
-      <!-- auto-configures the JSON mapper the engine uses -->
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-jackson</artifactId>
-      <scope>runtime</scope>
+      <!-- the engine logs with SLF4J and leaves the implementation to its users -->
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
     </dependency>
     <dependency>
       <groupId>tools.jackson.core</groupId>

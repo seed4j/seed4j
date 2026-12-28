@@ -13,9 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.function.Consumer;
-import org.springframework.stereotype.Service;
 
-@Service
 public class FileSystemReplacer {
 
   private final TemplateRenderer templateRenderer;

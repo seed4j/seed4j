@@ -8,9 +8,7 @@ import com.seed4j.history.domain.ProjectPath;
 import com.seed4j.module.domain.AppliedModulesHistory;
 import com.seed4j.module.domain.Seed4JModuleApplied;
 import com.seed4j.shared.error.domain.Assert;
-import org.springframework.stereotype.Service;
 
-@Service
 public class JavaProjectHistories implements AppliedModulesHistory {
 
   private final ProjectHistoryApplicationService histories;

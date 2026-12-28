@@ -6,9 +6,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 
-@Service
 @ExcludeFromGeneratedCodeCoverage(reason = "Cases can only be tested by using different computers")
 public class NodePackageManagerInstallationReader {
 

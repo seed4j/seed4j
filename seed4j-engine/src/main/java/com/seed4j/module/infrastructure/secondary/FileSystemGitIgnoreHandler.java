@@ -15,10 +15,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.function.Consumer;
-import org.springframework.stereotype.Service;
 
-@Service
-class FileSystemGitIgnoreHandler {
+public class FileSystemGitIgnoreHandler {
 
   private static final String GIT_IGNORE_FILE_PATH = ".gitignore";
   private final FileSystemReplacer fileReplacer;

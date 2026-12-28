@@ -36,10 +36,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
-import org.springframework.stereotype.Service;
 
-@Service
-class FileSystemPackageJsonHandler {
+public class FileSystemPackageJsonHandler {
 
   private static final String QUOTE = "\"";
   private static final String LINE_END = ",";

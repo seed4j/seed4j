@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.module.application.Seed4JModulesApplicationService;
+import com.seed4j.engine.Seed4JEngine;
 import com.seed4j.module.domain.Seed4JModule;
 import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
@@ -13,7 +13,6 @@ import com.seed4j.module.domain.resource.Seed4JModuleTags;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.infrastructure.secondary.file.MustacheTemplateRenderer;
-import com.seed4j.module.infrastructure.secondary.git.JGitGitRepository;
 import com.seed4j.module.infrastructure.secondary.javabuild.FileSystemProjectJavaBuildToolRepository;
 import com.seed4j.module.infrastructure.secondary.javadependency.FileSystemJavaBuildCommandsHandler;
 import com.seed4j.module.infrastructure.secondary.javadependency.JavaDependenciesFixture;
@@ -40,10 +39,10 @@ public final class TestSeed4JModules {
   }
 
   private static void apply(Seed4JModule module, Seed4JModuleSources sources, Seed4JSourcesVersions versions, Seed4JModuleSourceId source) {
-    applicationService(module, sources, versions, source).apply(new Seed4JModuleToApply(SLUG, module.properties()));
+    engine(module, sources, versions, source).apply(new Seed4JModuleToApply(SLUG, module.properties()));
   }
 
-  private static Seed4JModulesApplicationService applicationService(
+  private static Seed4JEngine engine(
     Seed4JModule module,
     Seed4JModuleSources sources,
     Seed4JSourcesVersions versions,
@@ -64,16 +63,12 @@ public final class TestSeed4JModules {
       new FileSystemStartupCommandsReadmeCommandsHandler(fileReplacer)
     );
 
-    return new Seed4JModulesApplicationService(
-      moduleApplied -> {},
-      modulesRepository,
-      new SourcesJavaDependenciesVersionsRepository(versions),
-      JavaDependenciesFixture.projectVersionsRepository(),
-      new FileSystemProjectJavaBuildToolRepository(),
-      new JGitGitRepository(),
-      new FileSystemGeneratedProjectRepository(),
-      () -> new Presets(List.of())
-    );
+    return Seed4JEngine.builder()
+      .modules(modulesRepository)
+      .javaVersions(new SourcesJavaDependenciesVersionsRepository(versions))
+      .projectDependencies(JavaDependenciesFixture.projectVersionsRepository())
+      .presets(() -> new Presets(List.of()))
+      .build();
   }
 
   private static Seed4JModuleResource resource(Seed4JModule module) {

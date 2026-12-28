@@ -11,10 +11,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
-import org.springframework.stereotype.Repository;
 
-@Repository
-class FileSystemGeneratedProjectRepository implements GeneratedProjectRepository {
+public class FileSystemGeneratedProjectRepository implements GeneratedProjectRepository {
 
   @Override
   public Seed4JProjectFilesPaths list(Seed4JProjectFolder folder, Seed4JFileMatcher files) {

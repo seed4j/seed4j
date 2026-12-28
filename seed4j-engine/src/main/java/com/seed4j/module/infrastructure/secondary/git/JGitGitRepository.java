@@ -15,9 +15,7 @@ import org.eclipse.jgit.api.errors.JGitInternalException;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Repository;
 
-@Repository
 public class JGitGitRepository implements GitRepository {
 
   private static final Logger log = LoggerFactory.getLogger(JGitGitRepository.class);

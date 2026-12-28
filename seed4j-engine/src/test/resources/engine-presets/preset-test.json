@@ -1,0 +1,8 @@
+{
+  "presets": [
+    {
+      "name": "Test preset",
+      "modules": ["slug"]
+    }
+  ]
+}

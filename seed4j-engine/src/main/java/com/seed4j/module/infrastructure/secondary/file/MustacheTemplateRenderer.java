@@ -17,9 +17,7 @@ import java.io.StringWriter;
 import java.io.Writer;
 import java.util.List;
 import java.util.Map;
-import org.springframework.stereotype.Component;
 
-@Component
 public final class MustacheTemplateRenderer implements TemplateRenderer {
 
   private final MustacheFactory mustacheFactory = new CustomMustacheFactory();

@@ -20,13 +20,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-import org.springframework.stereotype.Repository;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectWriter;
 
-@Repository
-class FileSystemProjectHistoryRepository implements ProjectHistoryRepository {
+public class FileSystemProjectHistoryRepository implements ProjectHistoryRepository {
 
   private static final String PATH_PARAMETER = "path";
 

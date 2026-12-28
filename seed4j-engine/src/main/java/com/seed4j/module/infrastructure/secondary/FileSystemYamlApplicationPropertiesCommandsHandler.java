@@ -6,9 +6,7 @@ import com.seed4j.module.domain.javaproperties.ApplicationProperty;
 import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.shared.error.domain.Assert;
 import java.util.function.Consumer;
-import org.springframework.stereotype.Service;
 
-@Service
 class FileSystemYamlApplicationPropertiesCommandsHandler {
 
   public void handle(Indentation indentation, Seed4JProjectFolder projectFolder, ApplicationProperties properties) {

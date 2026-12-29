@@ -1,7 +1,7 @@
 package com.seed4j.api;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModulesFixture.testModuleProperties;
+import static com.seed4j.engine.apply.Seed4JModulesFixture.testModuleProperties;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 

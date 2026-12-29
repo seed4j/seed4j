@@ -1,12 +1,12 @@
 package com.seed4j.api.javadependency;
 
 import static com.seed4j.api.Seed4JModule.javaDependency;
-import static com.seed4j.module.domain.Seed4JEngineFixture.currentJavaDependenciesVersion;
-import static com.seed4j.module.domain.Seed4JEngineFixture.defaultVersionDependency;
-import static com.seed4j.module.domain.Seed4JEngineFixture.optionalTestDependency;
-import static com.seed4j.module.domain.Seed4JEngineFixture.optionalTestDependencyBuilder;
-import static com.seed4j.module.domain.Seed4JEngineFixture.springBootDependencyManagement;
-import static com.seed4j.module.domain.Seed4JEngineFixture.springBootVersion;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.currentJavaDependenciesVersion;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.defaultVersionDependency;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.optionalTestDependency;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.optionalTestDependencyBuilder;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.springBootDependencyManagement;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.springBootVersion;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

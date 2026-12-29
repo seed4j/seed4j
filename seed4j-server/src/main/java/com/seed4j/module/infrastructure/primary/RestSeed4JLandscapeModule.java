@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.moduledependency.Seed4JLandscapeElementType;
 import com.seed4j.api.resource.Seed4JModuleRank;
-import com.seed4j.module.domain.landscape.Seed4JLandscapeModule;
+import com.seed4j.engine.catalog.Seed4JLandscapeModule;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import java.util.Collection;

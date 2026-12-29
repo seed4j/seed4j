@@ -1,0 +1,30 @@
+package com.seed4j.engine.javabuild;
+
+import com.seed4j.api.javadependency.ProjectJavaDependencies;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import java.util.Collection;
+import java.util.function.Function;
+
+public class Seed4JJavaDependenciesRepository implements ProjectJavaDependenciesRepository {
+
+  private final Function<Seed4JProjectFolder, ProjectJavaDependencies> javaDependencies;
+
+  public Seed4JJavaDependenciesRepository(Collection<Seed4JProjectFolderJavaDependenciesReader> readers) {
+    javaDependencies = readJavaDependencies(readers);
+  }
+
+  private Function<Seed4JProjectFolder, ProjectJavaDependencies> readJavaDependencies(
+    Collection<Seed4JProjectFolderJavaDependenciesReader> readers
+  ) {
+    return folder ->
+      readers
+        .stream()
+        .map(reader -> reader.get(folder))
+        .reduce(ProjectJavaDependencies.EMPTY, ProjectJavaDependencies::merge);
+  }
+
+  @Override
+  public ProjectJavaDependencies get(Seed4JProjectFolder folder) {
+    return javaDependencies.apply(folder);
+  }
+}

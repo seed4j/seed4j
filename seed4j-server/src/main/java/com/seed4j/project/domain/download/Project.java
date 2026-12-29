@@ -1,7 +1,7 @@
 package com.seed4j.project.domain.download;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 

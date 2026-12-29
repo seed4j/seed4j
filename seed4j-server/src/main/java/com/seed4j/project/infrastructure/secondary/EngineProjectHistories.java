@@ -2,7 +2,7 @@ package com.seed4j.project.infrastructure.secondary;
 
 import com.seed4j.api.error.Assert;
 import com.seed4j.engine.Seed4JEngine;
-import com.seed4j.history.infrastructure.primary.ProjectHistorySummary;
+import com.seed4j.engine.history.ProjectHistorySummary;
 import com.seed4j.project.domain.ModuleSlug;
 import com.seed4j.project.domain.ProjectPath;
 import com.seed4j.project.domain.history.ModuleParameters;

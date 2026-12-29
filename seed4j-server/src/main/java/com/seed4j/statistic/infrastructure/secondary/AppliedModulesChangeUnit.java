@@ -1,6 +1,6 @@
 package com.seed4j.statistic.infrastructure.secondary;
 
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import io.mongock.api.annotations.ChangeUnit;
 import io.mongock.api.annotations.Execution;
 import io.mongock.api.annotations.RollbackExecution;

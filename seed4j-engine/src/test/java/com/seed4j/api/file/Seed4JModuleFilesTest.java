@@ -2,8 +2,8 @@ package com.seed4j.api.file;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
-import static com.seed4j.module.domain.Seed4JModulesFixture.testModuleProperties;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModule;
+import static com.seed4j.engine.apply.Seed4JModulesAssertions.assertThatModule;
+import static com.seed4j.engine.apply.Seed4JModulesFixture.testModuleProperties;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;

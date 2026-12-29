@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.moduleResources;
+import static com.seed4j.engine.catalog.Seed4JModulesResourceFixture.moduleResources;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.JsonHelper;

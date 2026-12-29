@@ -1,8 +1,8 @@
 package com.seed4j.api.javadependency;
 
-import static com.seed4j.module.domain.Seed4JEngineFixture.localBuildProfile;
-import static com.seed4j.module.domain.Seed4JEngineFixture.springBootDependencyId;
-import static com.seed4j.module.domain.Seed4JEngineFixture.springBootStarterWebDependency;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.localBuildProfile;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.springBootDependencyId;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.springBootStarterWebDependency;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

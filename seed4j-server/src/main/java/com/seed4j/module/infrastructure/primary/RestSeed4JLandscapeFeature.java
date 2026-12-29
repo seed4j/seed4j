@@ -2,7 +2,7 @@ package com.seed4j.module.infrastructure.primary;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.seed4j.api.moduledependency.Seed4JLandscapeElementType;
-import com.seed4j.module.domain.landscape.Seed4JLandscapeFeature;
+import com.seed4j.engine.catalog.Seed4JLandscapeFeature;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import java.util.Collection;

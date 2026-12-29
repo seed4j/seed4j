@@ -1,10 +1,10 @@
 package com.seed4j.project.infrastructure.secondary;
 
 import com.seed4j.api.error.Assert;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import com.seed4j.project.domain.ProjectPath;
 import com.seed4j.project.domain.download.Project;
 import com.seed4j.project.domain.download.ProjectName;
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;

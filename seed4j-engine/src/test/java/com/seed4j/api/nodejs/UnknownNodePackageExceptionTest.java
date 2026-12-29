@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.entry;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.error.ErrorCause;
-import com.seed4j.module.domain.nodejs.TestNodePackagesVersionSource;
+import com.seed4j.engine.nodejs.TestNodePackagesVersionSource;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

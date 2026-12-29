@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.module.domain.Seed4JModuleApplied;
+import com.seed4j.engine.Seed4JModuleApplied;
 import com.seed4j.module.domain.Seed4JModulesFixture;
 import java.time.Instant;
 import java.util.ArrayList;

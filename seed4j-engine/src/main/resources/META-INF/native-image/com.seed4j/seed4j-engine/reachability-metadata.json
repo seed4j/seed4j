@@ -1,7 +1,7 @@
 {
   "reflection": [
     {
-      "type": "com.seed4j.history.infrastructure.secondary.PersistedProjectHistory",
+      "type": "com.seed4j.engine.history.PersistedProjectHistory",
       "allDeclaredFields": true,
       "allPublicFields": true,
       "allDeclaredMethods": true,
@@ -11,7 +11,7 @@
       "unsafeAllocated": true
     },
     {
-      "type": "com.seed4j.history.infrastructure.secondary.PersistedProjectAction",
+      "type": "com.seed4j.engine.history.PersistedProjectAction",
       "allDeclaredFields": true,
       "allPublicFields": true,
       "allDeclaredMethods": true,
@@ -21,7 +21,7 @@
       "unsafeAllocated": true
     },
     {
-      "type": "com.seed4j.history.domain.ProjectHistory",
+      "type": "com.seed4j.engine.history.ProjectHistory",
       "allDeclaredFields": true,
       "allPublicFields": true,
       "allDeclaredMethods": true,
@@ -31,7 +31,7 @@
       "unsafeAllocated": true
     },
     {
-      "type": "com.seed4j.history.domain.ProjectAction",
+      "type": "com.seed4j.engine.history.ProjectAction",
       "allDeclaredFields": true,
       "allPublicFields": true,
       "allDeclaredMethods": true,
@@ -41,7 +41,7 @@
       "unsafeAllocated": true
     },
     {
-      "type": "com.seed4j.module.infrastructure.secondary.PersistedPresets",
+      "type": "com.seed4j.engine.preset.PersistedPresets",
       "allDeclaredFields": true,
       "allPublicFields": true,
       "allDeclaredMethods": true,
@@ -51,7 +51,7 @@
       "unsafeAllocated": true
     },
     {
-      "type": "com.seed4j.module.infrastructure.secondary.PersistedPreset",
+      "type": "com.seed4j.engine.preset.PersistedPreset",
       "allDeclaredFields": true,
       "allPublicFields": true,
       "allDeclaredMethods": true,

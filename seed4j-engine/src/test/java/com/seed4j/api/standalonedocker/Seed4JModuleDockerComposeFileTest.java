@@ -2,7 +2,7 @@ package com.seed4j.api.standalonedocker;
 
 import static com.seed4j.api.Seed4JModule.dockerComposeFile;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JEngineFixture.allProperties;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.allProperties;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

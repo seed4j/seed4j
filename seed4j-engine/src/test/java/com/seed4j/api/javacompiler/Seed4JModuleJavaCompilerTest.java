@@ -1,8 +1,8 @@
 package com.seed4j.api.javacompiler;
 
-import static com.seed4j.module.domain.Seed4JEngineFixture.currentJavaDependenciesVersion;
-import static com.seed4j.module.domain.Seed4JEngineFixture.googleAutoServiceAnnotationProcessor;
-import static com.seed4j.module.domain.Seed4JEngineFixture.hibernateAnnotationProcessor;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.currentJavaDependenciesVersion;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.googleAutoServiceAnnotationProcessor;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.hibernateAnnotationProcessor;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

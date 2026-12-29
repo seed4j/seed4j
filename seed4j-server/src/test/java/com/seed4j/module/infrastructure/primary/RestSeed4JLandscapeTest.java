@@ -1,13 +1,13 @@
 package com.seed4j.module.infrastructure.primary;
 
-import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.defaultModuleResourceBuilder;
+import static com.seed4j.engine.catalog.Seed4JModulesResourceFixture.defaultModuleResourceBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
 import com.seed4j.api.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.landscape.Seed4JLandscape;
-import com.seed4j.module.domain.landscape.Seed4JLandscapeFixture;
+import com.seed4j.engine.catalog.Seed4JLandscape;
+import com.seed4j.engine.catalog.Seed4JLandscapeFixture;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

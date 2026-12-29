@@ -1,0 +1,28 @@
+package com.seed4j.engine.preset;
+
+import com.seed4j.api.error.Assert;
+import com.seed4j.engine.shared.Seed4JCollections;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.stream.Stream;
+
+public record Presets(Collection<Preset> presets) {
+  public Presets(Collection<Preset> presets) {
+    Assert.notNull("presets", presets);
+
+    this.presets = Seed4JCollections.immutable(sortByAlphabeticalOrder(presets));
+  }
+
+  private static Collection<Preset> sortByAlphabeticalOrder(Collection<Preset> presets) {
+    return new ArrayList<>(presets).stream().sorted(alphabeticalOrder()).toList();
+  }
+
+  private static Comparator<Preset> alphabeticalOrder() {
+    return Comparator.comparing(preset -> preset.name().name());
+  }
+
+  public Stream<Preset> stream() {
+    return presets.stream();
+  }
+}

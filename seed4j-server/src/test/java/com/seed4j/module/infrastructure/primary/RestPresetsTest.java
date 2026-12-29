@@ -5,10 +5,10 @@ import static org.assertj.core.api.Assertions.*;
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.module.domain.Seed4JModuleSlugs;
-import com.seed4j.module.domain.preset.Preset;
-import com.seed4j.module.domain.preset.PresetName;
-import com.seed4j.module.domain.preset.Presets;
+import com.seed4j.engine.catalog.Seed4JModuleSlugs;
+import com.seed4j.engine.preset.Preset;
+import com.seed4j.engine.preset.PresetName;
+import com.seed4j.engine.preset.Presets;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

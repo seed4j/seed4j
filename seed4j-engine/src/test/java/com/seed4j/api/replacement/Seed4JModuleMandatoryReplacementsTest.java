@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.*;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JProjectFilePath;
 import com.seed4j.api.properties.Seed4JProjectFolder;
-import com.seed4j.module.domain.Seed4JModulesFixture;
+import com.seed4j.engine.apply.Seed4JModulesFixture;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

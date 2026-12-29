@@ -1,7 +1,8 @@
 package com.seed4j.module.infrastructure.secondary.javadependency;
 
-import com.seed4j.module.domain.javadependency.ProjectJavaDependenciesRepository;
-import com.seed4j.module.infrastructure.secondary.javadependency.maven.MavenProjectJavaDependenciesRepository;
+import com.seed4j.engine.javabuild.ProjectJavaDependenciesRepository;
+import com.seed4j.engine.javabuild.Seed4JJavaDependenciesRepository;
+import com.seed4j.engine.javabuild.maven.MavenProjectJavaDependenciesRepository;
 import java.util.List;
 
 public final class JavaDependenciesFixture {

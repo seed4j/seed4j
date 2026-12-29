@@ -1,6 +1,6 @@
 package com.seed4j.api.replacement;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.Seed4JProjectFilePath;
 import com.seed4j.api.error.Assert;
 import java.util.ArrayList;
@@ -33,16 +33,16 @@ public abstract class Seed4JModuleReplacementsFactory {
     FileReplacementsBuilder extends Seed4JModuleFileReplacementsBuilder<?, ?>
   > {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<ContentReplacer> replacers = new ArrayList<>();
 
-    protected Seed4JModuleReplacementsFactoryBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    protected Seed4JModuleReplacementsFactoryBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

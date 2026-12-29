@@ -1,6 +1,6 @@
 package com.seed4j.api.javabuild;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.javabuild.command.AddMavenBuildExtension;
 import com.seed4j.api.javabuild.command.JavaBuildCommand;
@@ -46,16 +46,16 @@ public class Seed4JModuleMavenBuildExtensions {
     };
   }
 
-  public static Seed4JModuleMavenBuildExtensionsBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleMavenBuildExtensionsBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleMavenBuildExtensionsBuilder(module);
   }
 
   public static final class Seed4JModuleMavenBuildExtensionsBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<MavenBuildExtension> buildExtensions = new ArrayList<>();
 
-    private Seed4JModuleMavenBuildExtensionsBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleMavenBuildExtensionsBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -79,7 +79,7 @@ public class Seed4JModuleMavenBuildExtensions {
       return addExtension(buildExtension);
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

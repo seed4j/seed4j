@@ -1,5 +1,6 @@
 package com.seed4j.api;
 
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.javabuild.JavaBuildTool;
 import com.seed4j.api.properties.Seed4JModuleProperties;
@@ -34,7 +35,7 @@ public final class Seed4JModuleContext {
     return new Seed4JModuleContext(mergedContext);
   }
 
-  public static Seed4JModuleContextBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleContextBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleContextBuilder(module);
   }
 
@@ -44,10 +45,10 @@ public final class Seed4JModuleContext {
 
   public static final class Seed4JModuleContextBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Map<String, Object> context;
 
-    private Seed4JModuleContextBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleContextBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -82,7 +83,7 @@ public final class Seed4JModuleContext {
       return new Seed4JModuleContext(this.context);
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
   }

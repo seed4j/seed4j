@@ -1,6 +1,6 @@
 package com.seed4j.api.javabuildprofile;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.javabuild.command.AddJavaBuildProfile;
 import com.seed4j.api.javabuild.command.JavaBuildCommand;
@@ -22,7 +22,7 @@ public final class Seed4JModuleJavaBuildProfiles {
     this.profiles = builder.profiles.values().stream().map(Seed4JModuleJavaBuildProfileBuilder::build).toList();
   }
 
-  public static Seed4JModuleJavaBuildProfilesBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleJavaBuildProfilesBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleJavaBuildProfilesBuilder(module);
   }
 
@@ -76,10 +76,10 @@ public final class Seed4JModuleJavaBuildProfiles {
 
   public static final class Seed4JModuleJavaBuildProfilesBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Map<BuildProfileId, Seed4JModuleJavaBuildProfileBuilder> profiles = new HashMap<>();
 
-    private Seed4JModuleJavaBuildProfilesBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleJavaBuildProfilesBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -95,7 +95,7 @@ public final class Seed4JModuleJavaBuildProfiles {
       return addProfile(new BuildProfileId(buildProfileId));
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

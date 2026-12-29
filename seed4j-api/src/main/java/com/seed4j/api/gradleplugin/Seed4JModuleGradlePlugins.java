@@ -1,6 +1,6 @@
 package com.seed4j.api.gradleplugin;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.javabuild.command.AddGradlePlugin;
 import com.seed4j.api.javabuild.command.AddGradlePlugin.AddGradlePluginOptionalBuilder;
@@ -20,7 +20,7 @@ public final class Seed4JModuleGradlePlugins {
     plugins = builder.plugins;
   }
 
-  public static Seed4JModuleGradlePluginBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleGradlePluginBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleGradlePluginBuilder(module);
   }
 
@@ -53,10 +53,10 @@ public final class Seed4JModuleGradlePlugins {
 
   public static final class Seed4JModuleGradlePluginBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<GradleMainBuildPlugin> plugins = new ArrayList<>();
 
-    private Seed4JModuleGradlePluginBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleGradlePluginBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -70,7 +70,7 @@ public final class Seed4JModuleGradlePlugins {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

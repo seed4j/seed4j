@@ -1,6 +1,6 @@
 package com.seed4j.api.postaction;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,7 +13,7 @@ public final class Seed4JModulePostActions {
     actions = builder.actions;
   }
 
-  public static Seed4JModulePostActionsBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModulePostActionsBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModulePostActionsBuilder(module);
   }
 
@@ -25,10 +25,10 @@ public final class Seed4JModulePostActions {
 
   public static final class Seed4JModulePostActionsBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<RunnableInContext> actions = new ArrayList<>();
 
-    private Seed4JModulePostActionsBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModulePostActionsBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -48,7 +48,7 @@ public final class Seed4JModulePostActions {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

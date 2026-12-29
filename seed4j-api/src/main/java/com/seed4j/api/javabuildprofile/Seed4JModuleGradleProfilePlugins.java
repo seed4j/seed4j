@@ -8,6 +8,7 @@ import com.seed4j.api.javabuild.command.AddGradlePlugin;
 import com.seed4j.api.javabuild.command.AddGradlePlugin.AddGradlePluginOptionalBuilder;
 import com.seed4j.api.javabuild.command.JavaBuildCommand;
 import com.seed4j.api.javabuild.command.JavaBuildCommands;
+import com.seed4j.api.javabuildprofile.Seed4JModuleJavaBuildProfile.Seed4JModuleJavaBuildProfileBuilder;
 import com.seed4j.api.javadependency.JavaDependenciesVersions;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,7 +25,7 @@ public final class Seed4JModuleGradleProfilePlugins {
     this.plugins = builder.plugins;
   }
 
-  public static Seed4JModuleGradleProfilePluginBuilder builder(Seed4JModuleJavaBuildProfile.Seed4JModuleJavaBuildProfileBuilder module) {
+  public static Seed4JModuleGradleProfilePluginBuilder builder(Seed4JModuleJavaBuildProfileBuilder module) {
     return new Seed4JModuleGradleProfilePluginBuilder(module);
   }
 
@@ -79,10 +80,10 @@ public final class Seed4JModuleGradleProfilePlugins {
 
   public static final class Seed4JModuleGradleProfilePluginBuilder {
 
-    private final Seed4JModuleJavaBuildProfile.Seed4JModuleJavaBuildProfileBuilder module;
+    private final Seed4JModuleJavaBuildProfileBuilder module;
     private final Collection<GradleProfilePlugin> plugins = new ArrayList<>();
 
-    private Seed4JModuleGradleProfilePluginBuilder(Seed4JModuleJavaBuildProfile.Seed4JModuleJavaBuildProfileBuilder module) {
+    private Seed4JModuleGradleProfilePluginBuilder(Seed4JModuleJavaBuildProfileBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -96,7 +97,7 @@ public final class Seed4JModuleGradleProfilePlugins {
       return this;
     }
 
-    public Seed4JModuleJavaBuildProfile.Seed4JModuleJavaBuildProfileBuilder and() {
+    public Seed4JModuleJavaBuildProfileBuilder and() {
       return module;
     }
 

@@ -1,7 +1,7 @@
 package com.seed4j.api.replacement;
 
 import com.seed4j.api.GeneratedProjectRepository;
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.Seed4JProjectFilePath;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.properties.Seed4JProjectFolder;
@@ -23,7 +23,7 @@ public final class Seed4JModuleOptionalReplacementsFactory extends Seed4JModuleR
     this.upgrades = Optional.of(upgrade);
   }
 
-  public static Seed4JModuleOptionalReplacementsFactoryBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleOptionalReplacementsFactoryBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleOptionalReplacementsFactoryBuilder(module);
   }
 
@@ -50,7 +50,7 @@ public final class Seed4JModuleOptionalReplacementsFactory extends Seed4JModuleR
     >
   {
 
-    private Seed4JModuleOptionalReplacementsFactoryBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleOptionalReplacementsFactoryBuilder(Seed4JModuleBuilder module) {
       super(module);
     }
 

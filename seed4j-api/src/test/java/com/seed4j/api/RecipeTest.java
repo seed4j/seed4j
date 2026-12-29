@@ -28,6 +28,8 @@ class RecipeTest implements RewriteTest {
 
     public class Seed4JModule {
 
+      public static final String LINE_BREAK = "\n";
+
       public static Seed4JModuleBuilder moduleBuilder(Seed4JModuleProperties properties) {
         return new Seed4JModuleBuilder();
       }
@@ -263,6 +265,66 @@ class RecipeTest implements RewriteTest {
 
           boolean isTechnical() {
             return errorCause() == ErrorCause.TECHNICAL;
+          }
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldQualifyNestedTypeImportedAlone() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
+
+        class MyModuleExtension {
+
+          void extend(Seed4JModuleBuilder builder) {}
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.api.Seed4JModule;
+
+        class MyModuleExtension {
+
+          void extend(Seed4JModule.Seed4JModuleBuilder builder) {}
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldMigrateExplicitStaticImportOfConstant() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.module.domain.Seed4JModule.LINE_BREAK;
+
+        class MyText {
+
+          String lines() {
+            return "first" + LINE_BREAK + "second";
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.api.Seed4JModule.LINE_BREAK;
+
+        class MyText {
+
+          String lines() {
+            return "first" + LINE_BREAK + "second";
           }
         }
         """

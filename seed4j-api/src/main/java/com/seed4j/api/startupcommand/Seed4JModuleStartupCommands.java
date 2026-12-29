@@ -1,6 +1,6 @@
 package com.seed4j.api.startupcommand;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,7 +13,7 @@ public final class Seed4JModuleStartupCommands {
     commands = new Seed4JStartupCommands(builder.commands);
   }
 
-  public static Seed4JModuleStartupCommandsBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleStartupCommandsBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleStartupCommandsBuilder(module);
   }
 
@@ -23,10 +23,10 @@ public final class Seed4JModuleStartupCommands {
 
   public static final class Seed4JModuleStartupCommandsBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<Seed4JStartupCommand> commands = new ArrayList<>();
 
-    private Seed4JModuleStartupCommandsBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleStartupCommandsBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -51,7 +51,7 @@ public final class Seed4JModuleStartupCommands {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

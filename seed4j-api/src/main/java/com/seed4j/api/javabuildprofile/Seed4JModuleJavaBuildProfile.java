@@ -5,6 +5,7 @@ import com.seed4j.api.buildproperties.Seed4JModuleBuildProperties.Seed4JModuleBu
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.javabuildprofile.BuildProfileActivation.BuildProfileActivationBuilder;
 import com.seed4j.api.javabuildprofile.Seed4JModuleGradleProfilePlugins.Seed4JModuleGradleProfilePluginBuilder;
+import com.seed4j.api.javabuildprofile.Seed4JModuleJavaBuildProfiles.Seed4JModuleJavaBuildProfilesBuilder;
 import com.seed4j.api.javadependency.Seed4JModuleJavaDependencies;
 import com.seed4j.api.javadependency.Seed4JModuleJavaDependencies.Seed4JModuleJavaDependenciesBuilder;
 import com.seed4j.api.mavenplugin.Seed4JModuleMavenPlugins;
@@ -35,10 +36,7 @@ public final class Seed4JModuleJavaBuildProfile {
     this.javaDependencies = builder.javaDependenciesBuilder.build();
   }
 
-  public static Seed4JModuleJavaBuildProfileBuilder builder(
-    Seed4JModuleJavaBuildProfiles.Seed4JModuleJavaBuildProfilesBuilder profiles,
-    BuildProfileId buildProfileId
-  ) {
+  public static Seed4JModuleJavaBuildProfileBuilder builder(Seed4JModuleJavaBuildProfilesBuilder profiles, BuildProfileId buildProfileId) {
     return new Seed4JModuleJavaBuildProfileBuilder(profiles, buildProfileId);
   }
 
@@ -68,7 +66,7 @@ public final class Seed4JModuleJavaBuildProfile {
 
   public static final class Seed4JModuleJavaBuildProfileBuilder {
 
-    private final Seed4JModuleJavaBuildProfiles.Seed4JModuleJavaBuildProfilesBuilder profiles;
+    private final Seed4JModuleJavaBuildProfilesBuilder profiles;
     private final BuildProfileId buildProfileId;
     private @Nullable BuildProfileActivation activation;
     private final Seed4JModuleBuildPropertiesBuilder<Seed4JModuleJavaBuildProfileBuilder> propertiesBuilder =
@@ -79,10 +77,7 @@ public final class Seed4JModuleJavaBuildProfile {
     private final Seed4JModuleJavaDependenciesBuilder<Seed4JModuleJavaBuildProfileBuilder> javaDependenciesBuilder =
       Seed4JModuleJavaDependencies.builder(this);
 
-    private Seed4JModuleJavaBuildProfileBuilder(
-      Seed4JModuleJavaBuildProfiles.Seed4JModuleJavaBuildProfilesBuilder profiles,
-      BuildProfileId buildProfileId
-    ) {
+    private Seed4JModuleJavaBuildProfileBuilder(Seed4JModuleJavaBuildProfilesBuilder profiles, BuildProfileId buildProfileId) {
       Assert.notNull("profiles", profiles);
       Assert.notNull("buildProfileId", buildProfileId);
 
@@ -90,7 +85,7 @@ public final class Seed4JModuleJavaBuildProfile {
       this.buildProfileId = buildProfileId;
     }
 
-    public Seed4JModuleJavaBuildProfiles.Seed4JModuleJavaBuildProfilesBuilder and() {
+    public Seed4JModuleJavaBuildProfilesBuilder and() {
       return profiles;
     }
 

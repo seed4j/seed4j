@@ -1,6 +1,6 @@
 package com.seed4j.api.replacement;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.Seed4JProjectFilePath;
 import java.util.stream.Stream;
 
@@ -10,7 +10,7 @@ public final class Seed4JModuleMandatoryReplacementsFactory extends Seed4JModule
     super(builder);
   }
 
-  public static Seed4JModuleMandatoryReplacementsFactoryBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleMandatoryReplacementsFactoryBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleMandatoryReplacementsFactoryBuilder(module);
   }
 
@@ -25,7 +25,7 @@ public final class Seed4JModuleMandatoryReplacementsFactory extends Seed4JModule
     >
   {
 
-    private Seed4JModuleMandatoryReplacementsFactoryBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleMandatoryReplacementsFactoryBuilder(Seed4JModuleBuilder module) {
       super(module);
     }
 

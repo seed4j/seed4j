@@ -1,6 +1,6 @@
 package com.seed4j.api.gradleconfiguration;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.javabuild.command.AddGradleConfiguration;
 import com.seed4j.api.javabuild.command.AddGradleTasksTestInstruction;
@@ -23,7 +23,7 @@ public final class Seed4JModuleGradleConfigurations {
     this.tasksTestInstructions = builder.tasksTestInstructions;
   }
 
-  public static Seed4JModuleGradleConfigurationBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleGradleConfigurationBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleGradleConfigurationBuilder(module);
   }
 
@@ -57,11 +57,11 @@ public final class Seed4JModuleGradleConfigurations {
 
   public static final class Seed4JModuleGradleConfigurationBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<GradleConfiguration> configurations = new ArrayList<>();
     private final Collection<GradleTasksTestInstruction> tasksTestInstructions = new ArrayList<>();
 
-    private Seed4JModuleGradleConfigurationBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleGradleConfigurationBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -79,7 +79,7 @@ public final class Seed4JModuleGradleConfigurations {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

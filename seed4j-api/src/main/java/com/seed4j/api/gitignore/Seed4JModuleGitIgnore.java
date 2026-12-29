@@ -1,6 +1,6 @@
 package com.seed4j.api.gitignore;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.gitignore.GitIgnoreEntry.GitIgnoreComment;
 import com.seed4j.api.gitignore.GitIgnoreEntry.GitIgnorePattern;
@@ -32,16 +32,16 @@ public final class Seed4JModuleGitIgnore {
     return entries.toString();
   }
 
-  public static Seed4JModuleGitIgnoreBuilder builder(Seed4JModule.Seed4JModuleBuilder parentModuleBuilder) {
+  public static Seed4JModuleGitIgnoreBuilder builder(Seed4JModuleBuilder parentModuleBuilder) {
     return new Seed4JModuleGitIgnoreBuilder(parentModuleBuilder);
   }
 
   public static final class Seed4JModuleGitIgnoreBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder parentModuleBuilder;
+    private final Seed4JModuleBuilder parentModuleBuilder;
     private final Collection<GitIgnoreEntry> entries = new ArrayList<>();
 
-    private Seed4JModuleGitIgnoreBuilder(Seed4JModule.Seed4JModuleBuilder parentModuleBuilder) {
+    private Seed4JModuleGitIgnoreBuilder(Seed4JModuleBuilder parentModuleBuilder) {
       Assert.notNull("module", parentModuleBuilder);
 
       this.parentModuleBuilder = parentModuleBuilder;
@@ -81,7 +81,7 @@ public final class Seed4JModuleGitIgnore {
       return comment(new GitIgnoreComment(comment));
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return parentModuleBuilder;
     }
 

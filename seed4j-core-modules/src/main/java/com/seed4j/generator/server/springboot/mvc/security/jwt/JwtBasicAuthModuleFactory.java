@@ -14,7 +14,7 @@ import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.file.Seed4JDestination;
 import com.seed4j.api.file.Seed4JSource;
-import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties;
+import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class JwtBasicAuthModuleFactory {
@@ -84,7 +84,7 @@ class JwtBasicAuthModuleFactory {
   }
 
   @SuppressWarnings("secrets:S8215")
-  private void appendProperties(Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder builder) {
+  private void appendProperties(Seed4JModuleApplicationPropertiesBuilder builder) {
     builder
       .set(propertyKey("application.security.token-validity"), propertyValue("P1D"))
       .set(propertyKey("application.security.remember-me-token-validity"), propertyValue("P365D"))

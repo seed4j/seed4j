@@ -28,7 +28,8 @@ class HexagonalArchTest {
   private static final String ROOT_PACKAGE = "com.seed4j";
   private static final String WIRE_PACKAGES = ROOT_PACKAGE.concat(".wire..");
 
-  // seed4j-api is the model shared by the modules and the engine: every domain can use it
+  // seed4j-api is the model shared by the modules and the engine: every domain can use it. No rule here checks
+  // seed4j-api itself (its packages are not domain packages): its Maven module keeps it plain Java
   private static final String API_PACKAGES = ROOT_PACKAGE.concat(".api..");
 
   // only the engine and the server are made of business contexts and shared kernels

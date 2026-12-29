@@ -1,6 +1,6 @@
 package com.seed4j.api.packagejson;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.nodejs.NodePackagesVersionSourceFactory;
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ public final class Seed4JModulePackageJson {
     nodeModuleFormat = Optional.ofNullable(builder.nodeModuleFormat);
   }
 
-  public static Seed4JModulePackageJsonBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModulePackageJsonBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModulePackageJsonBuilder(module);
   }
 
@@ -86,7 +86,7 @@ public final class Seed4JModulePackageJson {
 
   public static final class Seed4JModulePackageJsonBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<Script> scripts = new ArrayList<>();
     private final Collection<PackageJsonDependency> dependencies = new ArrayList<>();
     private final Collection<PackageJsonDependency> devDependencies = new ArrayList<>();
@@ -96,7 +96,7 @@ public final class Seed4JModulePackageJson {
     private final Collection<PackageName> deniedInstallScripts = new ArrayList<>();
     private @Nullable NodeModuleFormat nodeModuleFormat;
 
-    private Seed4JModulePackageJsonBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModulePackageJsonBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -256,7 +256,7 @@ public final class Seed4JModulePackageJson {
      *
      * @return the parent module builder
      */
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

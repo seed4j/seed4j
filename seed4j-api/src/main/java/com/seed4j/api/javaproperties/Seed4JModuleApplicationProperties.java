@@ -1,6 +1,6 @@
 package com.seed4j.api.javaproperties;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import java.util.*;
 
@@ -14,7 +14,7 @@ public final class Seed4JModuleApplicationProperties {
     comments = Collections.unmodifiableMap(new LinkedHashMap<>(builder.comments));
   }
 
-  public static Seed4JModuleApplicationPropertiesBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleApplicationPropertiesBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleApplicationPropertiesBuilder(module);
   }
 
@@ -28,11 +28,11 @@ public final class Seed4JModuleApplicationProperties {
 
   public static final class Seed4JModuleApplicationPropertiesBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Map<PropertyKey, PropertyValue> properties = new TreeMap<>();
     private final Map<PropertyKey, Comment> comments = new HashMap<>();
 
-    private Seed4JModuleApplicationPropertiesBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleApplicationPropertiesBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -56,7 +56,7 @@ public final class Seed4JModuleApplicationProperties {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

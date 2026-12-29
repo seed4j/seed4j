@@ -15,7 +15,7 @@ import com.seed4j.api.error.Assert;
 import com.seed4j.api.file.Seed4JDestination;
 import com.seed4j.api.file.Seed4JSource;
 import com.seed4j.api.javabuild.GroupId;
-import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties;
+import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.shared.base64.domain.Base64Utils;
 import java.util.List;
@@ -76,16 +76,14 @@ class MicronautSecurityJwtModuleFactory {
 
   private static Consumer<Seed4JModuleBuilder> urlAccesses() {
     return builder -> {
-      Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder applicationProperties = builder.applicationProperties(
-        MICRONAUT_MAIN
-      );
+      Seed4JModuleApplicationPropertiesBuilder applicationProperties = builder.applicationProperties(MICRONAUT_MAIN);
 
       IntStream.range(0, URL_ACCESSES.size()).forEach(index -> URL_ACCESSES.get(index).appendTo(applicationProperties, index));
     };
   }
 
   private record UrlAccess(String pattern, String access) {
-    void appendTo(Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder applicationProperties, int index) {
+    void appendTo(Seed4JModuleApplicationPropertiesBuilder applicationProperties, int index) {
       String prefix = "micronaut.security.intercept-url-map[" + index + "].";
 
       applicationProperties

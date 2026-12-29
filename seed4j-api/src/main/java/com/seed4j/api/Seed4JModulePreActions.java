@@ -1,5 +1,6 @@
 package com.seed4j.api;
 
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -12,7 +13,7 @@ public final class Seed4JModulePreActions {
     actions = builder.actions;
   }
 
-  public static Seed4JModulePreActionsBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModulePreActionsBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModulePreActionsBuilder(module);
   }
 
@@ -22,10 +23,10 @@ public final class Seed4JModulePreActions {
 
   public static final class Seed4JModulePreActionsBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Collection<Runnable> actions = new ArrayList<>();
 
-    private Seed4JModulePreActionsBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModulePreActionsBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -39,7 +40,7 @@ public final class Seed4JModulePreActions {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

@@ -1,6 +1,6 @@
 package com.seed4j.api.javaproperties;
 
-import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.error.Assert;
 import java.util.*;
 
@@ -12,7 +12,7 @@ public final class Seed4JModuleSpringFactories {
     factories = Collections.unmodifiableMap(new LinkedHashMap<>(builder.factories));
   }
 
-  public static Seed4JModuleSpringFactoriesBuilder builder(Seed4JModule.Seed4JModuleBuilder module) {
+  public static Seed4JModuleSpringFactoriesBuilder builder(Seed4JModuleBuilder module) {
     return new Seed4JModuleSpringFactoriesBuilder(module);
   }
 
@@ -22,10 +22,10 @@ public final class Seed4JModuleSpringFactories {
 
   public static final class Seed4JModuleSpringFactoriesBuilder {
 
-    private final Seed4JModule.Seed4JModuleBuilder module;
+    private final Seed4JModuleBuilder module;
     private final Map<PropertyKey, PropertyValue> factories = new HashMap<>();
 
-    private Seed4JModuleSpringFactoriesBuilder(Seed4JModule.Seed4JModuleBuilder module) {
+    private Seed4JModuleSpringFactoriesBuilder(Seed4JModuleBuilder module) {
       Assert.notNull("module", module);
 
       this.module = module;
@@ -40,7 +40,7 @@ public final class Seed4JModuleSpringFactories {
       return this;
     }
 
-    public Seed4JModule.Seed4JModuleBuilder and() {
+    public Seed4JModuleBuilder and() {
       return module;
     }
 

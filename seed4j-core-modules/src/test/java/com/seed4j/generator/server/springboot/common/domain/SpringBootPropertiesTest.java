@@ -11,7 +11,7 @@ import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
 import com.seed4j.api.javaproperties.ApplicationProperty;
-import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties;
+import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder;
 import com.seed4j.api.javaproperties.SpringProfile;
 import java.util.function.Function;
 import org.junit.jupiter.api.Nested;
@@ -93,14 +93,14 @@ class SpringBootPropertiesTest {
     }
 
     private void assertSameFile(
-      Function<Seed4JModuleBuilder, Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder> deprecated,
+      Function<Seed4JModuleBuilder, Seed4JModuleApplicationPropertiesBuilder> deprecated,
       ApplicationPropertiesFile file
     ) {
       assertThat(propertiesFiles(deprecated)).containsExactly(file);
     }
 
     private ApplicationPropertiesFile[] propertiesFiles(
-      Function<Seed4JModuleBuilder, Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder> properties
+      Function<Seed4JModuleBuilder, Seed4JModuleApplicationPropertiesBuilder> properties
     ) {
       Seed4JModule module = properties
         .apply(moduleBuilder(testModuleProperties()))

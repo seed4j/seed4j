@@ -1148,8 +1148,8 @@ recipeList:
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.seed4j.api.StaticStarImport_Seed4JModule
-displayName: Keep the static star import of Seed4JModule
-description: Keeps the static star import of Seed4JModule, that ChangeType loses.
+displayName: Replace the static star import of Seed4JModule
+description: Replaces the static star import of Seed4JModule, that ChangeType loses, by explicit static imports of the methods used.
 preconditions:
   - org.openrewrite.text.Find:
       find: 'import static com\.seed4j\.module\.domain\.Seed4JModule\.\*;'

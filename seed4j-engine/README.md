@@ -18,6 +18,9 @@ The engine applying Seed4J modules to projects. Use it to build your own Seed4J 
 </dependency>
 ```
 
+The engine logs with the SLF4J API: the application provides the implementation (Logback, `slf4j-simple`...), without
+it the logs are dropped.
+
 ## Start the engine
 
 The engine is a plain Java object, without framework: create it once and keep it.

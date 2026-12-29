@@ -49,4 +49,10 @@ final class InvalidModulesGraphException extends GeneratorException {
       technical(ModulesGraphErrorKey.MISSING_ROOT_ELEMENT).message("Can't build landscape, can't find any root element")
     );
   }
+
+  static InvalidModulesGraphException noModules() {
+    return new InvalidModulesGraphException(
+      technical(ModulesGraphErrorKey.NO_MODULES).message("No module found: no module source provides modules, or all of them are hidden")
+    );
+  }
 }

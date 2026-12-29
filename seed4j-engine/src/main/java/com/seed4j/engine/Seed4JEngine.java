@@ -44,7 +44,8 @@ import tools.jackson.databind.ObjectMapper;
  * applies them to projects and reads the history of the applied modules.
  *
  * <p>
- * {@link #create()} gives an engine ready to use; {@link #builder()} replaces some of its parts.
+ * {@link #create()} gives an engine ready to use; {@link #builder()} replaces some of its parts. The module sources are
+ * read when the engine is built: build it once and share it, an engine can be used by several threads at the same time.
  * </p>
  */
 public final class Seed4JEngine {
@@ -58,7 +59,7 @@ public final class Seed4JEngine {
   private Seed4JEngine(Seed4JEngineBuilder builder) {
     ObjectMapper json = EngineJson.mapper();
     FileSystemProjectFiles projectFiles = new FileSystemProjectFiles();
-    ClasspathSources sources = new ClasspathSources();
+    ClasspathSources sources = ClasspathSources.load();
     FileSystemProjectJavaBuildToolRepository javaBuildTools = new FileSystemProjectJavaBuildToolRepository();
 
     events = builder.events;
@@ -122,12 +123,19 @@ public final class Seed4JEngine {
     return new Seed4JEngineBuilder();
   }
 
+  /**
+   * Applies the given modules in the order of the modules graph (a module after the ones it depends on, without adding
+   * them); the events listener receives each applied module.
+   */
   public void apply(Seed4JModulesToApply modulesToApply) {
     Collection<Seed4JModuleApplied> modulesApplied = applyer.apply(modulesToApply);
 
     modulesApplied.forEach(events::dispatch);
   }
 
+  /**
+   * Applies the given module only, without the modules it depends on; the events listener receives it.
+   */
   public void apply(Seed4JModuleToApply moduleToApply) {
     Seed4JModuleApplied moduleApplied = applyer.apply(moduleToApply);
 
@@ -141,10 +149,16 @@ public final class Seed4JEngine {
     return modules.resources();
   }
 
+  /**
+   * The available modules and features by dependency level: the order in which the modules apply.
+   */
   public Seed4JModulesGraph graph() {
     return modules.graph();
   }
 
+  /**
+   * The presets (lists of modules to apply together), read at each call.
+   */
   public Presets presets() {
     return presets.getPresets();
   }
@@ -157,27 +171,13 @@ public final class Seed4JEngine {
   }
 
   /**
-   * The module sources of the thread class loader, read when a part of the engine needs them.
+   * The module sources of the thread class loader and the versions of their dependencies, read once.
    */
-  private static final class ClasspathSources {
+  private record ClasspathSources(Seed4JModuleSources sources, Seed4JSourcesVersions versions) {
+    private static ClasspathSources load() {
+      Seed4JModuleSources sources = Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader());
 
-    private @Nullable Seed4JModuleSources sources;
-    private @Nullable Seed4JSourcesVersions versions;
-
-    private Seed4JModuleSources sources() {
-      if (sources == null) {
-        sources = Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader());
-      }
-
-      return sources;
-    }
-
-    private Seed4JSourcesVersions versions() {
-      if (versions == null) {
-        versions = new Seed4JSourcesVersions(sources());
-      }
-
-      return versions;
+      return new ClasspathSources(sources, new Seed4JSourcesVersions(sources));
     }
   }
 
@@ -246,6 +246,12 @@ public final class Seed4JEngine {
       return this;
     }
 
+    /**
+     * The engine with the given parts, reading the module sources of the thread class loader.
+     *
+     * @throws com.seed4j.api.error.GeneratorException when the modules can't make a graph (no module, duplicated slug,
+     *     unknown dependency)
+     */
     public Seed4JEngine build() {
       return new Seed4JEngine(this);
     }

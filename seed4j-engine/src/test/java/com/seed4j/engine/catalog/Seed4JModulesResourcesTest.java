@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.MissingMandatoryValueException;
 import com.seed4j.api.resource.Seed4JModuleRank;
 import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.source.Seed4JModuleSourceId;
@@ -30,10 +29,8 @@ class Seed4JModulesResourcesTest {
   }
 
   @Test
-  void shouldNotBuildWithoutResources() {
-    assertThatThrownBy(() -> new Seed4JModulesResources(List.of(), emptyHiddenModules()))
-      .isExactlyInstanceOf(MissingMandatoryValueException.class)
-      .hasMessageContaining("modulesResources");
+  void shouldBuildWithoutResources() {
+    assertThat(new Seed4JModulesResources(List.of(), emptyHiddenModules()).stream()).isEmpty();
   }
 
   @Test

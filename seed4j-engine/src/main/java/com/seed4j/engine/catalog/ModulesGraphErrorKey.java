@@ -5,7 +5,8 @@ import com.seed4j.api.error.ErrorKey;
 enum ModulesGraphErrorKey implements ErrorKey {
   DUPLICATED_SLUG("duplicated-landscape-slug"),
   UNKNOWN_DEPENDENCY("unknown-landscape-dependency"),
-  MISSING_ROOT_ELEMENT("missing-landscape-root");
+  MISSING_ROOT_ELEMENT("missing-landscape-root"),
+  NO_MODULES("no-modules");
 
   private final String key;
 

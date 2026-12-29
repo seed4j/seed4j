@@ -19,9 +19,16 @@ public final class Seed4JModulesGraph {
   }
 
   public static Seed4JModulesGraph from(Seed4JModulesResources resources) {
+    assertHasModules(resources);
     assertNoDuplicatedSlug(resources);
 
     return new Seed4JModulesGraph(Seed4JGraphLevels.builder().resources(resources).build());
+  }
+
+  private static void assertHasModules(Seed4JModulesResources resources) {
+    if (resources.stream().findAny().isEmpty()) {
+      throw InvalidModulesGraphException.noModules();
+    }
   }
 
   private static void assertNoDuplicatedSlug(Seed4JModulesResources resources) {

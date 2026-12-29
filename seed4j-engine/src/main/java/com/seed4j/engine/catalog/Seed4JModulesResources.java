@@ -44,7 +44,7 @@ public class Seed4JModulesResources {
     Assert.notNull("seedHiddenModules", hiddenModules);
 
     Collection<Seed4JModuleResource> modulesResources = resourcesBySource.values().stream().flatMap(Collection::stream).toList();
-    Assert.field("modulesResources", modulesResources).notEmpty().noNullElement();
+    Assert.field("modulesResources", modulesResources).noNullElement();
 
     sources = Collections.unmodifiableMap(sourcesBySlug(resourcesBySource));
 

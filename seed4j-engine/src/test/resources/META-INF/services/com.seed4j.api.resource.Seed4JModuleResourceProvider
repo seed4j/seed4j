@@ -1,1 +1,3 @@
 com.seed4j.engine.TestModuleResourceProvider
+com.seed4j.engine.HiddenTestModuleResourceProvider
+com.seed4j.engine.HiddenDependentTestModuleResourceProvider

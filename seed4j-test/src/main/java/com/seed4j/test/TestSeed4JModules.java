@@ -1,4 +1,4 @@
-package com.seed4j.module.infrastructure.secondary;
+package com.seed4j.test;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JModuleSlug;
@@ -15,7 +15,7 @@ import java.util.List;
  * classpath, its classes come first), seed4j-core-modules and the other extensions it depends on, with their
  * dependencies versions files.
  */
-public final class TestSeed4JModules {
+final class TestSeed4JModules {
 
   private static final Seed4JModuleSlug SLUG = new Seed4JModuleSlug("test-module");
 

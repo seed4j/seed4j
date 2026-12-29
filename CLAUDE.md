@@ -16,8 +16,9 @@ Maven reactor (`pom.xml` at the root is `seed4j-parent`) and npm workspaces (roo
   Spring, split by function rather than by hexagonal layers: `com.seed4j.engine` (the engine, its builder and the types of
   its API) and `com.seed4j.engine.{catalog,apply,properties,javabuild,nodejs,git,source,history,preset,shared}`.
   `com.seed4j.engine.Seed4JEngine.create()` (or its builder) gives an engine: see `seed4j-engine/README.md`.
-- `seed4j-test/`: test tools for modules (`assertThatModule`, `propertiesBuilder`, `FakeSeed4JModuleServices`), the test
-  dependency of the official modules and the extensions.
+- `seed4j-test/`: test tools for modules (`com.seed4j.test`: `assertThatModule`, `propertiesBuilder`,
+  `FakeSeed4JModuleServices`; Cucumber steps in `com.seed4j.test.cucumber`), the test dependency of the official modules
+  and the extensions.
 - `seed4j-core-modules/`: the official modules (`com.seed4j.generator`, slugs) and their templates and dependency versions.
 - `seed4j-server/`: the Seed4J application (REST API, Vue frontend, projects, statistics), published as `com.seed4j:seed4j`.
 

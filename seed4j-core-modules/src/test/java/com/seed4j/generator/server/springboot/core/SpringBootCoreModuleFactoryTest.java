@@ -1,21 +1,21 @@
 package com.seed4j.generator.server.springboot.core;
 
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.ModuleFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatTwoModulesWithFiles;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.file;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleBuildFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.gradleLibsVersionFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.pomFile;
+import static com.seed4j.test.Seed4JModulesAssertions.ModuleFile;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatTwoModulesWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.file;
+import static com.seed4j.test.Seed4JModulesAssertions.gradleBuildFile;
+import static com.seed4j.test.Seed4JModulesAssertions.gradleLibsVersionFile;
+import static com.seed4j.test.Seed4JModulesAssertions.pomFile;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JModuleFactory;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.generator.buildtool.maven.MavenModuleResources;
-import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.resource.FakeSeed4JModuleServices;
+import com.seed4j.test.FakeSeed4JModuleServices;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 

@@ -1,6 +1,5 @@
-package com.seed4j.module.domain;
+package com.seed4j.test;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.nodejs.NodePackageManager;
 import com.seed4j.api.properties.Seed4JModuleProperties;

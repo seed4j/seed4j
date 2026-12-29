@@ -1,9 +1,9 @@
 package com.seed4j.generator.server.springboot.apidocumentation.openapicontract;
 
-import static com.seed4j.TestFileUtils.tmpDirForTest;
-import static com.seed4j.module.domain.Seed4JModulesFixture.propertiesBuilder;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.pomFile;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.pomFile;
+import static com.seed4j.test.Seed4JModulesFixture.propertiesBuilder;
+import static com.seed4j.test.TestFileUtils.tmpDirForTest;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;

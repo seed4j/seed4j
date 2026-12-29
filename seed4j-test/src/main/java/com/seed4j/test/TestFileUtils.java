@@ -1,4 +1,4 @@
-package com.seed4j;
+package com.seed4j.test;
 
 import static java.nio.file.StandardCopyOption.*;
 

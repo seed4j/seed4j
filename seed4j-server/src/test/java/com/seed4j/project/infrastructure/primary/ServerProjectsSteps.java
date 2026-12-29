@@ -4,7 +4,7 @@ import static com.seed4j.TestProjects.*;
 import static com.seed4j.cucumber.rest.CucumberRestAssertions.assertThatLastResponse;
 import static org.assertj.core.api.Assertions.*;
 
-import com.seed4j.module.infrastructure.secondary.git.GitTestUtil;
+import com.seed4j.test.GitTestUtil;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.io.IOException;

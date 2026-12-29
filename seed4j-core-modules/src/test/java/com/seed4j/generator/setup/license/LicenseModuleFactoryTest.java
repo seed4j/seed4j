@@ -1,12 +1,12 @@
 package com.seed4j.generator.setup.license;
 
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.Seed4JModulesFixture;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
 import java.time.Year;
 import java.time.ZoneId;
 import org.junit.jupiter.api.Test;

@@ -1,6 +1,6 @@
 package com.seed4j.test.cucumber;
 
-import com.seed4j.TestFileUtils;
+import com.seed4j.test.TestFileUtils;
 import org.jspecify.annotations.Nullable;
 
 final class TestProject {

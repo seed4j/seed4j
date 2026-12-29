@@ -6,7 +6,7 @@ import static com.seed4j.cucumber.rest.CucumberRestAssertions.assertThatLastResp
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.cucumber.rest.CucumberRestTestContext;
-import com.seed4j.module.infrastructure.secondary.git.GitTestUtil;
+import com.seed4j.test.GitTestUtil;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

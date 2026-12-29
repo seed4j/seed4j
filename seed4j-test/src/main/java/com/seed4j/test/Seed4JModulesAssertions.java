@@ -1,6 +1,6 @@
-package com.seed4j.module.infrastructure.secondary;
+package com.seed4j.test;
 
-import static com.seed4j.TestFileUtils.contentNormalizingNewLines;
+import static com.seed4j.test.TestFileUtils.contentNormalizingNewLines;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.api.Seed4JModule;

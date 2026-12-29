@@ -2,19 +2,19 @@ package com.seed4j.generator.init;
 
 import static com.seed4j.api.nodejs.NodePackageManager.NPM;
 import static com.seed4j.api.nodejs.NodePackageManager.PNPM;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModule;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeDependency;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeScript;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModule;
+import static com.seed4j.test.Seed4JModulesAssertions.nodeDependency;
+import static com.seed4j.test.Seed4JModulesAssertions.nodeScript;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.nodejs.NodePackage;
 import com.seed4j.api.nodejs.NodePackageManager;
 import com.seed4j.api.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.resource.FakeSeed4JModuleServices;
+import com.seed4j.test.FakeSeed4JModuleServices;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

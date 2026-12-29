@@ -1,5 +1,6 @@
 package com.seed4j;
 
+import com.seed4j.test.TestFileUtils;
 import org.jspecify.annotations.Nullable;
 
 public final class TestProjects {

@@ -1,4 +1,4 @@
-package com.seed4j.module.infrastructure.secondary.git;
+package com.seed4j.test;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

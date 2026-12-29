@@ -1,4 +1,4 @@
-package com.seed4j.module.domain.resource;
+package com.seed4j.test;
 
 import com.seed4j.api.docker.DockerImageName;
 import com.seed4j.api.docker.DockerImageVersion;

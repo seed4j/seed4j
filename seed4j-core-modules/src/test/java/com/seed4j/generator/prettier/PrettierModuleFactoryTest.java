@@ -1,21 +1,21 @@
 package com.seed4j.generator.prettier;
 
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.file;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.lintStagedConfigFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeDependency;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeScript;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.packageJsonFile;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.file;
+import static com.seed4j.test.Seed4JModulesAssertions.lintStagedConfigFile;
+import static com.seed4j.test.Seed4JModulesAssertions.nodeDependency;
+import static com.seed4j.test.Seed4JModulesAssertions.nodeScript;
+import static com.seed4j.test.Seed4JModulesAssertions.packageJsonFile;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.resource.FakeSeed4JModuleServices;
-import com.seed4j.module.domain.resource.FakeSeed4JModuleServices.FakeNodeLazyPackagesInstaller.Installation;
-import com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions;
+import com.seed4j.test.FakeSeed4JModuleServices;
+import com.seed4j.test.FakeSeed4JModuleServices.FakeNodeLazyPackagesInstaller.Installation;
+import com.seed4j.test.Seed4JModulesAssertions;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

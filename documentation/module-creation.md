@@ -16,13 +16,13 @@ In fact, you don't just need to create one `Seed4JModule`, you'll need a factory
 A module lives in a single package of `seed4j-core-modules`, `com.seed4j.generator.my_module`. You can start with a simple test, in `seed4j-core-modules/src/test/java` (the test tools come from `seed4j-test`):
 
 ```java
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.*;
+import static com.seed4j.test.Seed4JModulesAssertions.*;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.Seed4JModulesFixture;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

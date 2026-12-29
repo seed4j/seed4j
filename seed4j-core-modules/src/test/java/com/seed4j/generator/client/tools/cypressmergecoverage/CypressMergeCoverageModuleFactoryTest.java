@@ -1,21 +1,21 @@
 package com.seed4j.generator.client.tools.cypressmergecoverage;
 
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModuleWithFiles;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.cypressTestConfigFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.eslintConfigFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeDependency;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.nodeScript;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.packageJsonFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.pomFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.tsConfigFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.viteConfigFile;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.vitestConfigFile;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.cypressTestConfigFile;
+import static com.seed4j.test.Seed4JModulesAssertions.eslintConfigFile;
+import static com.seed4j.test.Seed4JModulesAssertions.nodeDependency;
+import static com.seed4j.test.Seed4JModulesAssertions.nodeScript;
+import static com.seed4j.test.Seed4JModulesAssertions.packageJsonFile;
+import static com.seed4j.test.Seed4JModulesAssertions.pomFile;
+import static com.seed4j.test.Seed4JModulesAssertions.tsConfigFile;
+import static com.seed4j.test.Seed4JModulesAssertions.viteConfigFile;
+import static com.seed4j.test.Seed4JModulesAssertions.vitestConfigFile;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.Seed4JModulesFixture;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

@@ -16,13 +16,13 @@ In fact, you don't just need to create one `Seed4JModule`, you'll need a factory
 So, as this is the business of Seed4J you probably want to create a `{{packageName}}.my_module.domain` package. And you can start with a simple test:
 
 ```java
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.*;
+import static com.seed4j.test.Seed4JModulesAssertions.*;
 
 import org.junit.jupiter.api.Test;
-import com.seed4j.TestFileUtils;
+import com.seed4j.test.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
-import com.seed4j.module.domain.Seed4JModulesFixture;
+import com.seed4j.test.Seed4JModulesFixture;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 
 @UnitTest

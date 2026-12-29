@@ -2,11 +2,11 @@ package com.seed4j.project.infrastructure.secondary;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.project.domain.ProjectPath;
 import com.seed4j.project.domain.download.Project;
 import com.seed4j.project.domain.download.ProjectName;
+import com.seed4j.test.TestFileUtils;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.FileSystems;

@@ -3,7 +3,7 @@ package com.seed4j.generator.server.springboot.common.domain;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
-import static com.seed4j.module.domain.Seed4JModulesFixture.testModuleProperties;
+import static com.seed4j.test.Seed4JModulesFixture.testModuleProperties;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

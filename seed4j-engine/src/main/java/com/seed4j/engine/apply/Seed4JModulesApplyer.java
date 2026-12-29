@@ -68,7 +68,7 @@ public class Seed4JModulesApplyer {
   public Collection<Seed4JModuleApplied> apply(Seed4JModulesToApply modulesToApply) {
     Assert.notNull("modulesToApply", modulesToApply);
 
-    return modules.landscape().sort(modulesToApply.slugs()).stream().map(toModuleToApply(modulesToApply)).map(this::apply).toList();
+    return modules.graph().sort(modulesToApply.slugs()).stream().map(toModuleToApply(modulesToApply)).map(this::apply).toList();
   }
 
   private Function<Seed4JModuleSlug, Seed4JModuleToApply> toModuleToApply(Seed4JModulesToApply modulesToApply) {

@@ -160,7 +160,7 @@
             <configuration>
               <includes>
                 <include>com/seed4j/engine/apply/Seed4JEngineFixture*.class</include>
-                <include>com/seed4j/engine/catalog/Seed4JLandscapeFixture*.class</include>
+                <include>com/seed4j/engine/catalog/Seed4JModulesGraphFixture*.class</include>
                 <include>com/seed4j/engine/catalog/Seed4JModulesResourceFixture*.class</include>
                 <include>com/seed4j/engine/catalog/FakeSeed4JModuleSlugFactory*.class</include>
                 <include>com/seed4j/engine/history/ProjectHistoryFixture*.class</include>

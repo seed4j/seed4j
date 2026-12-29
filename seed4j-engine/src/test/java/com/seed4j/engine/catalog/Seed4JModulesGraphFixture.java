@@ -13,16 +13,16 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-public final class Seed4JLandscapeFixture {
+public final class Seed4JModulesGraphFixture {
 
-  private Seed4JLandscapeFixture() {}
+  private Seed4JModulesGraphFixture() {}
 
   public static Seed4JModulesResources moduleResources(Seed4JModuleResource... resources) {
     return new Seed4JModulesResources(List.of(resources), emptyHiddenModules());
   }
 
-  public static Seed4JLandscapeModule noDependencyLandscapeModule(String slug) {
-    return Seed4JLandscapeModule.builder()
+  public static Seed4JGraphModule noDependencyGraphModule(String slug) {
+    return Seed4JGraphModule.builder()
       .module(slug)
       .operation("operation")
       .propertiesDefinition(propertiesDefinition())
@@ -30,24 +30,24 @@ public final class Seed4JLandscapeFixture {
       .withoutDependencies();
   }
 
-  public static Seed4JLandscapeModule oneModuleDependencyLandscapeModule(String slug, String dependency) {
-    return Seed4JLandscapeModule.builder()
+  public static Seed4JGraphModule oneModuleDependencyGraphModule(String slug, String dependency) {
+    return Seed4JGraphModule.builder()
       .module(slug)
       .operation("operation")
       .propertiesDefinition(propertiesDefinition())
       .rank(RANK_D)
-      .dependencies(landscapeModuleDependencies(dependency));
+      .dependencies(graphModuleDependencies(dependency));
   }
 
-  public static Seed4JLandscapeLevel landscapeLevel(Seed4JLandscapeElement... elements) {
-    return new Seed4JLandscapeLevel(List.of(elements));
+  public static Seed4JGraphLevel graphLevel(Seed4JGraphElement... elements) {
+    return new Seed4JGraphLevel(List.of(elements));
   }
 
-  public static Seed4JLandscapeFeature landscapeFeature(String slug, Seed4JLandscapeModule... modules) {
-    return new Seed4JLandscapeFeature(new Seed4JFeatureSlug(slug), List.of(modules));
+  public static Seed4JGraphFeature graphFeature(String slug, Seed4JGraphModule... modules) {
+    return new Seed4JGraphFeature(new Seed4JFeatureSlug(slug), List.of(modules));
   }
 
-  public static Collection<Seed4JLandscapeDependency> landscapeModuleDependencies(String... modules) {
+  public static Collection<Seed4JLandscapeDependency> graphModuleDependencies(String... modules) {
     return Stream.of(modules).map(Seed4JModuleSlug::new).map(toModuleDependency()).toList();
   }
 

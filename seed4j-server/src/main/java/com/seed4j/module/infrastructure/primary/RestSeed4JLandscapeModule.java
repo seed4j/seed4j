@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.moduledependency.Seed4JLandscapeElementType;
 import com.seed4j.api.resource.Seed4JModuleRank;
-import com.seed4j.engine.catalog.Seed4JLandscapeModule;
+import com.seed4j.engine.catalog.Seed4JGraphModule;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import java.util.Collection;
@@ -34,7 +34,7 @@ final class RestSeed4JLandscapeModule implements RestSeed4JLandscapeElement {
     rank = builder.rank;
   }
 
-  static RestSeed4JLandscapeModule fromModule(Seed4JLandscapeModule module) {
+  static RestSeed4JLandscapeModule fromModule(Seed4JGraphModule module) {
     return new RestSeed4JLandscapeModuleBuilder()
       .slug(module.slug().get())
       .operation(module.operation().get())
@@ -44,7 +44,7 @@ final class RestSeed4JLandscapeModule implements RestSeed4JLandscapeElement {
       .build();
   }
 
-  private static List<RestSeed4JLandscapeDependency> buildDependencies(Seed4JLandscapeModule module) {
+  private static List<RestSeed4JLandscapeDependency> buildDependencies(Seed4JGraphModule module) {
     return module
       .dependencies()
       .map(dependencies -> dependencies.stream().map(RestSeed4JLandscapeDependency::from).toList())

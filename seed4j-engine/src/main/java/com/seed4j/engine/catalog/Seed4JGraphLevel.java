@@ -6,14 +6,14 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.stream.Stream;
 
-public record Seed4JLandscapeLevel(Collection<? extends Seed4JLandscapeElement> elements) {
-  public Seed4JLandscapeLevel(Collection<? extends Seed4JLandscapeElement> elements) {
+public record Seed4JGraphLevel(Collection<? extends Seed4JGraphElement> elements) {
+  public Seed4JGraphLevel(Collection<? extends Seed4JGraphElement> elements) {
     Assert.notEmpty("elements", elements);
 
     this.elements = Collections.unmodifiableCollection(elements);
   }
 
   public Stream<Seed4JSlug> slugs() {
-    return elements.stream().flatMap(Seed4JLandscapeElement::slugs);
+    return elements.stream().flatMap(Seed4JGraphElement::slugs);
   }
 }

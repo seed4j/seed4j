@@ -2,14 +2,14 @@ package com.seed4j.engine.catalog;
 
 import com.seed4j.api.error.ErrorKey;
 
-enum LandscapeErrorKey implements ErrorKey {
+enum ModulesGraphErrorKey implements ErrorKey {
   DUPLICATED_SLUG("duplicated-landscape-slug"),
   UNKNOWN_DEPENDENCY("unknown-landscape-dependency"),
   MISSING_ROOT_ELEMENT("missing-landscape-root");
 
   private final String key;
 
-  LandscapeErrorKey(String key) {
+  ModulesGraphErrorKey(String key) {
     this.key = key;
   }
 

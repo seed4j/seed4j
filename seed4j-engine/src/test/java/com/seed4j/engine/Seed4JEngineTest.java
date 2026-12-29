@@ -26,14 +26,14 @@ class Seed4JEngineTest {
     Seed4JEngine engine = Seed4JEngine.create();
 
     assertThat(engine.modules().get(SLUG)).isNotNull();
-    assertThat(engine.landscape()).isNotNull();
+    assertThat(engine.graph()).isNotNull();
   }
 
   @Test
   void shouldHideModules() {
     Seed4JEngineBuilder engine = Seed4JEngine.builder().hiddenModules(new Seed4JHiddenModules(List.of(SLUG.get()), List.of()));
 
-    // the test classpath provides only this module: hidden, there is no module left to build the landscape from
+    // the test classpath provides only this module: hidden, there is no module left to build the modules graph from
     assertThatThrownBy(engine::build).hasMessageContaining("can't find any root element");
   }
 

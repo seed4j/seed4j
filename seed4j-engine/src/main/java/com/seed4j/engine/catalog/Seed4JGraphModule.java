@@ -19,15 +19,15 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.jspecify.annotations.Nullable;
 
-public final class Seed4JLandscapeModule implements Seed4JLandscapeElement {
+public final class Seed4JGraphModule implements Seed4JGraphElement {
 
   private final Seed4JModuleSlug module;
   private final Seed4JModuleOperation operation;
   private final Seed4JModulePropertiesDefinition propertiesDefinition;
   private final Seed4JModuleRank rank;
-  private final Optional<Seed4JLandscapeDependencies> dependencies;
+  private final Optional<Seed4JGraphDependencies> dependencies;
 
-  private Seed4JLandscapeModule(Seed4JLandscapeModuleBuilder builder) {
+  private Seed4JGraphModule(Seed4JGraphModuleBuilder builder) {
     Assert.notNull("module", builder.module);
     Assert.notNull("operation", builder.operation);
     Assert.notNull("propertiesDefinition", builder.propertiesDefinition);
@@ -36,12 +36,12 @@ public final class Seed4JLandscapeModule implements Seed4JLandscapeElement {
     module = builder.module;
     operation = builder.operation;
     propertiesDefinition = builder.propertiesDefinition;
-    dependencies = Seed4JLandscapeDependencies.of(builder.dependencies);
+    dependencies = Seed4JGraphDependencies.of(builder.dependencies);
     rank = builder.rank;
   }
 
-  public static Seed4JLandscapeModuleSlugBuilder builder() {
-    return new Seed4JLandscapeModuleBuilder();
+  public static Seed4JGraphModuleSlugBuilder builder() {
+    return new Seed4JGraphModuleBuilder();
   }
 
   @Override
@@ -62,12 +62,12 @@ public final class Seed4JLandscapeModule implements Seed4JLandscapeElement {
   }
 
   @Override
-  public Optional<Seed4JLandscapeDependencies> dependencies() {
+  public Optional<Seed4JGraphDependencies> dependencies() {
     return dependencies;
   }
 
   @Override
-  public Stream<Seed4JLandscapeModule> allModules() {
+  public Stream<Seed4JGraphModule> allModules() {
     return Stream.of(this);
   }
 
@@ -93,7 +93,7 @@ public final class Seed4JLandscapeModule implements Seed4JLandscapeElement {
       return false;
     }
 
-    Seed4JLandscapeModule other = (Seed4JLandscapeModule) obj;
+    Seed4JGraphModule other = (Seed4JGraphModule) obj;
 
     return new EqualsBuilder().append(module, other.module).isEquals();
   }
@@ -109,12 +109,12 @@ public final class Seed4JLandscapeModule implements Seed4JLandscapeElement {
       .build();
   }
 
-  private static final class Seed4JLandscapeModuleBuilder
+  private static final class Seed4JGraphModuleBuilder
     implements
-      Seed4JLandscapeModuleSlugBuilder,
-      Seed4JLandscapeModuleOperationBuilder,
-      Seed4JLandscapeModulePropertiesDefinitionBuilder,
-      Seed4JLandscapeModuleOptionalBuilder
+      Seed4JGraphModuleSlugBuilder,
+      Seed4JGraphModuleOperationBuilder,
+      Seed4JGraphModulePropertiesDefinitionBuilder,
+      Seed4JGraphModuleOptionalBuilder
   {
 
     private @Nullable Seed4JModuleSlug module;
@@ -124,67 +124,67 @@ public final class Seed4JLandscapeModule implements Seed4JLandscapeElement {
     private @Nullable Seed4JModuleRank rank;
 
     @Override
-    public Seed4JLandscapeModuleOperationBuilder module(Seed4JModuleSlug module) {
+    public Seed4JGraphModuleOperationBuilder module(Seed4JModuleSlug module) {
       this.module = module;
 
       return this;
     }
 
     @Override
-    public Seed4JLandscapeModulePropertiesDefinitionBuilder operation(Seed4JModuleOperation operation) {
+    public Seed4JGraphModulePropertiesDefinitionBuilder operation(Seed4JModuleOperation operation) {
       this.operation = operation;
 
       return this;
     }
 
     @Override
-    public Seed4JLandscapeModuleOptionalBuilder propertiesDefinition(Seed4JModulePropertiesDefinition propertiesDefinition) {
+    public Seed4JGraphModuleOptionalBuilder propertiesDefinition(Seed4JModulePropertiesDefinition propertiesDefinition) {
       this.propertiesDefinition = propertiesDefinition;
 
       return this;
     }
 
     @Override
-    public Seed4JLandscapeModuleOptionalBuilder rank(Seed4JModuleRank rank) {
+    public Seed4JGraphModuleOptionalBuilder rank(Seed4JModuleRank rank) {
       this.rank = rank;
 
       return this;
     }
 
     @Override
-    public Seed4JLandscapeModule dependencies(Collection<? extends Seed4JLandscapeDependency> dependencies) {
+    public Seed4JGraphModule dependencies(Collection<? extends Seed4JLandscapeDependency> dependencies) {
       this.dependencies = dependencies;
 
-      return new Seed4JLandscapeModule(this);
+      return new Seed4JGraphModule(this);
     }
   }
 
-  public interface Seed4JLandscapeModuleSlugBuilder {
-    Seed4JLandscapeModuleOperationBuilder module(Seed4JModuleSlug module);
+  public interface Seed4JGraphModuleSlugBuilder {
+    Seed4JGraphModuleOperationBuilder module(Seed4JModuleSlug module);
 
-    default Seed4JLandscapeModuleOperationBuilder module(String module) {
+    default Seed4JGraphModuleOperationBuilder module(String module) {
       return module(new Seed4JModuleSlug(module));
     }
   }
 
-  public interface Seed4JLandscapeModuleOperationBuilder {
-    Seed4JLandscapeModulePropertiesDefinitionBuilder operation(Seed4JModuleOperation operation);
+  public interface Seed4JGraphModuleOperationBuilder {
+    Seed4JGraphModulePropertiesDefinitionBuilder operation(Seed4JModuleOperation operation);
 
-    default Seed4JLandscapeModulePropertiesDefinitionBuilder operation(String operation) {
+    default Seed4JGraphModulePropertiesDefinitionBuilder operation(String operation) {
       return operation(new Seed4JModuleOperation(operation));
     }
   }
 
-  public interface Seed4JLandscapeModulePropertiesDefinitionBuilder {
-    Seed4JLandscapeModuleOptionalBuilder propertiesDefinition(Seed4JModulePropertiesDefinition propertiesDefinition);
+  public interface Seed4JGraphModulePropertiesDefinitionBuilder {
+    Seed4JGraphModuleOptionalBuilder propertiesDefinition(Seed4JModulePropertiesDefinition propertiesDefinition);
   }
 
-  public interface Seed4JLandscapeModuleOptionalBuilder {
-    Seed4JLandscapeModuleOptionalBuilder rank(Seed4JModuleRank rank);
+  public interface Seed4JGraphModuleOptionalBuilder {
+    Seed4JGraphModuleOptionalBuilder rank(Seed4JModuleRank rank);
 
-    Seed4JLandscapeModule dependencies(Collection<? extends Seed4JLandscapeDependency> dependencies);
+    Seed4JGraphModule dependencies(Collection<? extends Seed4JLandscapeDependency> dependencies);
 
-    default Seed4JLandscapeModule withoutDependencies() {
+    default Seed4JGraphModule withoutDependencies() {
       return dependencies(List.of());
     }
   }

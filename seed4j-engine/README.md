@@ -48,7 +48,7 @@ Seed4JModuleProperties properties = new Seed4JModuleProperties(projectFolder, tr
 engine.apply(new Seed4JModulesToApply(List.of(new Seed4JModuleSlug("init"), new Seed4JModuleSlug("maven-java")), properties));
 ```
 
-It also gives the available modules (`modules()`), their landscape (`landscape()`) and the presets (`presets()`).
+It also gives the available modules (`modules()`), the graph of their dependencies (`graph()`, in the order they apply) and the presets (`presets()`).
 
 The modules applied to a project are recorded in its `.seed4j/modules` folder: `history(projectFolder)` reads them back.
 

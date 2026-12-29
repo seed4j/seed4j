@@ -2,26 +2,26 @@ package com.seed4j.engine.catalog;
 
 import static com.seed4j.api.resource.Seed4JModuleRank.*;
 import static com.seed4j.engine.apply.Seed4JEngineFixture.*;
-import static com.seed4j.engine.catalog.Seed4JLandscapeFixture.*;
-import static com.seed4j.engine.catalog.Seed4JLandscapeFixture.moduleResources;
+import static com.seed4j.engine.catalog.Seed4JModulesGraphFixture.*;
+import static com.seed4j.engine.catalog.Seed4JModulesGraphFixture.moduleResources;
 import static com.seed4j.engine.catalog.Seed4JModulesResourceFixture.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JFeatureSlug;
 import com.seed4j.api.moduledependency.Seed4JFeatureDependency;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
 import com.seed4j.api.resource.Seed4JModuleResource;
-import java.util.Iterator;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class Seed4JLandscapeTest {
+class Seed4JModulesGraphTest {
 
   @Test
   void shouldNotBuildWithFeatureNameConflictingWithModuleName() {
-    assertThatThrownBy(() -> Seed4JLandscape.from(moduleResources(testModule(), testFeature())))
-      .isExactlyInstanceOf(InvalidLandscapeException.class)
+    assertThatThrownBy(() -> Seed4JModulesGraph.from(moduleResources(testModule(), testFeature())))
+      .isExactlyInstanceOf(InvalidModulesGraphException.class)
       .hasMessageContaining("\"test\"");
   }
 
@@ -35,19 +35,19 @@ class Seed4JLandscapeTest {
 
   @Test
   void shouldNotBuildLandscapeWithoutRootElement() {
-    assertThatThrownBy(() -> Seed4JLandscape.from(moduleResources(defaultModuleResourceBuilder().moduleDependency("unknown").build())))
-      .isExactlyInstanceOf(InvalidLandscapeException.class)
+    assertThatThrownBy(() -> Seed4JModulesGraph.from(moduleResources(defaultModuleResourceBuilder().moduleDependency("unknown").build())))
+      .isExactlyInstanceOf(InvalidModulesGraphException.class)
       .hasMessageContaining("root element");
   }
 
   @Test
   void shouldNotBuildLandscapeWithUnknownDependency() {
     assertThatThrownBy(() ->
-      Seed4JLandscape.from(
+      Seed4JModulesGraph.from(
         moduleResources(defaultModuleResource(), defaultModuleResourceBuilder().slug("dummy").moduleDependency("unknown").build())
       )
     )
-      .isExactlyInstanceOf(InvalidLandscapeException.class)
+      .isExactlyInstanceOf(InvalidModulesGraphException.class)
       .hasMessageContaining("unknown dependency");
   }
 
@@ -57,27 +57,27 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource first = defaultModuleResourceBuilder().slug("first").moduleDependency("second").build();
     Seed4JModuleResource second = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
 
-    assertThatThrownBy(() -> Seed4JLandscape.from(moduleResources(root, first, second)))
-      .isExactlyInstanceOf(InvalidLandscapeException.class)
+    assertThatThrownBy(() -> Seed4JModulesGraph.from(moduleResources(root, first, second)))
+      .isExactlyInstanceOf(InvalidModulesGraphException.class)
       .hasMessageContaining("unknown dependency");
   }
 
   @Test
   void shouldBuildOneLevelLandscapeFromOneModule() {
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(defaultModuleResource()));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(defaultModuleResource()));
 
     assertThat(landscape.levels().get())
       .usingRecursiveFieldByFieldElementComparator()
-      .containsExactly(landscapeLevel(noDependencyLandscapeModule("slug")));
+      .containsExactly(graphLevel(noDependencyGraphModule("slug")));
   }
 
   @Test
   void shouldBuildOneLevelLandscapeFromOneFeatureWithOneModule() {
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(defaultModuleResourceBuilder().feature("my-feature").build()));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(defaultModuleResourceBuilder().feature("my-feature").build()));
 
     assertThat(landscape.levels().get())
       .usingRecursiveFieldByFieldElementComparator()
-      .containsExactly(landscapeLevel(landscapeFeature("my-feature", noDependencyLandscapeModule("slug"))));
+      .containsExactly(graphLevel(graphFeature("my-feature", noDependencyGraphModule("slug"))));
   }
 
   @Test
@@ -85,13 +85,11 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").feature("my-feature").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").feature("my-feature").build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(firstModule, secondModule));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(firstModule, secondModule));
 
     assertThat(landscape.levels().get())
       .usingRecursiveFieldByFieldElementComparator()
-      .containsExactly(
-        landscapeLevel(landscapeFeature("my-feature", noDependencyLandscapeModule("first"), noDependencyLandscapeModule("second")))
-      );
+      .containsExactly(graphLevel(graphFeature("my-feature", noDependencyGraphModule("first"), noDependencyGraphModule("second"))));
   }
 
   @Test
@@ -99,14 +97,11 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(firstModule, secondModule));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(firstModule, secondModule));
 
     assertThat(landscape.levels().get())
       .usingRecursiveFieldByFieldElementComparator()
-      .containsExactly(
-        landscapeLevel(noDependencyLandscapeModule("first")),
-        landscapeLevel(oneModuleDependencyLandscapeModule("second", "first"))
-      );
+      .containsExactly(graphLevel(noDependencyGraphModule("first")), graphLevel(oneModuleDependencyGraphModule("second", "first")));
   }
 
   @Test
@@ -114,13 +109,13 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").feature("root").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(firstModule, secondModule));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(firstModule, secondModule));
 
     assertThat(landscape.levels().get())
       .usingRecursiveFieldByFieldElementComparator()
       .containsExactly(
-        landscapeLevel(landscapeFeature("root", noDependencyLandscapeModule("first"))),
-        landscapeLevel(oneModuleDependencyLandscapeModule("second", "first"))
+        graphLevel(graphFeature("root", noDependencyGraphModule("first"))),
+        graphLevel(oneModuleDependencyGraphModule("second", "first"))
       );
   }
 
@@ -131,17 +126,15 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource thirdModule = defaultModuleResourceBuilder().slug("third").feature("my-feature").moduleDependency("first").build();
     Seed4JModuleResource forthModule = defaultModuleResourceBuilder().slug("forth").featureDependency("my-feature").build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(forthModule, secondModule, thirdModule, firstModule));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(forthModule, secondModule, thirdModule, firstModule));
 
     assertThat(landscape.levels().get())
       .usingRecursiveFieldByFieldElementComparator()
       .containsExactly(
-        landscapeLevel(noDependencyLandscapeModule("first")),
-        landscapeLevel(
-          landscapeFeature("my-feature", noDependencyLandscapeModule("second"), oneModuleDependencyLandscapeModule("third", "first"))
-        ),
-        landscapeLevel(
-          Seed4JLandscapeModule.builder()
+        graphLevel(noDependencyGraphModule("first")),
+        graphLevel(graphFeature("my-feature", noDependencyGraphModule("second"), oneModuleDependencyGraphModule("third", "first"))),
+        graphLevel(
+          Seed4JGraphModule.builder()
             .module("forth")
             .operation("operation")
             .propertiesDefinition(propertiesDefinition())
@@ -152,25 +145,7 @@ class Seed4JLandscapeTest {
   }
 
   @Test
-  void shouldSortLevelElements() {
-    Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("root").build();
-    Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("bsecond").moduleDependency("root").build();
-    Seed4JModuleResource thirdModule = defaultModuleResourceBuilder().slug("athird").moduleDependency("root").build();
-    Seed4JModuleResource forthModule = defaultModuleResourceBuilder().slug("forth").moduleDependency("root").feature("feat").build();
-    Seed4JModuleResource fifthModule = defaultModuleResourceBuilder().slug("fifth").moduleDependency("root").feature("feat").build();
-
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(firstModule, secondModule, thirdModule, forthModule, fifthModule));
-
-    Iterator<Seed4JLandscapeLevel> iterator = landscape.levels().get().iterator();
-    iterator.next();
-    Seed4JLandscapeLevel firstLevel = iterator.next();
-    assertThat(firstLevel.elements())
-      .extracting(Seed4JLandscapeElement::slug)
-      .containsExactly(moduleSlug("athird"), moduleSlug("bsecond"), featureSlug("feat"));
-  }
-
-  @Test
-  void shouldRemoveNestedDependencies() {
+  void shouldKeepNestedDependencies() {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
     Seed4JModuleResource thirdModule = defaultModuleResourceBuilder()
@@ -178,23 +153,31 @@ class Seed4JLandscapeTest {
       .moduleDependency("second")
       .moduleDependency("first")
       .build();
-    Seed4JModuleResource forthModule = defaultModuleResourceBuilder()
-      .slug("forth")
-      .moduleDependency("third")
-      .moduleDependency("second")
-      .moduleDependency("first")
-      .build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(firstModule, secondModule, thirdModule, forthModule));
+    Seed4JModulesGraph graph = Seed4JModulesGraph.from(moduleResources(firstModule, secondModule, thirdModule));
 
-    assertThat(landscape.levels().get())
-      .usingRecursiveFieldByFieldElementComparator()
-      .containsExactly(
-        landscapeLevel(noDependencyLandscapeModule("first")),
-        landscapeLevel(oneModuleDependencyLandscapeModule("second", "first")),
-        landscapeLevel(oneModuleDependencyLandscapeModule("third", "second")),
-        landscapeLevel(oneModuleDependencyLandscapeModule("forth", "third"))
-      );
+    Seed4JGraphModule third = (Seed4JGraphModule) graph.levels().stream().toList().get(2).elements().iterator().next();
+    assertThat(third.dependencies().orElseThrow().stream().map(Seed4JLandscapeDependency::slug)).containsExactlyInAnyOrder(
+      moduleSlug("second"),
+      moduleSlug("first")
+    );
+  }
+
+  @Test
+  void shouldSortModulesByDependencyLevel() {
+    Seed4JModuleResource root = defaultModuleResourceBuilder().slug("root").build();
+    Seed4JModuleResource second = defaultModuleResourceBuilder().slug("second").moduleDependency("root").build();
+    Seed4JModuleResource other = defaultModuleResourceBuilder().slug("other").moduleDependency("root").build();
+    Seed4JModuleResource third = defaultModuleResourceBuilder().slug("third").moduleDependency("second").build();
+
+    Seed4JModulesGraph graph = Seed4JModulesGraph.from(moduleResources(third, other, second, root));
+
+    assertThat(graph.sort(List.of(moduleSlug("third"), moduleSlug("second"), moduleSlug("root"), moduleSlug("other")))).containsExactly(
+      moduleSlug("root"),
+      moduleSlug("other"),
+      moduleSlug("second"),
+      moduleSlug("third")
+    );
   }
 
   @Test
@@ -202,7 +185,7 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").feature("test").moduleDependency("first").build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(firstModule, secondModule));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(firstModule, secondModule));
 
     assertThat(landscape.sort(List.of(moduleSlug("second"), moduleSlug("first")))).containsExactly(
       moduleSlug("first"),
@@ -215,7 +198,7 @@ class Seed4JLandscapeTest {
     Seed4JModuleResource init = defaultModuleResourceBuilder().slug("init").build();
     Seed4JModuleResource root = defaultModuleResourceBuilder().slug("root").build();
 
-    Seed4JLandscape landscape = Seed4JLandscape.from(moduleResources(root, init));
+    Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(root, init));
 
     assertThat(landscape.sort(List.of(moduleSlug("root"), moduleSlug("init")))).containsExactly(moduleSlug("init"), moduleSlug("root"));
   }
@@ -223,6 +206,6 @@ class Seed4JLandscapeTest {
   @Test
   void shouldHaveMeaningfulToString() {
     assertThat(defaultModuleResource().toString()).contains("slug=", "apiDoc=", "description=");
-    assertThat(noDependencyLandscapeModule("first").toString()).contains("Seed4JLandscapeModule[module=");
+    assertThat(noDependencyGraphModule("first").toString()).contains("Seed4JGraphModule[module=");
   }
 }

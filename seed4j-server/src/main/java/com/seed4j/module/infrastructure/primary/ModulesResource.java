@@ -30,7 +30,7 @@ class ModulesResource {
     this.projectFolder = projectFolder;
 
     modulesList = RestSeed4JModules.from(modules.modules());
-    modulesLandscape = RestSeed4JLandscape.from(modules.landscape());
+    modulesLandscape = RestSeed4JLandscape.from(Seed4JLandscape.from(modules.graph()));
   }
 
   @GetMapping("/modules")

@@ -1,13 +1,13 @@
 package com.seed4j.engine.apply;
 
 import com.seed4j.engine.Seed4JModuleApplied;
-import com.seed4j.engine.catalog.Seed4JLandscape;
+import com.seed4j.engine.catalog.Seed4JModulesGraph;
 import com.seed4j.engine.catalog.Seed4JModulesResources;
 
 public interface Seed4JModulesRepository {
   Seed4JModulesResources resources();
 
-  Seed4JLandscape landscape();
+  Seed4JModulesGraph graph();
 
   /**
    * Perform updates to target project

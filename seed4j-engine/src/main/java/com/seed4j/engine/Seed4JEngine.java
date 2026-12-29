@@ -13,7 +13,7 @@ import com.seed4j.engine.apply.MustacheTemplateRenderer;
 import com.seed4j.engine.apply.Seed4JModulesApplyer;
 import com.seed4j.engine.apply.Seed4JModulesRepository;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
-import com.seed4j.engine.catalog.Seed4JLandscape;
+import com.seed4j.engine.catalog.Seed4JModulesGraph;
 import com.seed4j.engine.catalog.Seed4JModulesResources;
 import com.seed4j.engine.git.JGitGitRepository;
 import com.seed4j.engine.history.FileSystemProjectHistoryRepository;
@@ -142,8 +142,8 @@ public final class Seed4JEngine {
     return modules.resources();
   }
 
-  public Seed4JLandscape landscape() {
-    return modules.landscape();
+  public Seed4JModulesGraph graph() {
+    return modules.graph();
   }
 
   public Presets presets() {

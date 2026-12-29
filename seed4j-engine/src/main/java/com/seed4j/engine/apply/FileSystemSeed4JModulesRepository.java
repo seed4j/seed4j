@@ -3,7 +3,7 @@ package com.seed4j.engine.apply;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.postaction.Seed4JModuleExecutionContext;
 import com.seed4j.engine.Seed4JModuleApplied;
-import com.seed4j.engine.catalog.Seed4JLandscape;
+import com.seed4j.engine.catalog.Seed4JModulesGraph;
 import com.seed4j.engine.catalog.Seed4JModulesResources;
 import com.seed4j.engine.history.AppliedModulesHistory;
 import com.seed4j.engine.javabuild.FileSystemJavaBuildCommandsHandler;
@@ -33,7 +33,7 @@ public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepositor
   private final FileSystemReplacer replacer;
   private final FileSystemStartupCommandsReadmeCommandsHandler startupCommands;
   private final FileSystemDockerComposeFileHandler dockerComposeFile;
-  private final Seed4JLandscape landscape;
+  private final Seed4JModulesGraph graph;
 
   public FileSystemSeed4JModulesRepository(
     AppliedModulesHistory history,
@@ -47,7 +47,7 @@ public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepositor
   ) {
     this.history = history;
     this.resources = resources;
-    this.landscape = Seed4JLandscape.from(resources);
+    this.graph = Seed4JModulesGraph.from(resources);
 
     this.files = files;
     this.javaBuild = javaBuild;
@@ -104,7 +104,7 @@ public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepositor
   }
 
   @Override
-  public Seed4JLandscape landscape() {
-    return landscape;
+  public Seed4JModulesGraph graph() {
+    return graph;
   }
 }

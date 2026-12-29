@@ -6,8 +6,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
 import com.seed4j.api.resource.Seed4JModuleResource;
-import com.seed4j.engine.catalog.Seed4JLandscape;
-import com.seed4j.engine.catalog.Seed4JLandscapeFixture;
+import com.seed4j.engine.catalog.Seed4JModulesGraph;
+import com.seed4j.engine.catalog.Seed4JModulesGraphFixture;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -24,7 +24,9 @@ class RestSeed4JLandscapeTest {
 
     assertThat(
       JsonHelper.writeAsString(
-        RestSeed4JLandscape.from(Seed4JLandscape.from(Seed4JLandscapeFixture.moduleResources(firstModule, secondModule)))
+        RestSeed4JLandscape.from(
+          Seed4JLandscape.from(Seed4JModulesGraph.from(Seed4JModulesGraphFixture.moduleResources(firstModule, secondModule)))
+        )
       )
     ).isEqualToIgnoringWhitespace(json());
   }

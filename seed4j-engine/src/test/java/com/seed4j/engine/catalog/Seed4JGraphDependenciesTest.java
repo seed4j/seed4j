@@ -10,21 +10,21 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class Seed4JLandscapeDependenciesTest {
+class Seed4JGraphDependenciesTest {
 
   @Test
   void shouldGetEmptyDependenciesFromNullDependencies() {
-    assertThat(Seed4JLandscapeDependencies.of(null)).isEmpty();
+    assertThat(Seed4JGraphDependencies.of(null)).isEmpty();
   }
 
   @Test
   void shouldGetEmptyDependenciesFromEmptyDependencies() {
-    assertThat(Seed4JLandscapeDependencies.of(List.of())).isEmpty();
+    assertThat(Seed4JGraphDependencies.of(List.of())).isEmpty();
   }
 
   @Test
   void shouldGetDependenciesFromActualDependencies() {
-    assertThat(Seed4JLandscapeDependencies.of(dependencies())).contains(new Seed4JLandscapeDependencies(dependencies()));
+    assertThat(Seed4JGraphDependencies.of(dependencies())).contains(new Seed4JGraphDependencies(dependencies()));
   }
 
   private List<Seed4JLandscapeDependency> dependencies() {

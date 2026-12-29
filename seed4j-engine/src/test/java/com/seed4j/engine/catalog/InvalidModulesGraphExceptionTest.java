@@ -10,23 +10,23 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class InvalidLandscapeExceptionTest {
+class InvalidModulesGraphExceptionTest {
 
   @Test
   void shouldGetDuplicatedSlugExceptionInformation() {
-    InvalidLandscapeException exception = InvalidLandscapeException.duplicatedSlug("duplicated-slug");
+    InvalidModulesGraphException exception = InvalidModulesGraphException.duplicatedSlug("duplicated-slug");
 
     assertThat(exception.getMessage()).isEqualTo(
       "Can't share a slug between a feature and a module, slug \"duplicated-slug\" is duplicated"
     );
-    assertThat(exception.key()).isEqualTo(LandscapeErrorKey.DUPLICATED_SLUG);
+    assertThat(exception.key()).isEqualTo(ModulesGraphErrorKey.DUPLICATED_SLUG);
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
     assertThat(exception.parameters()).containsOnly(entry("slug", "duplicated-slug"));
   }
 
   @Test
   void shouldGetUnknownDependencyExceptionInformation() {
-    InvalidLandscapeException exception = InvalidLandscapeException.unknownDependency(
+    InvalidModulesGraphException exception = InvalidModulesGraphException.unknownDependency(
       Set.of(new Seed4JModuleSlug("known")),
       List.of(new Seed4JModuleSlug("remaining"))
     );
@@ -34,16 +34,16 @@ class InvalidLandscapeExceptionTest {
     assertThat(exception.getMessage()).isEqualTo(
       "Can't build landscape this happens if you have an unknown dependency or circular dependencies. Known elements: known and trying to find element with all known dependencies in: remaining"
     );
-    assertThat(exception.key()).isEqualTo(LandscapeErrorKey.UNKNOWN_DEPENDENCY);
+    assertThat(exception.key()).isEqualTo(ModulesGraphErrorKey.UNKNOWN_DEPENDENCY);
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
   }
 
   @Test
   void shouldGetMissingRootElementExceptionInformation() {
-    InvalidLandscapeException exception = InvalidLandscapeException.missingRootElement();
+    InvalidModulesGraphException exception = InvalidModulesGraphException.missingRootElement();
 
     assertThat(exception.getMessage()).isEqualTo("Can't build landscape, can't find any root element");
-    assertThat(exception.key()).isEqualTo(LandscapeErrorKey.MISSING_ROOT_ELEMENT);
+    assertThat(exception.key()).isEqualTo(ModulesGraphErrorKey.MISSING_ROOT_ELEMENT);
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
   }
 }

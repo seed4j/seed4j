@@ -5,15 +5,15 @@ import com.seed4j.api.error.GeneratorException;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
-final class InvalidLandscapeException extends GeneratorException {
+final class InvalidModulesGraphException extends GeneratorException {
 
-  private InvalidLandscapeException(GeneratorExceptionBuilder builder) {
+  private InvalidModulesGraphException(GeneratorExceptionBuilder builder) {
     super(builder);
   }
 
-  static InvalidLandscapeException duplicatedSlug(String slug) {
-    return new InvalidLandscapeException(
-      technical(LandscapeErrorKey.DUPLICATED_SLUG).message(buildDuplicatedSlugMessage(slug)).addParameter("slug", slug)
+  static InvalidModulesGraphException duplicatedSlug(String slug) {
+    return new InvalidModulesGraphException(
+      technical(ModulesGraphErrorKey.DUPLICATED_SLUG).message(buildDuplicatedSlugMessage(slug)).addParameter("slug", slug)
     );
   }
 
@@ -25,9 +25,9 @@ final class InvalidLandscapeException extends GeneratorException {
       .toString();
   }
 
-  static InvalidLandscapeException unknownDependency(Collection<Seed4JSlug> knownSlugs, Collection<Seed4JSlug> remainingElements) {
-    return new InvalidLandscapeException(
-      technical(LandscapeErrorKey.UNKNOWN_DEPENDENCY).message(buildUnknownDependencyMessage(knownSlugs, remainingElements))
+  static InvalidModulesGraphException unknownDependency(Collection<Seed4JSlug> knownSlugs, Collection<Seed4JSlug> remainingElements) {
+    return new InvalidModulesGraphException(
+      technical(ModulesGraphErrorKey.UNKNOWN_DEPENDENCY).message(buildUnknownDependencyMessage(knownSlugs, remainingElements))
     );
   }
 
@@ -44,9 +44,9 @@ final class InvalidLandscapeException extends GeneratorException {
     return slugs.stream().map(Seed4JSlug::get).collect(Collectors.joining(", "));
   }
 
-  public static InvalidLandscapeException missingRootElement() {
-    return new InvalidLandscapeException(
-      technical(LandscapeErrorKey.MISSING_ROOT_ELEMENT).message("Can't build landscape, can't find any root element")
+  public static InvalidModulesGraphException missingRootElement() {
+    return new InvalidModulesGraphException(
+      technical(ModulesGraphErrorKey.MISSING_ROOT_ELEMENT).message("Can't build landscape, can't find any root element")
     );
   }
 }

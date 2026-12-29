@@ -2,7 +2,7 @@ package com.seed4j.module.infrastructure.primary;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.seed4j.api.moduledependency.Seed4JLandscapeElementType;
-import com.seed4j.engine.catalog.Seed4JLandscapeFeature;
+import com.seed4j.engine.catalog.Seed4JGraphFeature;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import java.util.Collection;
@@ -19,7 +19,7 @@ final class RestSeed4JLandscapeFeature implements RestSeed4JLandscapeElement {
     this.modules = modules;
   }
 
-  static RestSeed4JLandscapeFeature fromFeature(Seed4JLandscapeFeature feature) {
+  static RestSeed4JLandscapeFeature fromFeature(Seed4JGraphFeature feature) {
     return new RestSeed4JLandscapeFeature(
       feature.slug().get(),
       feature.modules().stream().map(RestSeed4JLandscapeModule::fromModule).toList()

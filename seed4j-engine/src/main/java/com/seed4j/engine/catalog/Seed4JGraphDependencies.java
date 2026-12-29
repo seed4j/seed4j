@@ -9,14 +9,14 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
-public record Seed4JLandscapeDependencies(Collection<? extends Seed4JLandscapeDependency> dependencies) {
-  public Seed4JLandscapeDependencies {
+public record Seed4JGraphDependencies(Collection<? extends Seed4JLandscapeDependency> dependencies) {
+  public Seed4JGraphDependencies {
     Assert.notEmpty("dependencies", dependencies);
   }
 
   @SuppressWarnings("NullAway") // Dataflow analysis limitation
-  public static Optional<Seed4JLandscapeDependencies> of(@Nullable Collection<? extends Seed4JLandscapeDependency> dependencies) {
-    return Optional.ofNullable(dependencies).filter(not(Collection::isEmpty)).map(Seed4JLandscapeDependencies::new);
+  public static Optional<Seed4JGraphDependencies> of(@Nullable Collection<? extends Seed4JLandscapeDependency> dependencies) {
+    return Optional.ofNullable(dependencies).filter(not(Collection::isEmpty)).map(Seed4JGraphDependencies::new);
   }
 
   public long count() {

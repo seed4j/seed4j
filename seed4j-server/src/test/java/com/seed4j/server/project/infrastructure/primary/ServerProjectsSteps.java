@@ -1,0 +1,89 @@
+package com.seed4j.server.project.infrastructure.primary;
+
+import static com.seed4j.server.TestProjects.*;
+import static com.seed4j.server.cucumber.rest.CucumberRestAssertions.assertThatLastResponse;
+import static org.assertj.core.api.Assertions.*;
+
+import com.seed4j.test.GitTestUtil;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.client.RestTestClient;
+
+public class ServerProjectsSteps {
+
+  private final RestTestClient rest;
+
+  public ServerProjectsSteps(RestTestClient rest) {
+    this.rest = rest;
+  }
+
+  @When("I download the created project")
+  public void downloadCreatedProject() {
+    rest
+      .get()
+      .uri("/api/projects?path=" + lastProjectFolder())
+      .accept(MediaType.APPLICATION_OCTET_STREAM)
+      .exchange();
+  }
+
+  @When("I get the created project information")
+  public void getCreatedProjectInformation() {
+    rest
+      .get()
+      .uri("/api/projects?path=" + lastProjectFolder())
+      .accept(MediaType.APPLICATION_JSON)
+      .exchange();
+  }
+
+  @Then("I should have {string} project")
+  public void shouldHaveProjectFile(String file) {
+    assertThatLastResponse()
+      .hasOkStatus()
+      .hasHeader(HttpHeaders.CONTENT_DISPOSITION)
+      .containing("attachment; filename=" + file)
+      .and()
+      .hasHeader("X-Suggested-Filename")
+      .containing(file);
+  }
+
+  @Then("I should have modules")
+  public void shouldHaveModules(List<Map<String, String>> modules) {
+    assertThatLastResponse().hasOkStatus().hasElement("$.modules").containingExactly(modules);
+  }
+
+  @Then("I should have properties")
+  public void shouldHaveProperties(Map<String, Object> properties) {
+    assertThatLastResponse().hasOkStatus().hasElement("$.properties").containing(properties).withElementsCount(properties.size());
+  }
+
+  @Then("I should have commit {string}")
+  public void shouldHaveCommit(String commitMessage) {
+    assertThatLastResponse().hasOkStatus();
+
+    assertThat(GitTestUtil.getCommits(lastProjectPath())).contains(commitMessage);
+  }
+
+  @Then("I should have committed files in {string}")
+  public void shouldHaveCommittedFiles(String folder) {
+    assertThatLastResponse().hasOkStatus();
+
+    assertThat(GitTestUtil.getTrackedFiles(lastProjectPath(), folder)).isNotEmpty();
+    assertThat(GitTestUtil.getUncommittedChanges(lastProjectPath(), folder)).isEmpty();
+  }
+
+  @Then("I should not have any commit")
+  public void shouldNotHaveCommits() {
+    assertThatLastResponse().hasOkStatus();
+
+    assertThat(GitTestUtil.getCommits(lastProjectPath())).isEmpty();
+  }
+
+  private Path lastProjectPath() {
+    return Path.of(lastProjectFolder());
+  }
+}

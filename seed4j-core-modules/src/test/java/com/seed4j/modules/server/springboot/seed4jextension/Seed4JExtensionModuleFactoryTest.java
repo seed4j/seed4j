@@ -42,10 +42,9 @@ class Seed4JExtensionModuleFactoryTest {
         """)
         .and()
       .hasFile("pom.xml")
-        .containing("<artifactId>cucumber-junit-platform-engine</artifactId>")
-        .containing("<artifactId>cucumber-java</artifactId>")
-        .containing("<artifactId>cucumber-spring</artifactId>")
-        .containing("<artifactId>junit-platform-suite</artifactId>")
+        .notContaining("<artifactId>cucumber-spring</artifactId>")
+        .notContaining("<artifactId>spring-boot-resttestclient</artifactId>")
+        .notContaining("<type>test-jar</type>")
         .containing(
           """
               <dependency>
@@ -61,18 +60,6 @@ class Seed4JExtensionModuleFactoryTest {
                 <groupId>com.approvaltests</groupId>
                 <artifactId>approvaltests</artifactId>
                 <version>${approvaltests.version}</version>
-                <scope>test</scope>
-              </dependency>
-          """
-        )
-        .containing(
-          """
-              <dependency>
-                <groupId>com.seed4j</groupId>
-                <artifactId>seed4j</artifactId>
-                <version>${seed4j.version}</version>
-                <type>test-jar</type>
-                <classifier>tests</classifier>
                 <scope>test</scope>
               </dependency>
           """
@@ -116,26 +103,20 @@ class Seed4JExtensionModuleFactoryTest {
           """)
         .and()
       .hasFile("src/main/java/com/seed4j/growth/MyAppApp.java")
-        .containing("import com.seed4j.Seed4JApp;")
+        .containing("import com.seed4j.server.Seed4JApp;")
         .containing("@SpringBootApplication(scanBasePackageClasses = { Seed4JApp.class, MyAppApp.class })")
         .and()
-      .hasFile("src/test/java/com/seed4j/growth/cucumber/rest/CucumberRestClient.java")
-        .containing("""
-          import com.seed4j.cucumber.rest.CucumberRestTestContext;
-          import org.springframework.http.client.ClientHttpRequestInterceptor;"""
-        )
-        .and()
-      .hasPrefixedFiles("documentation", "module-creation.md", "cucumber.md")
+      .hasPrefixedFiles("documentation", "module-creation.md")
       .doNotHaveFiles(
         "src/main/java/com/seed4j/growth/security/infrastructure/primary/CorsFilterConfiguration.java",
         "src/main/java/com/seed4j/growth/security/infrastructure/primary/CorsProperties.java",
-        "src/test/java/com/seed4j/growth/security/infrastructure/primary/CorsFilterConfigurationIT.java"
+        "src/test/java/com/seed4j/growth/security/infrastructure/primary/CorsFilterConfigurationIT.java",
+        "documentation/cucumber.md",
+        "src/test/java/com/seed4j/growth/cucumber/CucumberConfiguration.java",
+        "src/test/java/com/seed4j/growth/cucumber/rest/CucumberRestClient.java"
       )
       .hasFile("src/test/java/com/seed4j/growth/cucumber/CucumberTest.java")
-        .containing("key = GLUE_PROPERTY_NAME, value = \"com.seed4j.growth, com.seed4j.module.infrastructure.primary, com.seed4j.project.infrastructure.primary\"")
-        .and()
-      .hasFile("src/test/java/com/seed4j/growth/cucumber/CucumberConfiguration.java")
-        .containing("import com.seed4j.growth.MyAppApp;")
+        .containing("key = GLUE_PROPERTY_NAME, value = \"com.seed4j.growth, com.seed4j.test.cucumber\"")
         .and()
       .hasPrefixedFiles("src/main/java/com/seed4j/growth/shared/slug", "package-info.java", "domain/MyAppFeatureSlug.java", "domain/MyAppModuleSlug.java")
       .hasPrefixedFiles(
@@ -167,7 +148,6 @@ class Seed4JExtensionModuleFactoryTest {
         "my-app/package.json",
         "pom.xml"
       )
-      .hasFiles("src/test/java/com/seed4j/growth/cucumber/rest/CucumberRestClient.java")
       .hasFiles("src/test/features/.gitkeep");
     // @formatter:on
   }

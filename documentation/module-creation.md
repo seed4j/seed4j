@@ -18,9 +18,9 @@ A module lives in a single package of `seed4j-core-modules`, `com.seed4j.modules
 ```java
 import static com.seed4j.test.Seed4JModulesAssertions.*;
 
-import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.modules.UnitTest;
 import com.seed4j.test.Seed4JModulesFixture;
 import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Test;

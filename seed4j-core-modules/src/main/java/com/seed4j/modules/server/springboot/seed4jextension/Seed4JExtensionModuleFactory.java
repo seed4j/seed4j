@@ -9,6 +9,7 @@ import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaAnnotationProcessor;
 import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.lineBeforeText;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
@@ -20,7 +21,6 @@ import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
 import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
 import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
-import static com.seed4j.modules.server.springboot.cucumbercommon.domain.CucumbersModules.cucumberModuleBuilder;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JProjectFilePath;
@@ -28,9 +28,7 @@ import com.seed4j.api.error.Assert;
 import com.seed4j.api.file.Seed4JDestination;
 import com.seed4j.api.file.Seed4JSource;
 import com.seed4j.api.javadependency.JavaDependency;
-import com.seed4j.api.javadependency.JavaDependency.JavaDependencyOptionalValueBuilder;
 import com.seed4j.api.javadependency.JavaDependencyScope;
-import com.seed4j.api.javadependency.JavaDependencyType;
 import com.seed4j.api.javaproperties.PropertyKey;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import java.util.function.Consumer;
@@ -56,7 +54,6 @@ class Seed4JExtensionModuleFactory {
   private static final Seed4JSource CUCUMBER_SOURCE = from("server/springboot/cucumber");
 
   private static final String SRC_MAIN_JAVA = "src/main/java";
-  private static final String SRC_TEST_JAVA = "src/test/java";
 
   private static final PropertyKey SERVER_PORT_KEY = propertyKey("server.port");
   private static final PropertyKey JACKSON_INCLUSION_KEY = propertyKey("spring.jackson.default-property-inclusion");
@@ -64,20 +61,18 @@ class Seed4JExtensionModuleFactory {
   private static final PropertyKey HIDDEN_SLUGS_PROPERTY_KEY = propertyKey("seed4j.hidden-resources.slugs");
   private static final PropertyKey BEAN_DEFINITION_OVERRIDING_PROPERTY_KEY = propertyKey("spring.main.allow-bean-definition-overriding");
   private static final String PACKAGE_INFO_JAVA = "package-info.java";
-  private static final String CUCUMBER_REST_CLIENT_JAVA = "CucumberRestClient.java";
 
   Seed4JModule buildModule(Seed4JModuleProperties properties) {
     Assert.notNull("properties", properties);
 
     // @formatter:off
-    return cucumberModuleBuilder(properties)
+    return moduleBuilder(properties)
       .context()
         .put("baseName", properties.projectBaseName().capitalized())
         .and()
       .documentation(documentationTitle("Module creation"), SOURCE.template("module-creation.md"))
       .javaDependencies()
         .addDependency(seed4jDependency())
-        .addDependency(seed4jTestDependency())
         .addDependency(seed4jTestToolsDependency())
         .addDependency(autoServiceAnnotationsDependency())
         .addTestDependency(groupId("com.approvaltests"), artifactId("approvaltests"), versionSlug("approvaltests"))
@@ -88,7 +83,7 @@ class Seed4JExtensionModuleFactory {
       .mandatoryReplacements()
         .in(mainClassFile(properties))
           .add(text("@SpringBootApplication"), springBootApplicationWithSeed4J(properties))
-          .add(lineBeforeText("import org.springframework.boot.SpringApplication;"), "import com.seed4j.Seed4JApp;")
+          .add(lineBeforeText("import org.springframework.boot.SpringApplication;"), "import com.seed4j.server.Seed4JApp;")
         .and()
       .and()
       .applicationProperties(SPRING_MAIN)
@@ -122,20 +117,10 @@ class Seed4JExtensionModuleFactory {
 
     // @formatter:off
     return builder -> builder
-      .documentation(documentationTitle("Cucumber"), CUCUMBER_SOURCE.template("cucumber.md"))
       .files()
         .nullMarkedJavaPackage(cucumberDestination)
-        .nullMarkedJavaPackage(cucumberDestination.append("rest"))
-        .batch(TEST_SOURCE, cucumberDestination)
-          .addTemplate("CucumberTest.java")
-          .addTemplate("CucumberConfiguration.java")
-        .and()
-        .add(CUCUMBER_SOURCE.append("rest").template(CUCUMBER_REST_CLIENT_JAVA), cucumberDestination.append("rest").append(CUCUMBER_REST_CLIENT_JAVA))
-        .add(CUCUMBER_SOURCE.file("gitkeep"), to("src/test/features/.gitkeep"))
-        .and()
-      .mandatoryReplacements()
-        .in(cucumberRestClient(properties))
-        .add(lineBeforeText("import org.springframework.http.client.ClientHttpRequestInterceptor;"), "import com.seed4j.cucumber.rest.CucumberRestTestContext;");
+        .add(TEST_SOURCE.template("CucumberTest.java"), cucumberDestination.append("CucumberTest.java"))
+        .add(CUCUMBER_SOURCE.file("gitkeep"), to("src/test/features/.gitkeep"));
     // @formatter:on
   }
 
@@ -207,27 +192,15 @@ class Seed4JExtensionModuleFactory {
   }
 
   private JavaDependency seed4jDependency() {
-    return seed4jDependencyBuilder().build();
-  }
-
-  private JavaDependency seed4jTestDependency() {
-    return seed4jDependencyBuilder().classifier("tests").scope(JavaDependencyScope.TEST).type(JavaDependencyType.TEST_JAR).build();
+    return javaDependency().groupId("com.seed4j").artifactId(SEED4J).versionSlug(SEED4J).build();
   }
 
   private JavaDependency seed4jTestToolsDependency() {
     return javaDependency().groupId("com.seed4j").artifactId("seed4j-test").versionSlug(SEED4J).scope(JavaDependencyScope.TEST).build();
   }
 
-  private JavaDependencyOptionalValueBuilder seed4jDependencyBuilder() {
-    return javaDependency().groupId("com.seed4j").artifactId(SEED4J).versionSlug(SEED4J);
-  }
-
   private String springBootApplicationWithSeed4J(Seed4JModuleProperties properties) {
     return "@SpringBootApplication(scanBasePackageClasses = { Seed4JApp.class, " + mainClassName(properties) + ".class })";
-  }
-
-  private Seed4JProjectFilePath cucumberRestClient(Seed4JModuleProperties properties) {
-    return path(SRC_TEST_JAVA).append(properties.packagePath()).append("cucumber").append("rest").append(CUCUMBER_REST_CLIENT_JAVA);
   }
 
   private Seed4JProjectFilePath mainClassFile(Seed4JModuleProperties properties) {

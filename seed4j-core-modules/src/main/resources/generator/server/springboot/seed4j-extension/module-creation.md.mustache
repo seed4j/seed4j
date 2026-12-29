@@ -20,7 +20,7 @@ import static com.seed4j.test.Seed4JModulesAssertions.*;
 
 import org.junit.jupiter.api.Test;
 import com.seed4j.test.TestFileUtils;
-import com.seed4j.UnitTest;
+import {{packageName}}.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.test.Seed4JModulesFixture;
 import com.seed4j.api.properties.Seed4JModuleProperties;
@@ -92,7 +92,9 @@ And this is it for this part of the documentation... Of course you can do a lot 
 
 ## Creating Seed4JModuleResource
 
-As the main goal of a `Seed4JModuleResource` is to expose a WebService let's start by creating a gherkin scenario for that. So in `src/test/features/my-module.feature` we'll do:
+The `Seed4JModuleResource` makes the module available: the engine applies it, and the server exposes it in its API.
+
+Let's start by creating a gherkin scenario for that, with the steps of `seed4j-test`. So in `src/test/features/my-module.feature` we'll do:
 
 ```
 Feature: My module
@@ -104,20 +106,9 @@ Feature: My module
       | Dummy.java |
 ```
 
-> The goal of this test is not to duplicate your factory unit test! Just ensure that one change done by your module is visible here, it is enough since we only want to ensure that the WebService is working as expected.
+> The goal of this test is not to duplicate your factory unit test! Just ensure that one change done by your module is visible here, it is enough since we only want to ensure that the module is found and applied by the engine.
 
-You can now run `CucumberTest` and ensure that it is failing as expected:
-
-```json
-{
-  "type": "about:blank",
-  "title": "Unknown slug",
-  "status": 500,
-  "detail": "Unknown slug my-module",
-  "instance": "/api/modules/my-module/apply-patch",
-  "key": "unknown-slug"
-}
-```
+You can now run `CucumberTest` and ensure that it is failing as expected (with an unknown slug).
 
 To be used by Seed4J, the `Seed4JModuleResource` is returned by a `Seed4JModuleResourceProvider`, discovered with the
 Java `ServiceLoader`: let's create it in the `{{packageName}}.my_module` package, next to the factory:

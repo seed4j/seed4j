@@ -1,15 +1,15 @@
 package com.seed4j.generator.server.micronaut.common.domain;
 
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
 import static com.seed4j.generator.server.micronaut.common.domain.MicronautProperties.MICRONAUT_TEST;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.assertThatModule;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.Seed4JModule;
 import com.seed4j.module.domain.Seed4JModulesFixture;
 import org.junit.jupiter.api.Test;
 

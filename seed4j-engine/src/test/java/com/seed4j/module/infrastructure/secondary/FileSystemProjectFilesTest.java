@@ -3,8 +3,8 @@ package com.seed4j.module.infrastructure.secondary;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.error.GeneratorException;
 import java.util.Collection;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

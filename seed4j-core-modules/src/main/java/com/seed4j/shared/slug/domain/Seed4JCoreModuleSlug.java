@@ -1,13 +1,13 @@
 package com.seed4j.shared.slug.domain;
 
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.RANK_A;
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.RANK_B;
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.RANK_C;
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.RANK_D;
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.RANK_S;
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_A;
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_B;
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_C;
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_D;
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_S;
 
-import com.seed4j.module.domain.resource.Seed4JModuleRank;
-import com.seed4j.module.domain.resource.Seed4JModuleSlugFactory;
+import com.seed4j.api.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleSlugFactory;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

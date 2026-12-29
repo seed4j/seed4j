@@ -3,12 +3,12 @@ package com.seed4j.module.infrastructure.secondary;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.yaml.snakeyaml.comments.CommentType.BLOCK;
 
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.javaproperties.Comment;
-import com.seed4j.module.domain.javaproperties.PropertyKey;
-import com.seed4j.module.domain.javaproperties.PropertyValue;
-import com.seed4j.shared.error.domain.Assert;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.javaproperties.Comment;
+import com.seed4j.api.javaproperties.PropertyKey;
+import com.seed4j.api.javaproperties.PropertyValue;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.io.Reader;

@@ -3,7 +3,9 @@ package com.seed4j.module.domain.landscape;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
+import com.seed4j.api.moduledependency.Seed4JModuleDependency;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

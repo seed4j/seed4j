@@ -3,7 +3,7 @@ package com.seed4j.module.infrastructure.primary;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.properties.Seed4JPropertyType;
+import com.seed4j.api.properties.Seed4JPropertyType;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 

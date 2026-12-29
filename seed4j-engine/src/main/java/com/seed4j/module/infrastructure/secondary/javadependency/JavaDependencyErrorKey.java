@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.javadependency;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum JavaDependencyErrorKey implements ErrorKey {
   MISSING_BUILD_CONFIGURATION("missing-java-build-configuration-files");

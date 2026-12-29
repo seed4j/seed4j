@@ -7,7 +7,7 @@ import static org.mockito.Mockito.when;
 
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.shared.projectfolder.domain.ProjectFolder;
 import org.junit.jupiter.api.Test;
 

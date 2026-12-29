@@ -5,12 +5,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.engine.Seed4JEngine.Seed4JEngineBuilder;
 import com.seed4j.module.domain.Seed4JModuleApplied;
-import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
 import com.seed4j.module.domain.Seed4JModulesToApply;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.resource.Seed4JHiddenModules;
 import java.nio.file.Path;
 import java.util.ArrayList;

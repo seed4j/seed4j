@@ -4,10 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.docker.DockerImageVersion;
-import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
-import com.seed4j.module.domain.nodejs.NodePackage;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.docker.DockerImageVersion;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
+import com.seed4j.api.nodejs.NodePackage;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

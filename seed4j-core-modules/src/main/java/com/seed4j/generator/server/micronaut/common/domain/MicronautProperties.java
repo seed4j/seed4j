@@ -1,6 +1,6 @@
 package com.seed4j.generator.server.micronaut.common.domain;
 
-import com.seed4j.module.domain.javaproperties.ApplicationPropertiesFile;
+import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
 
 /**
  * Micronaut application properties files, to use with {@code applicationProperties(...)}: Micronaut only reads them at the

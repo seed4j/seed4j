@@ -1,13 +1,13 @@
 package com.seed4j.module.infrastructure.secondary.javabuild;
 
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.file.Seed4JModuleFiles;
-import com.seed4j.module.domain.file.Seed4JModuleFiles.Seed4JModuleFilesBuilder;
-import com.seed4j.module.domain.javabuild.JavaBuildTool;
+import com.seed4j.api.file.Seed4JModuleFiles;
+import com.seed4j.api.file.Seed4JModuleFiles.Seed4JModuleFilesBuilder;
+import com.seed4j.api.javabuild.JavaBuildTool;
 import java.util.Optional;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

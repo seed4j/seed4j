@@ -1,13 +1,13 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import static com.seed4j.module.domain.Seed4JModule.LINE_BREAK;
+import static com.seed4j.api.Seed4JModule.LINE_BREAK;
 
-import com.seed4j.module.domain.Seed4JModuleContext;
-import com.seed4j.module.domain.file.TemplateRenderer;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.module.domain.replacement.ContentReplacer;
+import com.seed4j.api.Seed4JModuleContext;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.TemplateRenderer;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.replacement.ContentReplacer;
 import com.seed4j.module.domain.replacement.ContentReplacers;
-import com.seed4j.shared.error.domain.Assert;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

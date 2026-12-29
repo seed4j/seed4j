@@ -1,6 +1,6 @@
 package com.seed4j.shared.projectfolder.domain;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.nio.file.Path;
 import java.util.UUID;
 

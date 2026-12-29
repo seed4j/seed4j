@@ -2,12 +2,13 @@ package com.seed4j.module.domain.landscape;
 
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
-import com.seed4j.module.domain.Seed4JModuleSlug;
-import com.seed4j.module.domain.Seed4JSlug;
-import com.seed4j.module.domain.resource.Seed4JModuleOperation;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleRank;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JSlug;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
+import com.seed4j.api.resource.Seed4JModuleOperation;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModuleRank;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.util.Collection;
 import java.util.List;

@@ -4,9 +4,11 @@ import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.MissingMandatoryValueException;
+import com.seed4j.api.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.MissingMandatoryValueException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

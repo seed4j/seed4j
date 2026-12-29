@@ -1,10 +1,10 @@
 package com.seed4j.module.infrastructure.primary;
 
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JEngine;
-import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import com.seed4j.shared.projectfolder.domain.ProjectFolder;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;

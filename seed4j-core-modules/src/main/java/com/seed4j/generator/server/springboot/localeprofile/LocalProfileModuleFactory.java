@@ -1,22 +1,22 @@
 package com.seed4j.generator.server.springboot.localeprofile;
 
+import static com.seed4j.api.Seed4JModule.buildProfileActivation;
+import static com.seed4j.api.Seed4JModule.buildPropertyKey;
+import static com.seed4j.api.Seed4JModule.buildPropertyValue;
+import static com.seed4j.api.Seed4JModule.mavenPlugin;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.text;
 import static com.seed4j.generator.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
-import static com.seed4j.module.domain.Seed4JModule.buildProfileActivation;
-import static com.seed4j.module.domain.Seed4JModule.buildPropertyKey;
-import static com.seed4j.module.domain.Seed4JModule.buildPropertyValue;
-import static com.seed4j.module.domain.Seed4JModule.mavenPlugin;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.path;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
-import static com.seed4j.module.domain.Seed4JModule.text;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.buildproperties.PropertyKey;
-import com.seed4j.module.domain.buildproperties.PropertyValue;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.buildproperties.PropertyKey;
+import com.seed4j.api.buildproperties.PropertyValue;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class LocalProfileModuleFactory {
 

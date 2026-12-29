@@ -1,14 +1,14 @@
 package com.seed4j.generator.client.vue.core;
 
-import static com.seed4j.module.domain.nodejs.NodePackageManager.PNPM;
+import static com.seed4j.api.nodejs.NodePackageManager.PNPM;
 import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.Seed4JModulesFixture;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import com.seed4j.module.domain.resource.FakeSeed4JModuleServices;
 import com.seed4j.module.domain.resource.FakeSeed4JModuleServices.FakeNodeLazyPackagesInstaller.Installation;
 import org.junit.jupiter.api.Test;

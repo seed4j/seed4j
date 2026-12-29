@@ -1,23 +1,23 @@
 package com.seed4j.generator.server.springboot.docker;
 
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.gradleCommunityPlugin;
+import static com.seed4j.api.Seed4JModule.mavenPlugin;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.javadependency.JavaDependencyScope.RUNTIME;
 import static com.seed4j.generator.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.gradleCommunityPlugin;
-import static com.seed4j.module.domain.Seed4JModule.mavenPlugin;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.javadependency.JavaDependencyScope.RUNTIME;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.gradleplugin.GradleMainBuildPlugin;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.mavenplugin.MavenPluginConfiguration;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.gradleplugin.GradleMainBuildPlugin;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.mavenplugin.MavenPluginConfiguration;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class SpringBootDockerModuleFactory {
 

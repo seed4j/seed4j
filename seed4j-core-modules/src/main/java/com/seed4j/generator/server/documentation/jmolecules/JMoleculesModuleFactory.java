@@ -1,17 +1,17 @@
 package com.seed4j.generator.server.documentation.jmolecules;
 
-import static com.seed4j.module.domain.Seed4JModule.artifactId;
-import static com.seed4j.module.domain.Seed4JModule.groupId;
-import static com.seed4j.module.domain.Seed4JModule.javaDependency;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.javadependency.JavaDependencyScope.IMPORT;
-import static com.seed4j.module.domain.javadependency.JavaDependencyType.POM;
+import static com.seed4j.api.Seed4JModule.artifactId;
+import static com.seed4j.api.Seed4JModule.groupId;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.javadependency.JavaDependencyScope.IMPORT;
+import static com.seed4j.api.javadependency.JavaDependencyType.POM;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.javabuild.GroupId;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javabuild.GroupId;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class JMoleculesModuleFactory {
 

@@ -1,10 +1,10 @@
 package com.seed4j.module.domain;
 
 import com.seed4j.TestFileUtils;
-import com.seed4j.module.domain.nodejs.NodePackageManager;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.properties.SpringConfigurationFormat;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.nodejs.NodePackageManager;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.properties.SpringConfigurationFormat;
 import java.util.HashMap;
 import java.util.Map;
 

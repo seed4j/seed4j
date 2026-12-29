@@ -1,26 +1,26 @@
 package com.seed4j.generator.ci.sonarqube;
 
-import static com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.documentationTitle;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.packageName;
-import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.Seed4JModule.toSrcMainDocker;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.INITIALIZE;
+import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
+import static com.seed4j.api.Seed4JModule.documentationTitle;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.packageName;
+import static com.seed4j.api.Seed4JModule.pluginExecution;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.INITIALIZE;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.docker.DockerImages;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.gradleplugin.GradleCommunityPlugin;
-import com.seed4j.module.domain.gradleplugin.GradleMainBuildPlugin;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.docker.DockerImages;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.gradleplugin.GradleCommunityPlugin;
+import com.seed4j.api.gradleplugin.GradleMainBuildPlugin;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 class SonarQubeModuleFactory {
 

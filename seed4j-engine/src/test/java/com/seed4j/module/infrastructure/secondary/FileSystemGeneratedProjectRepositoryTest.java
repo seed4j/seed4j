@@ -1,13 +1,13 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JFileMatcher;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Seed4JFileMatcher;
+import com.seed4j.api.Seed4JProjectFilePath;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 

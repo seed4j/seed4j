@@ -1,17 +1,18 @@
 package com.seed4j.module.domain.resource;
 
-import com.seed4j.module.domain.docker.DockerImageName;
-import com.seed4j.module.domain.docker.DockerImageVersion;
-import com.seed4j.module.domain.docker.DockerImageVersions;
-import com.seed4j.module.domain.docker.DockerImages;
-import com.seed4j.module.domain.docker.DockerVersion;
-import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
-import com.seed4j.module.domain.nodejs.NodePackage;
-import com.seed4j.module.domain.nodejs.NodePackageManager;
-import com.seed4j.module.domain.nodejs.NodePackagesVersionSource;
-import com.seed4j.module.domain.nodejs.NodePackagesVersions;
-import com.seed4j.module.domain.nodejs.NodeVersions;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.docker.DockerImageName;
+import com.seed4j.api.docker.DockerImageVersion;
+import com.seed4j.api.docker.DockerImageVersions;
+import com.seed4j.api.docker.DockerImages;
+import com.seed4j.api.docker.DockerVersion;
+import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
+import com.seed4j.api.nodejs.NodePackage;
+import com.seed4j.api.nodejs.NodePackageManager;
+import com.seed4j.api.nodejs.NodePackagesVersionSource;
+import com.seed4j.api.nodejs.NodePackagesVersions;
+import com.seed4j.api.nodejs.NodeVersions;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.resource.Seed4JModuleServices;
 import java.util.ArrayList;
 import java.util.List;
 

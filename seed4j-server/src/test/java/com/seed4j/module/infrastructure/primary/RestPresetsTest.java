@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleSlugs;
 import com.seed4j.module.domain.preset.Preset;
 import com.seed4j.module.domain.preset.PresetName;

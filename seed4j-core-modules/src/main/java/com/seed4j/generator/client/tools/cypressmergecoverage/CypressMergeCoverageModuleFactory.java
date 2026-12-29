@@ -1,20 +1,20 @@
 package com.seed4j.generator.client.tools.cypressmergecoverage;
 
-import static com.seed4j.module.domain.Seed4JModule.fileStart;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.lineAfterRegex;
-import static com.seed4j.module.domain.Seed4JModule.packageName;
-import static com.seed4j.module.domain.Seed4JModule.path;
-import static com.seed4j.module.domain.Seed4JModule.regex;
-import static com.seed4j.module.domain.Seed4JModule.scriptCommand;
-import static com.seed4j.module.domain.Seed4JModule.scriptKey;
-import static com.seed4j.module.domain.Seed4JModule.text;
-import static com.seed4j.module.domain.Seed4JModule.to;
+import static com.seed4j.api.Seed4JModule.fileStart;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.lineAfterRegex;
+import static com.seed4j.api.Seed4JModule.packageName;
+import static com.seed4j.api.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.regex;
+import static com.seed4j.api.Seed4JModule.scriptCommand;
+import static com.seed4j.api.Seed4JModule.scriptKey;
+import static com.seed4j.api.Seed4JModule.text;
+import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import java.util.function.Consumer;
 
 class CypressMergeCoverageModuleFactory {

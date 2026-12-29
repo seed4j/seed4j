@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.git;
 
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 
 public interface GitRepository {
   void init(Seed4JProjectFolder folder);

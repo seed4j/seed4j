@@ -2,7 +2,7 @@ package com.seed4j.statistic.domain.criteria;
 
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.Seed4JModuleSlug;
 import java.time.Instant;
 import java.util.Optional;
 import org.apache.commons.lang3.builder.ToStringBuilder;

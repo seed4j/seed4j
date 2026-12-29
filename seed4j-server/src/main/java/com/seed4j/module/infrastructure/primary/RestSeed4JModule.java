@@ -1,8 +1,8 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleTag;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleTag;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import java.util.ArrayList;

@@ -1,21 +1,21 @@
 package com.seed4j.generator.typescript.core;
 
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.packageName;
-import static com.seed4j.module.domain.Seed4JModule.runScriptCommandWith;
-import static com.seed4j.module.domain.Seed4JModule.scriptCommand;
-import static com.seed4j.module.domain.Seed4JModule.scriptKey;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.packagejson.NodeModuleFormat.MODULE;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.packageName;
+import static com.seed4j.api.Seed4JModule.runScriptCommandWith;
+import static com.seed4j.api.Seed4JModule.scriptCommand;
+import static com.seed4j.api.Seed4JModule.scriptKey;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.packagejson.NodeModuleFormat.MODULE;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 class TypescriptModuleFactory {
 

@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.properties.Seed4JPropertyType;
+import com.seed4j.api.properties.Seed4JPropertyType;
 
 enum OpenApiFieldType {
   STRING("string"),

@@ -1,11 +1,11 @@
 package com.seed4j.generator.server.springboot.common.domain;
 
+import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.generator.server.logback.domain.LogbackShortcuts.logbackLogger;
-import static com.seed4j.module.domain.Seed4JModule.path;
 
-import com.seed4j.module.domain.LogLevel;
-import com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
+import com.seed4j.api.LogLevel;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
+import com.seed4j.api.Seed4JProjectFilePath;
 import java.util.function.Consumer;
 
 public final class SpringBootLoggers {

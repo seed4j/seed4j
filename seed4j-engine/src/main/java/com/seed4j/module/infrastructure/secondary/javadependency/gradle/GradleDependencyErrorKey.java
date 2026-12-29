@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.javadependency.gradle;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum GradleDependencyErrorKey implements ErrorKey {
   INVALID_TOML_VERSION_CATALOG("invalid-toml-version-catalog-file"),

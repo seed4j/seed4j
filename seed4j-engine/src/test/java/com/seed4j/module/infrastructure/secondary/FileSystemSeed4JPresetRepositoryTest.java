@@ -11,13 +11,13 @@ import static org.mockito.Mockito.when;
 
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.Seed4JModuleSlug;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.module.domain.Seed4JModuleSlugs;
 import com.seed4j.module.domain.preset.Preset;
 import com.seed4j.module.domain.preset.PresetName;
 import com.seed4j.module.domain.preset.Presets;
-import com.seed4j.shared.error.domain.GeneratorException;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import tools.jackson.core.JacksonException;

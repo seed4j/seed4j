@@ -2,12 +2,12 @@ package com.seed4j.test.cucumber;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
 import com.seed4j.engine.Seed4JEngine;
-import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
 import com.seed4j.module.domain.Seed4JModulesToApply;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

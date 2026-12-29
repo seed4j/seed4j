@@ -1,18 +1,18 @@
 package com.seed4j.generator.server.springboot.common.domain;
 
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.propertyKey;
-import static com.seed4j.module.domain.Seed4JModule.propertyValue;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.propertyKey;
+import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.module.domain.Seed4JModulesFixture.testModuleProperties;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
-import com.seed4j.module.domain.javaproperties.ApplicationPropertiesFile;
-import com.seed4j.module.domain.javaproperties.ApplicationProperty;
-import com.seed4j.module.domain.javaproperties.Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder;
-import com.seed4j.module.domain.javaproperties.SpringProfile;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
+import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
+import com.seed4j.api.javaproperties.ApplicationProperty;
+import com.seed4j.api.javaproperties.Seed4JModuleApplicationProperties.Seed4JModuleApplicationPropertiesBuilder;
+import com.seed4j.api.javaproperties.SpringProfile;
 import java.util.function.Function;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

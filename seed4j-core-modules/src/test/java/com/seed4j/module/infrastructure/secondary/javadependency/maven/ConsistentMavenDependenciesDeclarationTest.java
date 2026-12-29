@@ -4,7 +4,7 @@ import static java.nio.charset.StandardCharsets.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javabuild.VersionSlug;
+import com.seed4j.api.javabuild.VersionSlug;
 import io.fabric8.maven.Maven;
 import java.io.InputStreamReader;
 import java.util.Objects;

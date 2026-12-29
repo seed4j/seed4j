@@ -3,12 +3,12 @@ package com.seed4j.module.infrastructure.secondary;
 import static com.seed4j.TestFileUtils.content;
 import static com.seed4j.TestFileUtils.loadDefaultProperties;
 import static com.seed4j.TestFileUtils.tmpDirForTest;
-import static com.seed4j.module.domain.Seed4JModule.dockerComposeFile;
+import static com.seed4j.api.Seed4JModule.dockerComposeFile;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.startupcommand.DockerComposeFile;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.startupcommand.DockerComposeFile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

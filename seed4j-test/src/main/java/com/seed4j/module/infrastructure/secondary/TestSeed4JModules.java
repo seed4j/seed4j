@@ -1,15 +1,15 @@
 package com.seed4j.module.infrastructure.secondary;
 
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleSlugFactory;
+import com.seed4j.api.resource.Seed4JModuleTags;
 import com.seed4j.engine.Seed4JEngine;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.Seed4JModuleSlug;
 import com.seed4j.module.domain.Seed4JModuleToApply;
 import com.seed4j.module.domain.preset.Presets;
 import com.seed4j.module.domain.resource.Seed4JHiddenModules;
-import com.seed4j.module.domain.resource.Seed4JModuleRank;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleSlugFactory;
-import com.seed4j.module.domain.resource.Seed4JModuleTags;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.infrastructure.secondary.file.MustacheTemplateRenderer;

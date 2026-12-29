@@ -1,9 +1,11 @@
 package com.seed4j.module.domain.file;
 
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.Seed4JModuleContext;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.Seed4JModuleContext;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JModuleFile;
+import com.seed4j.api.file.TemplateRenderer;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.nio.file.Path;
 import org.jspecify.annotations.Nullable;
 

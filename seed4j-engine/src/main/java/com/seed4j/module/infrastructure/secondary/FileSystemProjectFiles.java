@@ -3,9 +3,9 @@ package com.seed4j.module.infrastructure.secondary;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import com.google.errorprone.annotations.MustBeClosed;
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.shared.error.domain.Assert;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import com.uber.nullaway.annotations.Contract;
 import java.io.IOException;

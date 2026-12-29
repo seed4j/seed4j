@@ -3,7 +3,7 @@ package com.seed4j.shared.error.infrastructure.primary;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

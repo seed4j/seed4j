@@ -1,11 +1,11 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import com.seed4j.module.domain.ProjectFiles;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.module.domain.Seed4JPresetRepository;
 import com.seed4j.module.domain.preset.Preset;
 import com.seed4j.module.domain.preset.PresetName;
 import com.seed4j.module.domain.preset.Presets;
-import com.seed4j.shared.error.domain.GeneratorException;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;

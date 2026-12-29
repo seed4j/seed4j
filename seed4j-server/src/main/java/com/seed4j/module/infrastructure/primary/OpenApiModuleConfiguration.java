@@ -1,14 +1,14 @@
 package com.seed4j.module.infrastructure.primary;
 
+import com.seed4j.api.Seed4JModuleSlug;
+import com.seed4j.api.properties.Seed4JPropertyDefaultValue;
+import com.seed4j.api.properties.Seed4JPropertyDescription;
+import com.seed4j.api.properties.Seed4JPropertyKey;
+import com.seed4j.api.properties.Seed4JPropertyType;
+import com.seed4j.api.resource.Seed4JModuleApiDoc;
+import com.seed4j.api.resource.Seed4JModulePropertyDefinition;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JEngine;
-import com.seed4j.module.domain.Seed4JModuleSlug;
-import com.seed4j.module.domain.properties.Seed4JPropertyDefaultValue;
-import com.seed4j.module.domain.properties.Seed4JPropertyDescription;
-import com.seed4j.module.domain.properties.Seed4JPropertyKey;
-import com.seed4j.module.domain.properties.Seed4JPropertyType;
-import com.seed4j.module.domain.resource.Seed4JModuleApiDoc;
-import com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import com.seed4j.module.domain.resource.Seed4JModulesResources;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;

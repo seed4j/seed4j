@@ -1,15 +1,15 @@
 package com.seed4j.generator.client.react.security.jwt;
 
-import static com.seed4j.module.domain.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.REACT;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.replacement.RegexNeedleBeforeReplacer;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.replacement.RegexNeedleBeforeReplacer;
 
 class ReactJwtModuleFactory {
 

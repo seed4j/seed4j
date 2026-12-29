@@ -7,11 +7,11 @@ import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.CYPRESS_COMPONE
 import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.CYPRESS_E2E;
 
 import com.google.auto.service.AutoService;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
-import com.seed4j.module.domain.resource.Seed4JModuleResourceProvider;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 public final class CypressModuleResources {
 

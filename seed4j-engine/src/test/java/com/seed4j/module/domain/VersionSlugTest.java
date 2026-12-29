@@ -3,7 +3,7 @@ package com.seed4j.module.domain;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javabuild.VersionSlug;
+import com.seed4j.api.javabuild.VersionSlug;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

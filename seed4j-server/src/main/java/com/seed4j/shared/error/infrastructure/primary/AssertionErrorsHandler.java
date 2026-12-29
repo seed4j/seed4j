@@ -1,7 +1,7 @@
 package com.seed4j.shared.error.infrastructure.primary;
 
-import com.seed4j.shared.error.domain.AssertionErrorType;
-import com.seed4j.shared.error.domain.AssertionException;
+import com.seed4j.api.error.AssertionErrorType;
+import com.seed4j.api.error.AssertionException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -64,7 +64,7 @@ class AssertionErrorsHandler {
   }
 
   private Predicate<String> notInErrorDomain() {
-    return className -> !className.startsWith("com.seed4j.shared.error.domain");
+    return className -> !className.startsWith("com.seed4j.api.error");
   }
 
   private Predicate<String> primaryClass() {

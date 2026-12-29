@@ -1,11 +1,11 @@
 package com.seed4j.module.infrastructure.secondary.javadependency.maven;
 
-import com.seed4j.module.domain.javabuildprofile.BuildProfileId;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.javabuildprofile.BuildProfileId;
 
 class MissingMavenProfileException extends GeneratorException {
 
   public MissingMavenProfileException(BuildProfileId profileId) {
-    super(badRequest(MavenDependencyErrorKey.MISSING_PROFILE).message("Your pom.xml file does not contain the profile " + profileId));
+    super(userInput(MavenDependencyErrorKey.MISSING_PROFILE).message("Your pom.xml file does not contain the profile " + profileId));
   }
 }

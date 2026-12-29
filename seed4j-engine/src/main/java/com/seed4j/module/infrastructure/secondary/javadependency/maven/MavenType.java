@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.javadependency.maven;
 
-import com.seed4j.module.domain.javadependency.JavaDependencyType;
+import com.seed4j.api.javadependency.JavaDependencyType;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

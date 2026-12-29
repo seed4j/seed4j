@@ -1,9 +1,9 @@
 package com.seed4j.module.infrastructure.secondary.nodejs;
 
-import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
-import com.seed4j.module.domain.nodejs.NodePackageManager;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
+import com.seed4j.api.nodejs.NodePackageManager;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import com.seed4j.shared.npmdetector.infrastructure.secondary.NodePackageManagerInstallationReader;
 import com.seed4j.shared.npmdetector.infrastructure.secondary.NodePackageManagerInstallationType;

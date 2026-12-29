@@ -1,12 +1,12 @@
 package com.seed4j.module.infrastructure.secondary.javabuild;
 
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JFileToMove;
-import com.seed4j.module.domain.file.Seed4JModuleFile;
-import com.seed4j.module.domain.file.Seed4JModuleFiles;
-import com.seed4j.module.domain.javabuild.JavaBuildTool;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JFileToMove;
+import com.seed4j.api.file.Seed4JModuleFile;
+import com.seed4j.api.file.Seed4JModuleFiles;
+import com.seed4j.api.javabuild.JavaBuildTool;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.javabuild.ProjectJavaBuildToolRepository;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import java.util.Optional;
 
 public class FileSystemProjectJavaBuildToolRepository implements ProjectJavaBuildToolRepository {

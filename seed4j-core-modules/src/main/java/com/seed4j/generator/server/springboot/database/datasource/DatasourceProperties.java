@@ -1,12 +1,12 @@
 package com.seed4j.generator.server.springboot.database.datasource;
 
-import static com.seed4j.module.domain.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.javaDependency;
 
-import com.seed4j.module.domain.docker.DockerImageName;
-import com.seed4j.module.domain.javabuild.ArtifactId;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.docker.DockerImageName;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javabuild.ArtifactId;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
 import org.jspecify.annotations.Nullable;
 
 public final class DatasourceProperties {

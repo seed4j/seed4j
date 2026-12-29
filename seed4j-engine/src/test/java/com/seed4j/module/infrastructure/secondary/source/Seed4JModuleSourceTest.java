@@ -5,8 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
+import com.seed4j.api.error.MissingMandatoryValueException;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
-import com.seed4j.shared.error.domain.MissingMandatoryValueException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;

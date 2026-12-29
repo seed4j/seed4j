@@ -1,10 +1,10 @@
 package com.seed4j.generator.typescript.common.domain;
 
-import static com.seed4j.module.domain.Seed4JModule.path;
-import static com.seed4j.module.domain.Seed4JModule.text;
+import static com.seed4j.api.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.text;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.replacement.MandatoryReplacer;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.replacement.MandatoryReplacer;
 import java.util.function.Consumer;
 
 public final class VitestShortcuts {

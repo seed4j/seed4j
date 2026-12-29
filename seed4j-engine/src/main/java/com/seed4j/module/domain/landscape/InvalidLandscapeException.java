@@ -1,7 +1,7 @@
 package com.seed4j.module.domain.landscape;
 
-import com.seed4j.module.domain.Seed4JSlug;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.Seed4JSlug;
+import com.seed4j.api.error.GeneratorException;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
@@ -13,7 +13,7 @@ final class InvalidLandscapeException extends GeneratorException {
 
   static InvalidLandscapeException duplicatedSlug(String slug) {
     return new InvalidLandscapeException(
-      internalServerError(LandscapeErrorKey.DUPLICATED_SLUG).message(buildDuplicatedSlugMessage(slug)).addParameter("slug", slug)
+      technical(LandscapeErrorKey.DUPLICATED_SLUG).message(buildDuplicatedSlugMessage(slug)).addParameter("slug", slug)
     );
   }
 
@@ -27,7 +27,7 @@ final class InvalidLandscapeException extends GeneratorException {
 
   static InvalidLandscapeException unknownDependency(Collection<Seed4JSlug> knownSlugs, Collection<Seed4JSlug> remainingElements) {
     return new InvalidLandscapeException(
-      internalServerError(LandscapeErrorKey.UNKNOWN_DEPENDENCY).message(buildUnknownDependencyMessage(knownSlugs, remainingElements))
+      technical(LandscapeErrorKey.UNKNOWN_DEPENDENCY).message(buildUnknownDependencyMessage(knownSlugs, remainingElements))
     );
   }
 
@@ -46,7 +46,7 @@ final class InvalidLandscapeException extends GeneratorException {
 
   public static InvalidLandscapeException missingRootElement() {
     return new InvalidLandscapeException(
-      internalServerError(LandscapeErrorKey.MISSING_ROOT_ELEMENT).message("Can't build landscape, can't find any root element")
+      technical(LandscapeErrorKey.MISSING_ROOT_ELEMENT).message("Can't build landscape, can't find any root element")
     );
   }
 }

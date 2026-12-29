@@ -72,6 +72,7 @@
     <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
     <archunit.version>1.5.1</archunit.version>
     <cucumber.version>8.1.0</cucumber.version>
+    <rewrite.version>8.90.4</rewrite.version>
     <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
     <properties-maven-plugin.version>1.5.0</properties-maven-plugin.version>
     <jspecify.version>1.0.1</jspecify.version>
@@ -103,6 +104,14 @@
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-bom</artifactId>
         <version>${cucumber.version}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
+      <dependency>
+        <!-- tests of the OpenRewrite recipes migrating the extensions -->
+        <groupId>org.openrewrite</groupId>
+        <artifactId>rewrite-bom</artifactId>
+        <version>${rewrite.version}</version>
         <scope>import</scope>
         <type>pom</type>
       </dependency>

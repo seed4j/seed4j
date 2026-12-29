@@ -1,7 +1,7 @@
 package com.seed4j.shared.dependencies;
 
-import com.seed4j.module.domain.nodejs.NodePackagesVersionSource;
-import com.seed4j.module.domain.nodejs.NodePackagesVersionSourceFactory;
+import com.seed4j.api.nodejs.NodePackagesVersionSource;
+import com.seed4j.api.nodejs.NodePackagesVersionSourceFactory;
 
 /**
  * The npm versions sources of seed4j-core-modules: one package.json per source, declared by

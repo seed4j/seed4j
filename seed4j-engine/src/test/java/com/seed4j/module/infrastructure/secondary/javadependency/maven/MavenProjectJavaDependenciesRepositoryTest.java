@@ -7,19 +7,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.javabuild.ArtifactId;
-import com.seed4j.module.domain.javabuild.GroupId;
-import com.seed4j.module.domain.javabuild.VersionSlug;
-import com.seed4j.module.domain.javadependency.DependencyId;
-import com.seed4j.module.domain.javadependency.JavaDependencies;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.javadependency.JavaDependencyClassifier;
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
-import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
-import com.seed4j.module.domain.javadependency.ProjectJavaDependencies;
-import com.seed4j.module.domain.javadependency.ProjectJavaDependenciesVersions;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.GeneratorException;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.javabuild.ArtifactId;
+import com.seed4j.api.javabuild.GroupId;
+import com.seed4j.api.javabuild.VersionSlug;
+import com.seed4j.api.javadependency.DependencyId;
+import com.seed4j.api.javadependency.JavaDependencies;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyClassifier;
+import com.seed4j.api.javadependency.JavaDependencyScope;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
+import com.seed4j.api.javadependency.ProjectJavaDependencies;
+import com.seed4j.api.javadependency.ProjectJavaDependenciesVersions;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

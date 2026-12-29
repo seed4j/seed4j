@@ -1,6 +1,6 @@
 package com.seed4j.statistic.domain;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import java.util.UUID;
 
 public record AppliedModuleId(UUID id) {

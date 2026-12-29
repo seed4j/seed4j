@@ -2,18 +2,18 @@ package com.seed4j.module.infrastructure.secondary;
 
 import static java.nio.file.attribute.PosixFilePermission.*;
 
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
-import com.seed4j.module.domain.file.Seed4JFileToMove;
-import com.seed4j.module.domain.file.Seed4JFilesToDelete;
-import com.seed4j.module.domain.file.Seed4JFilesToMove;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.Seed4JProjectFilePath;
+import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.file.Seed4JFileToMove;
+import com.seed4j.api.file.Seed4JFilesToDelete;
+import com.seed4j.api.file.Seed4JFilesToMove;
+import com.seed4j.api.file.TemplateRenderer;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.file.Seed4JTemplatedFile;
 import com.seed4j.module.domain.file.Seed4JTemplatedFiles;
-import com.seed4j.module.domain.file.TemplateRenderer;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.source.Seed4JModuleSourceId;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
-import com.seed4j.shared.error.domain.GeneratorException;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.nio.file.FileSystems;

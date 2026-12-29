@@ -1,28 +1,28 @@
 package com.seed4j.generator.server.springboot.thymeleaf.template;
 
-import static com.seed4j.module.domain.Seed4JModule.documentationTitle;
-import static com.seed4j.module.domain.Seed4JModule.fileStart;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.lineBeforeText;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.packageName;
-import static com.seed4j.module.domain.Seed4JModule.path;
-import static com.seed4j.module.domain.Seed4JModule.regex;
-import static com.seed4j.module.domain.Seed4JModule.runScriptCommandWith;
-import static com.seed4j.module.domain.Seed4JModule.scriptCommand;
-import static com.seed4j.module.domain.Seed4JModule.scriptKey;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.Seed4JModule.toSrcMainResources;
-import static com.seed4j.module.domain.replacement.ReplacementCondition.notMatchingRegex;
+import static com.seed4j.api.Seed4JModule.documentationTitle;
+import static com.seed4j.api.Seed4JModule.fileStart;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.lineBeforeText;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.packageName;
+import static com.seed4j.api.Seed4JModule.path;
+import static com.seed4j.api.Seed4JModule.regex;
+import static com.seed4j.api.Seed4JModule.runScriptCommandWith;
+import static com.seed4j.api.Seed4JModule.scriptCommand;
+import static com.seed4j.api.Seed4JModule.scriptKey;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.Seed4JModule.toSrcMainResources;
+import static com.seed4j.api.replacement.ReplacementCondition.notMatchingRegex;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.Seed4JProjectFilePath;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.replacement.ElementReplacer;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JProjectFilePath;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.replacement.ElementReplacer;
 import java.util.regex.Pattern;
 
 class ThymeleafTemplateModuleFactory {

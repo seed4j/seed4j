@@ -1,32 +1,32 @@
 package com.seed4j.module.infrastructure.secondary.javadependency;
 
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.Seed4JModuleContext;
-import com.seed4j.module.domain.javabuild.JavaBuildTool;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.Seed4JModuleContext;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javabuild.JavaBuildTool;
+import com.seed4j.api.javabuild.command.AddDirectJavaDependency;
+import com.seed4j.api.javabuild.command.AddDirectMavenPlugin;
+import com.seed4j.api.javabuild.command.AddGradleConfiguration;
+import com.seed4j.api.javabuild.command.AddGradlePlugin;
+import com.seed4j.api.javabuild.command.AddGradleTasksTestInstruction;
+import com.seed4j.api.javabuild.command.AddJavaAnnotationProcessor;
+import com.seed4j.api.javabuild.command.AddJavaBuildProfile;
+import com.seed4j.api.javabuild.command.AddJavaDependencyManagement;
+import com.seed4j.api.javabuild.command.AddMavenBuildExtension;
+import com.seed4j.api.javabuild.command.AddMavenPluginManagement;
+import com.seed4j.api.javabuild.command.JavaBuildCommand;
+import com.seed4j.api.javabuild.command.JavaBuildCommands;
+import com.seed4j.api.javabuild.command.RemoveDirectJavaDependency;
+import com.seed4j.api.javabuild.command.RemoveJavaAnnotationProcessor;
+import com.seed4j.api.javabuild.command.RemoveJavaDependencyManagement;
+import com.seed4j.api.javabuild.command.SetBuildProperty;
+import com.seed4j.api.javabuild.command.SetVersion;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.javabuild.ProjectJavaBuildToolRepository;
-import com.seed4j.module.domain.javabuild.command.AddDirectJavaDependency;
-import com.seed4j.module.domain.javabuild.command.AddDirectMavenPlugin;
-import com.seed4j.module.domain.javabuild.command.AddGradleConfiguration;
-import com.seed4j.module.domain.javabuild.command.AddGradlePlugin;
-import com.seed4j.module.domain.javabuild.command.AddGradleTasksTestInstruction;
-import com.seed4j.module.domain.javabuild.command.AddJavaAnnotationProcessor;
-import com.seed4j.module.domain.javabuild.command.AddJavaBuildProfile;
-import com.seed4j.module.domain.javabuild.command.AddJavaDependencyManagement;
-import com.seed4j.module.domain.javabuild.command.AddMavenBuildExtension;
-import com.seed4j.module.domain.javabuild.command.AddMavenPluginManagement;
-import com.seed4j.module.domain.javabuild.command.JavaBuildCommand;
-import com.seed4j.module.domain.javabuild.command.JavaBuildCommands;
-import com.seed4j.module.domain.javabuild.command.RemoveDirectJavaDependency;
-import com.seed4j.module.domain.javabuild.command.RemoveJavaAnnotationProcessor;
-import com.seed4j.module.domain.javabuild.command.RemoveJavaDependencyManagement;
-import com.seed4j.module.domain.javabuild.command.SetBuildProperty;
-import com.seed4j.module.domain.javabuild.command.SetVersion;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
 import com.seed4j.module.infrastructure.secondary.FileSystemReplacer;
 import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModuleFiles;
 import com.seed4j.module.infrastructure.secondary.javadependency.gradle.GradleCommandHandler;
 import com.seed4j.module.infrastructure.secondary.javadependency.maven.MavenCommandHandler;
-import com.seed4j.shared.error.domain.Assert;
 
 public class FileSystemJavaBuildCommandsHandler {
 

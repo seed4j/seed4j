@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.shared.error.domain.ErrorKey;
+import com.seed4j.api.error.ErrorKey;
 
 enum ProjectFolderErrorKey implements ErrorKey {
   INVALID_FOLDER("invalid-project-folder");

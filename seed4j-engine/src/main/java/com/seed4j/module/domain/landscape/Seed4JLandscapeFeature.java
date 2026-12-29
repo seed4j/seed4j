@@ -1,8 +1,8 @@
 package com.seed4j.module.domain.landscape;
 
-import com.seed4j.module.domain.Seed4JFeatureSlug;
-import com.seed4j.module.domain.Seed4JSlug;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JFeatureSlug;
+import com.seed4j.api.Seed4JSlug;
+import com.seed4j.api.error.Assert;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.stream.Stream;

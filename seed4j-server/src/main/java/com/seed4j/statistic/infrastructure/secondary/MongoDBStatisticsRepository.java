@@ -1,6 +1,6 @@
 package com.seed4j.statistic.infrastructure.secondary;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import com.seed4j.statistic.domain.*;
 import com.seed4j.statistic.domain.criteria.StatisticsCriteria;
 import jakarta.validation.constraints.NotNull;

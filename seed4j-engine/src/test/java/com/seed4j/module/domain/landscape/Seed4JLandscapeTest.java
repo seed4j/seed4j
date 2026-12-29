@@ -1,15 +1,16 @@
 package com.seed4j.module.domain.landscape;
 
+import static com.seed4j.api.resource.Seed4JModuleRank.*;
 import static com.seed4j.module.domain.Seed4JEngineFixture.*;
 import static com.seed4j.module.domain.landscape.Seed4JLandscapeFixture.*;
 import static com.seed4j.module.domain.landscape.Seed4JLandscapeFixture.moduleResources;
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.*;
 import static com.seed4j.module.domain.resource.Seed4JModulesResourceFixture.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JFeatureSlug;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
+import com.seed4j.api.Seed4JFeatureSlug;
+import com.seed4j.api.moduledependency.Seed4JFeatureDependency;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import java.util.Iterator;
 import java.util.List;
 import org.junit.jupiter.api.Test;

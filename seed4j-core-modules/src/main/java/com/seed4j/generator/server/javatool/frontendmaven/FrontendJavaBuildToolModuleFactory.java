@@ -1,28 +1,28 @@
 package com.seed4j.generator.server.javatool.frontendmaven;
 
-import static com.seed4j.module.domain.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.buildPropertyKey;
-import static com.seed4j.module.domain.Seed4JModule.buildPropertyValue;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.gradleCommunityPlugin;
-import static com.seed4j.module.domain.Seed4JModule.mavenPlugin;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
-import static com.seed4j.module.domain.Seed4JModule.toSrcMainJava;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.COMPILE;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.GENERATE_RESOURCES;
+import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
+import static com.seed4j.api.Seed4JModule.buildPropertyKey;
+import static com.seed4j.api.Seed4JModule.buildPropertyValue;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.gradleCommunityPlugin;
+import static com.seed4j.api.Seed4JModule.mavenPlugin;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.pluginExecution;
+import static com.seed4j.api.Seed4JModule.toSrcMainJava;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.COMPILE;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.GENERATE_RESOURCES;
 import static org.apache.commons.lang3.StringUtils.capitalize;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.gradleplugin.GradleMainBuildPlugin;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.nodejs.NodePackageManager;
-import com.seed4j.module.domain.nodejs.NodeVersions;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.gradleplugin.GradleMainBuildPlugin;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.nodejs.NodePackageManager;
+import com.seed4j.api.nodejs.NodeVersions;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleServices;
 
 class FrontendJavaBuildToolModuleFactory {
 

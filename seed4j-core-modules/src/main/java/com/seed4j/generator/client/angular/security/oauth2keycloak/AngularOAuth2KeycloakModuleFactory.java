@@ -1,16 +1,16 @@
 package com.seed4j.generator.client.angular.security.oauth2keycloak;
 
-import static com.seed4j.module.domain.Seed4JModule.*;
-import static com.seed4j.module.domain.replacement.ReplacementCondition.notMatchingRegex;
+import static com.seed4j.api.Seed4JModule.*;
+import static com.seed4j.api.replacement.ReplacementCondition.notMatchingRegex;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 
-import com.seed4j.module.domain.Indentation;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.replacement.ElementReplacer;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Indentation;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.replacement.ElementReplacer;
 import java.util.regex.Pattern;
 
 class AngularOAuth2KeycloakModuleFactory {

@@ -1,9 +1,9 @@
 package com.seed4j.module.infrastructure.secondary.git;
 
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.module.domain.git.GitCommitMessage;
 import com.seed4j.module.domain.git.GitRepository;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
-import com.seed4j.shared.error.domain.Assert;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.File;
 import java.io.IOException;

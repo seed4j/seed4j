@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.secondary.javadependency.maven;
 
-import com.seed4j.module.domain.javadependency.JavaDependencyScope;
+import com.seed4j.api.javadependency.JavaDependencyScope;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;

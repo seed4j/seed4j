@@ -1,6 +1,6 @@
 package com.seed4j.shared.error_generator.infrastructure.primary;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 import com.seed4j.shared.error_generator.domain.MissingMandatoryValueFactory;
 import java.time.Instant;
 import java.util.Arrays;

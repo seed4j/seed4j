@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.source;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
 
 /**
  * Identifies the source (jar or folder) that provided a module, its templates and its dependencies versions.

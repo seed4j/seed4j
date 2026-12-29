@@ -1,18 +1,18 @@
 package com.seed4j.generator.client.vue.core;
 
+import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.generator.typescript.common.domain.EslintShortcuts.eslintTypescriptRule;
 import static com.seed4j.generator.typescript.common.domain.TsConfigShortcuts.tsConfigCompilerOption;
 import static com.seed4j.generator.typescript.common.domain.VitestShortcuts.vitestCoverageExclusion;
-import static com.seed4j.module.domain.Seed4JModule.*;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.shared.dependencies.Seed4JNodePackagesVersionSource.VUE;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JDestination;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.nodejs.NodeLazyPackagesInstaller;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.module.domain.resource.Seed4JModuleServices;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleServices;
 import java.util.function.Consumer;
 
 class VueModuleFactory {

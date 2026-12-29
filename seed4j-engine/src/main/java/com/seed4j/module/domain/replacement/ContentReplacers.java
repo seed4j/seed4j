@@ -1,6 +1,7 @@
 package com.seed4j.module.domain.replacement;
 
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.replacement.ContentReplacer;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;

@@ -1,5 +1,8 @@
 package com.seed4j.module.domain.nodejs;
 
+import com.seed4j.api.nodejs.NodePackagesVersionSource;
+import com.seed4j.api.nodejs.NodePackagesVersionSourceFactory;
+
 /**
  * npm versions sources of the frozen catalogs used by the engine tests.
  */

@@ -1,6 +1,6 @@
 package com.seed4j.module.domain.landscape;
 
-import com.seed4j.module.domain.Seed4JSlug;
+import com.seed4j.api.Seed4JSlug;
 import java.util.Optional;
 import java.util.stream.Stream;
 

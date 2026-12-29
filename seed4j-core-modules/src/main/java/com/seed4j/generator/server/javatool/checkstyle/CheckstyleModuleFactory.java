@@ -1,22 +1,22 @@
 package com.seed4j.generator.server.javatool.checkstyle;
 
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.gradleCorePlugin;
-import static com.seed4j.module.domain.Seed4JModule.javaDependency;
-import static com.seed4j.module.domain.Seed4JModule.mavenPlugin;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.mavenplugin.MavenBuildPhase.VALIDATE;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.gradleCorePlugin;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.mavenPlugin;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.pluginExecution;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.mavenplugin.MavenBuildPhase.VALIDATE;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.file.Seed4JSource;
-import com.seed4j.module.domain.gradleplugin.GradleMainBuildPlugin;
-import com.seed4j.module.domain.javabuild.VersionSlug;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.gradleplugin.GradleMainBuildPlugin;
+import com.seed4j.api.javabuild.VersionSlug;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class CheckstyleModuleFactory {
 

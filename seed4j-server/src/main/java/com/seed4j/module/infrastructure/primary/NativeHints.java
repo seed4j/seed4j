@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.landscape.Seed4JLandscapeElementType;
+import com.seed4j.api.moduledependency.Seed4JLandscapeElementType;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import org.jspecify.annotations.Nullable;
 import org.springframework.aot.hint.MemberCategory;

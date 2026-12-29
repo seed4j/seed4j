@@ -1,14 +1,21 @@
 package com.seed4j.module.domain.resource;
 
-import static com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition.mandatoryBooleanProperty;
-import static com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition.mandatoryIntegerProperty;
-import static com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition.optionalBooleanProperty;
-import static com.seed4j.module.domain.resource.Seed4JModulePropertyDefinition.optionalStringProperty;
+import static com.seed4j.api.resource.Seed4JModulePropertyDefinition.mandatoryBooleanProperty;
+import static com.seed4j.api.resource.Seed4JModulePropertyDefinition.mandatoryIntegerProperty;
+import static com.seed4j.api.resource.Seed4JModulePropertyDefinition.optionalBooleanProperty;
+import static com.seed4j.api.resource.Seed4JModulePropertyDefinition.optionalStringProperty;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.Seed4JModuleFactory;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization.Seed4JModuleOrganizationBuilder;
-import com.seed4j.module.domain.resource.Seed4JModuleTags.Seed4JModuleTagsBuilder;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.Seed4JModuleFactory;
+import com.seed4j.api.resource.Seed4JFeatureSlugFactory;
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModuleOrganization.Seed4JModuleOrganizationBuilder;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.api.resource.Seed4JModuleSlugFactory;
+import com.seed4j.api.resource.Seed4JModuleTags;
+import com.seed4j.api.resource.Seed4JModuleTags.Seed4JModuleTagsBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;

@@ -1,14 +1,14 @@
 package com.seed4j.module.infrastructure.secondary;
 
 import static com.seed4j.TestFileUtils.projectFrom;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.module.domain.Seed4JEngineFixture.allProperties;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.file.TemplateRenderer;
-import com.seed4j.module.domain.gitignore.Seed4JModuleGitIgnore;
-import com.seed4j.module.domain.properties.Seed4JProjectFolder;
+import com.seed4j.api.file.TemplateRenderer;
+import com.seed4j.api.gitignore.Seed4JModuleGitIgnore;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

@@ -1,18 +1,18 @@
 package com.seed4j.module.infrastructure.secondary;
 
-import static com.seed4j.module.domain.Seed4JModule.artifactId;
-import static com.seed4j.module.domain.Seed4JModule.from;
-import static com.seed4j.module.domain.Seed4JModule.groupId;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.to;
-import static com.seed4j.module.domain.Seed4JModule.versionSlug;
+import static com.seed4j.api.Seed4JModule.artifactId;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.groupId;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.Seed4JModule.versionSlug;
 import static com.seed4j.module.domain.Seed4JModulesFixture.propertiesBuilder;
 import static com.seed4j.module.infrastructure.secondary.source.SourceFolders.sourceWith;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.resource.Seed4JDependenciesVersions;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.resource.Seed4JDependenciesVersions;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSource;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
 import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources.SourceContent;

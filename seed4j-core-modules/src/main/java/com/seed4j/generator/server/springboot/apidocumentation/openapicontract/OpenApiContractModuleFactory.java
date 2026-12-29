@@ -1,14 +1,14 @@
 package com.seed4j.generator.server.springboot.apidocumentation.openapicontract;
 
-import static com.seed4j.module.domain.Seed4JModule.mavenPlugin;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
-import static com.seed4j.module.domain.Seed4JModule.pluginExecution;
+import static com.seed4j.api.Seed4JModule.mavenPlugin;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.pluginExecution;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin;
-import com.seed4j.module.domain.mavenplugin.MavenPlugin.MavenPluginOptionalBuilder;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.mavenplugin.MavenPlugin;
+import com.seed4j.api.mavenplugin.MavenPlugin.MavenPluginOptionalBuilder;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class OpenApiContractModuleFactory {
 

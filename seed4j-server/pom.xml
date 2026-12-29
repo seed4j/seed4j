@@ -375,6 +375,7 @@
                 <jacoco:report xmlns:jacoco="antlib:org.jacoco.ant">
                   <executiondata>
                     <fileset dir="${project.build.directory}" includes="jacoco.exec,jacoco-it.exec" />
+                    <fileset dir="${project.basedir}/../seed4j-api/target" includes="jacoco.exec" />
                     <fileset dir="${project.basedir}/../seed4j-engine/target" includes="jacoco.exec" />
                     <fileset dir="${project.basedir}/../seed4j-core-modules/target" includes="jacoco.exec,jacoco-it.exec" />
                   </executiondata>

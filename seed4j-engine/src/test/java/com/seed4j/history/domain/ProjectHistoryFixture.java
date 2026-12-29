@@ -1,5 +1,6 @@
 package com.seed4j.history.domain;
 
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -9,11 +10,11 @@ public final class ProjectHistoryFixture {
   private ProjectHistoryFixture() {}
 
   public static ProjectHistory projectHistory() {
-    return new ProjectHistory(projectPath(), List.of(projectAction()));
+    return new ProjectHistory(projectFolder(), List.of(projectAction()));
   }
 
-  public static ProjectPath projectPath() {
-    return new ProjectPath("/tmp/test-project");
+  public static Seed4JProjectFolder projectFolder() {
+    return new Seed4JProjectFolder("/tmp/test-project");
   }
 
   public static ProjectAction projectAction() {

@@ -2,10 +2,10 @@ package com.seed4j.history.infrastructure.secondary;
 
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.history.domain.ProjectAction;
 import com.seed4j.history.domain.ProjectHistory;
 import com.seed4j.history.domain.ProjectHistoryRepository;
-import com.seed4j.history.domain.ProjectPath;
 import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -53,7 +53,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
   }
 
   @Override
-  public void save(ProjectPath path, ProjectAction action) {
+  public void save(Seed4JProjectFolder path, ProjectAction action) {
     Assert.notNull("action", action);
 
     try {
@@ -71,7 +71,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
   }
 
   @Override
-  public ProjectHistory get(ProjectPath path) {
+  public ProjectHistory get(Seed4JProjectFolder path) {
     Assert.notNull(PATH_PARAMETER, path);
 
     List<ProjectAction> actions = READ_HISTORY_FOLDERS.stream()

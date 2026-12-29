@@ -2,7 +2,7 @@ package com.seed4j.history.infrastructure.secondary;
 
 import static com.seed4j.history.domain.ProjectHistoryFixture.firstProjectAction;
 import static com.seed4j.history.domain.ProjectHistoryFixture.projectAction;
-import static com.seed4j.history.domain.ProjectHistoryFixture.projectPath;
+import static com.seed4j.history.domain.ProjectHistoryFixture.projectFolder;
 import static com.seed4j.history.domain.ProjectHistoryFixture.secondProjectAction;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -15,8 +15,8 @@ import com.seed4j.JsonHelper;
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.history.domain.ProjectHistory;
-import com.seed4j.history.domain.ProjectPath;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -47,12 +47,12 @@ class FileSystemProjectHistoryRepositoryTest {
 
       FileSystemProjectHistoryRepository repository = new FileSystemProjectHistoryRepository(json);
 
-      assertThatThrownBy(() -> repository.save(projectPath(), projectAction())).isExactlyInstanceOf(GeneratorException.class);
+      assertThatThrownBy(() -> repository.save(projectFolder(), projectAction())).isExactlyInstanceOf(GeneratorException.class);
     }
 
     @Test
     void shouldSaveHistory() throws IOException {
-      ProjectPath path = folder().build();
+      Seed4JProjectFolder path = folder().build();
 
       histories.save(path, projectAction());
 
@@ -75,7 +75,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldSaveHistoryInSeed4JFolderOfAProjectWithLegacyJHipsterHistory() throws IOException {
-      ProjectPath path = folder().add("src/test/resources/projects/history/history.json", ".jhipster/modules/history.json").build();
+      Seed4JProjectFolder path = folder().add("src/test/resources/projects/history/history.json", ".jhipster/modules/history.json").build();
 
       histories.save(path, projectAction());
 
@@ -92,7 +92,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldHandleDeserializationErrors() {
-      ProjectPath path = folder().add("src/test/resources/projects/history/history.json", ".seed4j/modules/history.json").build();
+      Seed4JProjectFolder path = folder().add("src/test/resources/projects/history/history.json", ".seed4j/modules/history.json").build();
       ObjectMapper json = mock(ObjectMapper.class);
       when(json.readValue(any(byte[].class), eq(PersistedProjectHistory.class))).thenThrow(JacksonException.class);
 
@@ -103,7 +103,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldGetEmptyHistoryFromUnknownFiles() {
-      ProjectPath path = folder().build();
+      Seed4JProjectFolder path = folder().build();
 
       ProjectHistory history = histories.get(path);
 
@@ -113,7 +113,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldGetExistingHistory() {
-      ProjectPath path = folder().add("src/test/resources/projects/history/history.json", ".seed4j/modules/history.json").build();
+      Seed4JProjectFolder path = folder().add("src/test/resources/projects/history/history.json", ".seed4j/modules/history.json").build();
 
       ProjectHistory history = histories.get(path);
 
@@ -123,7 +123,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldGetExistingHistoryFromOneActionFiles() {
-      ProjectPath path = folder()
+      Seed4JProjectFolder path = folder()
         .add(
           "src/test/resources/projects/composed-history/20250819203000-another-test-module.json",
           ".seed4j/modules/20250819203000-another-test-module.json"
@@ -137,7 +137,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldGetExistingHistoryFromMultipleFiles() {
-      ProjectPath path = folder()
+      Seed4JProjectFolder path = folder()
         .add("src/test/resources/projects/composed-history/history.json", ".seed4j/modules/history.json")
         .add(
           "src/test/resources/projects/composed-history/20250819203000-another-test-module.json",
@@ -159,7 +159,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldNotLeakActionFilesOfAProjectIntoTheHistoryOfAnotherProject() {
-      ProjectPath projectWithActionFile = folder()
+      Seed4JProjectFolder projectWithActionFile = folder()
         .add(
           "src/test/resources/projects/composed-history/20250819203000-another-test-module.json",
           ".seed4j/modules/20250819203000-another-test-module.json"
@@ -174,7 +174,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldGetExistingHistoryFromLegacyJHipsterFolder() {
-      ProjectPath path = folder()
+      Seed4JProjectFolder path = folder()
         .add("src/test/resources/projects/composed-history/history.json", ".jhipster/modules/history.json")
         .add(
           "src/test/resources/projects/composed-history/20250819203000-another-test-module.json",
@@ -189,7 +189,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
     @Test
     void shouldGetLegacyJHipsterHistoryBeforeSeed4JHistory() {
-      ProjectPath path = folder()
+      Seed4JProjectFolder path = folder()
         .add("src/test/resources/projects/composed-history/history.json", ".jhipster/modules/history.json")
         .add(
           "src/test/resources/projects/composed-history/20250819203000-another-test-module.json",
@@ -239,8 +239,8 @@ class FileSystemProjectHistoryRepositoryTest {
       return this;
     }
 
-    private ProjectPath build() {
-      return new ProjectPath(folder.toString());
+    private Seed4JProjectFolder build() {
+      return new Seed4JProjectFolder(folder.toString());
     }
   }
 }

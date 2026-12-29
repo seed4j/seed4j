@@ -1,12 +1,13 @@
 package com.seed4j.history.domain;
 
+import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.error.Assert;
 import java.time.Instant;
 import java.util.Map;
 
 public final class ProjectAction {
 
-  private final ModuleSlug module;
+  private final Seed4JModuleSlug module;
   private final Instant date;
   private final ModuleParameters parameters;
 
@@ -24,7 +25,7 @@ public final class ProjectAction {
     return new ProjectActionBuilder();
   }
 
-  public ModuleSlug module() {
+  public Seed4JModuleSlug module() {
     return module;
   }
 
@@ -40,12 +41,12 @@ public final class ProjectAction {
     implements ProjectActionModuleBuilder, ProjectActionDateBuilder, ProjectActionParametersBuilder
   {
 
-    private ModuleSlug module;
+    private Seed4JModuleSlug module;
     private Instant date;
     private ModuleParameters parameters;
 
     @Override
-    public ProjectActionDateBuilder module(ModuleSlug module) {
+    public ProjectActionDateBuilder module(Seed4JModuleSlug module) {
       this.module = module;
 
       return this;
@@ -67,10 +68,10 @@ public final class ProjectAction {
   }
 
   public interface ProjectActionModuleBuilder {
-    ProjectActionDateBuilder module(ModuleSlug module);
+    ProjectActionDateBuilder module(Seed4JModuleSlug module);
 
     default ProjectActionDateBuilder module(String module) {
-      return module(new ModuleSlug(module));
+      return module(new Seed4JModuleSlug(module));
     }
   }
 

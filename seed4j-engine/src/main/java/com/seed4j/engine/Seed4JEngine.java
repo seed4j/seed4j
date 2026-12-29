@@ -1,8 +1,8 @@
 package com.seed4j.engine;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.history.application.ProjectHistoryApplicationService;
-import com.seed4j.history.infrastructure.primary.JavaProjectHistories;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.history.infrastructure.primary.ProjectHistories;
 import com.seed4j.history.infrastructure.primary.ProjectHistorySummary;
 import com.seed4j.history.infrastructure.secondary.FileSystemProjectHistoryRepository;
 import com.seed4j.module.domain.Seed4JModuleApplied;
@@ -57,7 +57,7 @@ public final class Seed4JEngine {
   private final Seed4JModulesRepository modules;
   private final Seed4JModulesApplyer applyer;
   private final Seed4JPresetRepository presets;
-  private final JavaProjectHistories histories;
+  private final ProjectHistories histories;
 
   private Seed4JEngine(Seed4JEngineBuilder builder) {
     ObjectMapper json = EngineJson.mapper();
@@ -66,7 +66,7 @@ public final class Seed4JEngine {
     FileSystemProjectJavaBuildToolRepository javaBuildTools = new FileSystemProjectJavaBuildToolRepository();
 
     events = builder.events;
-    histories = new JavaProjectHistories(new ProjectHistoryApplicationService(new FileSystemProjectHistoryRepository(json)));
+    histories = new ProjectHistories(new FileSystemProjectHistoryRepository(json));
     modules = Optional.ofNullable(builder.modules).orElseGet(() ->
       defaultModules(sources, projectFiles, javaBuildTools, builder.hiddenModules)
     );
@@ -157,7 +157,7 @@ public final class Seed4JEngine {
    * The modules applied to the given project, and their latest properties.
    */
   public ProjectHistorySummary history(String projectFolder) {
-    return histories.get(projectFolder);
+    return histories.summary(new Seed4JProjectFolder(projectFolder));
   }
 
   /**

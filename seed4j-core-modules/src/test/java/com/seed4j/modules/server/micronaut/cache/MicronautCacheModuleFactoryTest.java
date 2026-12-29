@@ -1,0 +1,70 @@
+package com.seed4j.modules.server.micronaut.cache;
+
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.pomFile;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.modules.UnitTest;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class MicronautCacheModuleFactoryTest {
+
+  private final MicronautCacheModuleFactory factory = new MicronautCacheModuleFactory();
+
+  @Test
+  void shouldBuildCaffeineModule() {
+    Seed4JModuleProperties properties = Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest())
+      .basePackage("com.seed4j.growth")
+      .projectBaseName("myapp")
+      .build();
+
+    Seed4JModule module = factory.buildCaffeineModule(properties);
+
+    assertThatModuleWithFiles(module, pomFile())
+      .hasFile("pom.xml")
+      .containing(
+        """
+              <groupId>io.micronaut.cache</groupId>
+              <artifactId>micronaut-cache-caffeine</artifactId>\
+        """
+      )
+      .and()
+      .hasFile("src/main/resources/application.yml")
+      .containing("micronaut:")
+      .containing("caches:")
+      .containing("maximum-size: 100");
+  }
+
+  @Test
+  void shouldBuildRedisModule() {
+    Seed4JModuleProperties properties = Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest())
+      .basePackage("com.seed4j.growth")
+      .projectBaseName("myapp")
+      .build();
+
+    Seed4JModule module = factory.buildRedisModule(properties);
+
+    assertThatModuleWithFiles(module, pomFile())
+      .hasFile("pom.xml")
+      .containing(
+        """
+              <groupId>io.micronaut.cache</groupId>
+              <artifactId>micronaut-cache-redis</artifactId>\
+        """
+      )
+      .containing(
+        """
+              <groupId>io.micronaut.redis</groupId>
+              <artifactId>micronaut-redis-lettuce</artifactId>\
+        """
+      )
+      .and()
+      .hasFile("src/main/resources/application.yml")
+      .containing("redis:")
+      .containing("uri: redis://localhost:6379");
+  }
+}

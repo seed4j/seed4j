@@ -1,0 +1,100 @@
+package com.seed4j.modules.server.springboot.broker.pulsar;
+
+import static com.seed4j.test.Seed4JModulesAssertions.*;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.modules.UnitTest;
+import com.seed4j.test.FakeSeed4JModuleServices;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class PulsarModuleFactoryTest {
+
+  private final FakeSeed4JModuleServices seed4JModuleServices = new FakeSeed4JModuleServices();
+  private final PulsarModuleFactory factory = new PulsarModuleFactory(seed4JModuleServices);
+
+  @Test
+  void shouldBuildModule() {
+    seed4JModuleServices.dockerImages().put("apachepulsar/pulsar", "1.1.1");
+
+    Seed4JModuleProperties properties = Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest())
+      .basePackage("com.seed4j.growth")
+      .build();
+
+    Seed4JModule module = factory.buildModule(properties);
+
+    assertThatModuleWithFiles(module, pomFile(), integrationTestAnnotation(), readmeFile())
+      .hasFile("pom.xml")
+      .containing(
+        """
+            <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-pulsar</artifactId>
+            </dependency>
+        """
+      )
+      .containing(
+        """
+            <dependency>
+              <groupId>org.testcontainers</groupId>
+              <artifactId>testcontainers-pulsar</artifactId>
+              <version>${testcontainers.version}</version>
+              <scope>test</scope>
+            </dependency>
+        """
+      )
+      .and()
+      .hasFile("src/main/docker/pulsar.yml")
+      .containing("apachepulsar/pulsar:1.1.1")
+      .and()
+      .hasFile("src/main/resources/config/application.yml")
+      .containing(
+        """
+        pulsar:
+          client:
+            service-url: pulsar://localhost:6650
+        """
+      )
+      .and()
+      .hasFile("src/test/resources/config/application-test.yml")
+      .containing(
+        """
+        pulsar:
+          client:
+            num-io-threads: 8
+          consumer:
+            subscription-name: test-subscription
+            topic-names[0]: test-topic
+          producer:
+            topic-name: test-topic
+        """
+      )
+      .and()
+      .hasJavaTests("com/seed4j/growth/PulsarTestContainerExtension.java")
+      .hasFile("src/test/java/com/seed4j/growth/IntegrationTest.java")
+      .containing("import org.junit.jupiter.api.extension.ExtendWith;")
+      .containing("@ExtendWith(PulsarTestContainerExtension.class)")
+      .and()
+      .hasPrefixedFiles(
+        "src/main/java/com/seed4j/growth/wire/pulsar/infrastructure/config",
+        "PulsarProperties.java",
+        "PulsarConfiguration.java"
+      )
+      .hasFiles("src/test/java/com/seed4j/growth/wire/pulsar/infrastructure/config/PulsarConfigurationIT.java")
+      .hasFile("README.md")
+      .containing(
+        """
+        ```bash
+        docker compose -f src/main/docker/pulsar.yml up -d
+        ```
+        """
+      );
+  }
+
+  private ModuleFile integrationTestAnnotation() {
+    return file("src/test/resources/projects/files/IntegrationTest.java", "src/test/java/com/seed4j/growth/IntegrationTest.java");
+  }
+}

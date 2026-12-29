@@ -12,9 +12,9 @@
     <version>2.4.1-SNAPSHOT</version>
   </parent>
 
-  <artifactId>seed4j</artifactId>
-  <name>seed4j</name>
-  <description>seed4j</description>
+  <artifactId>seed4j-server</artifactId>
+  <name>seed4j-server</name>
+  <description>seed4j server: the Seed4J application</description>
   <packaging>jar</packaging>
 
   <properties>
@@ -25,7 +25,7 @@
 
     <maven.version>3.6.3</maven.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
-    <start-class>com.seed4j.Seed4JApp</start-class>
+    <start-class>com.seed4j.server.Seed4JApp</start-class>
 
     <springdoc-openapi.version>3.3.0</springdoc-openapi.version>
     <testcontainers.version>2.0.5</testcontainers.version>
@@ -224,6 +224,26 @@
       <groupId>org.testcontainers</groupId>
       <artifactId>testcontainers-postgresql</artifactId>
       <version>${testcontainers.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openrewrite</groupId>
+      <artifactId>rewrite-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openrewrite</groupId>
+      <artifactId>rewrite-java</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openrewrite</groupId>
+      <artifactId>rewrite-java-25</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openrewrite</groupId>
+      <artifactId>rewrite-xml</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

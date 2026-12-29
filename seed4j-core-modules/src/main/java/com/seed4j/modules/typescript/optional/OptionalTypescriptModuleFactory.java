@@ -1,0 +1,25 @@
+package com.seed4j.modules.typescript.optional;
+
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.to;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+
+class OptionalTypescriptModuleFactory {
+
+  Seed4JModule buildModule(Seed4JModuleProperties properties) {
+    Assert.notNull("properties", properties);
+
+    // @formatter:off
+    return moduleBuilder(properties)
+      .files()
+        .add(from("typescript/webapp/common/domain/optional/").file("Optional.ts"), to("src/main/webapp/app/common/domain/Optional.ts"))
+        .add(from("typescript/test/webapp/unit/common/domain/optional/").file("Optional.spec.ts"), to("src/test/webapp/unit/common/domain/Optional.spec.ts"))
+      .and()
+      .build();
+    // @formatter:on
+  }
+}

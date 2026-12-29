@@ -215,7 +215,7 @@
       </dependency>
       <dependency>
         <groupId>com.seed4j</groupId>
-        <artifactId>seed4j</artifactId>
+        <artifactId>seed4j-server</artifactId>
         <version>${seed4j.version}</version>
       </dependency>
       <dependency>

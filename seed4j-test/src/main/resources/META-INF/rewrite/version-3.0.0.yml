@@ -1,0 +1,63 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: com.seed4j.test.UpgradeSeed4JTest_3.0.0
+displayName: Migrate to the seed4j-test 3.0 packages
+description: Migrates the seed4j-api types, then moves the seed4j-test types to com.seed4j.test.
+recipeList:
+  - com.seed4j.api.UpgradeSeed4JApi_3.0.0
+  - com.seed4j.test.StaticStarImport_Seed4JModulesAssertions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.TestFileUtils
+      newFullyQualifiedTypeName: com.seed4j.test.TestFileUtils
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.Seed4JModulesFixture
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesFixture
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.resource.FakeSeed4JModuleServices
+      newFullyQualifiedTypeName: com.seed4j.test.FakeSeed4JModuleServices
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesAssertions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.git.GitTestUtil
+      newFullyQualifiedTypeName: com.seed4j.test.GitTestUtil
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.Seed4JModulesFixture$Seed4JModulePropertiesBuilder
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesFixture$Seed4JModulePropertiesBuilder
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.resource.FakeSeed4JModuleServices$FakeDockerImages
+      newFullyQualifiedTypeName: com.seed4j.test.FakeSeed4JModuleServices$FakeDockerImages
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.resource.FakeSeed4JModuleServices$FakeNodeLazyPackagesInstaller
+      newFullyQualifiedTypeName: com.seed4j.test.FakeSeed4JModuleServices$FakeNodeLazyPackagesInstaller
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.domain.resource.FakeSeed4JModuleServices$FakeNodeVersions
+      newFullyQualifiedTypeName: com.seed4j.test.FakeSeed4JModuleServices$FakeNodeVersions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions$ModuleFile
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesAssertions$ModuleFile
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions$Seed4JModuleAsserter
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesAssertions$Seed4JModuleAsserter
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions$Seed4JModuleFileAsserter
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesAssertions$Seed4JModuleFileAsserter
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions$Seed4JModuleUpgradeAsserter
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesAssertions$Seed4JModuleUpgradeAsserter
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.seed4j.test.StaticStarImport_Seed4JModulesAssertions
+displayName: Replace the static star import of Seed4JModulesAssertions
+description: Replaces the static star import of Seed4JModulesAssertions, that ChangeType loses, by explicit static imports of the methods used.
+preconditions:
+  - org.openrewrite.text.Find:
+      find: 'import static com\.seed4j\.module\.infrastructure\.secondary\.Seed4JModulesAssertions\.\*;'
+      regex: true
+recipeList:
+  - org.openrewrite.java.NoStaticImport:
+      methodPattern: 'com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions *(..)'
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions
+      newFullyQualifiedTypeName: com.seed4j.test.Seed4JModulesAssertions
+  - org.openrewrite.java.UseStaticImport:
+      methodPattern: 'com.seed4j.test.Seed4JModulesAssertions *(..)'

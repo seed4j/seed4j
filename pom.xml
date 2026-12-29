@@ -203,7 +203,7 @@
                 -XepOpt:NullAway:JSpecifyMode=true
                 -XepOpt:NullAway:OnlyNullMarked=true
                 -Xep:RequireExplicitNullMarking:ERROR
-                -XepOpt:NullAway:ExcludedFieldAnnotations=com.seed4j.Logs
+                -XepOpt:NullAway:ExcludedFieldAnnotations=com.seed4j.Logs,com.seed4j.server.Logs
               </arg>
             </compilerArgs>
             <annotationProcessorPaths>

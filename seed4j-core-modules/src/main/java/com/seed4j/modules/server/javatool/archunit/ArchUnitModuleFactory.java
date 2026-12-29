@@ -1,0 +1,53 @@
+package com.seed4j.modules.server.javatool.archunit;
+
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.Seed4JModule.toSrcTestJava;
+import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springTestLogger;
+
+import com.seed4j.api.LogLevel;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JDestination;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+
+class ArchUnitModuleFactory {
+
+  private static final Seed4JSource SOURCE = from("server/javatool/archunit/test");
+
+  Seed4JModule buildModule(Seed4JModuleProperties properties) {
+    Assert.notNull("properties", properties);
+
+    String packagePath = properties.packagePath();
+    Seed4JDestination testDestination = toSrcTestJava().append(packagePath);
+
+    // @formatter:off
+    return moduleBuilder(properties)
+      .files()
+        .add(SOURCE.template("archunit.properties"), to("src/test/resources/archunit.properties"))
+        .add(SOURCE.template("AnnotationArchTest.java"), testDestination.append("AnnotationArchTest.java"))
+        .add(SOURCE.template("HexagonalArchTest.java"), testDestination.append("HexagonalArchTest.java"))
+        .add(SOURCE.template("EqualsHashcodeArchTest.java"), testDestination.append("EqualsHashcodeArchTest.java"))
+        .and()
+      .javaDependencies()
+        .addDependency(archUnitDependency())
+        .and()
+      .with(springTestLogger("com.tngtech.archunit", LogLevel.WARN))
+      .build();
+    // @formatter:on
+  }
+
+  private JavaDependency archUnitDependency() {
+    return javaDependency()
+      .groupId("com.tngtech.archunit")
+      .artifactId("archunit-junit5-api")
+      .versionSlug("archunit-junit5.version")
+      .scope(JavaDependencyScope.TEST)
+      .build();
+  }
+}

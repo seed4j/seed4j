@@ -1,0 +1,31 @@
+package com.seed4j.modules.shared.dependencies;
+
+import static org.assertj.core.api.Assertions.*;
+
+import com.seed4j.api.javadependency.JavaDependenciesVersions;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
+import com.seed4j.engine.javabuild.gradle.VersionsCatalog;
+import com.seed4j.engine.source.VersionsFiles;
+import com.seed4j.modules.UnitTest;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class Seed4JDependenciesCatalogsTest {
+
+  @Test
+  void shouldNotDeclareGradleCatalogVersionsAlsoDeclaredInMavenCatalog() throws IOException {
+    JavaDependenciesVersions mavenVersions = new JavaDependenciesVersions(
+      VersionsFiles.maven(Files.readString(Path.of("src/main/resources/generator/dependencies/pom.xml")))
+    );
+    VersionsCatalog gradleCatalog = new VersionsCatalog(Path.of("src/main/resources/generator/dependencies/gradle/libs.versions.toml"));
+
+    assertThat(gradleCatalog.retrieveVersions())
+      .map(JavaDependencyVersion::slug)
+      .filteredOn(slug -> catchThrowable(() -> mavenVersions.get(slug)) == null)
+      .as("Versions declared in both Maven and Gradle catalogs: one silently overrides the other for every generated project")
+      .isEmpty();
+  }
+}

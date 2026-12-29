@@ -498,7 +498,7 @@ jobs:
             docker ps -a
           fi
       - name: 'Install seed4j snapshot in local maven repository'
-        # the generated extension depends on com.seed4j:seed4j, which needs the other seed4j modules with their poms
+        # the generated extension depends on com.seed4j:seed4j-server, which needs the other seed4j modules with their poms
         if: steps.tests-requirement-check.outputs.execute_tests == 'true' && matrix.app == 'seed4jextension'
         working-directory: ./current-branch/
         run: ./mvnw install -DskipTests -Dskip.npm

@@ -37,7 +37,7 @@ jobs:
           rm seed4j-server/target/*${ARTIFACT_VERSION}-javadoc.jar
           rm seed4j-server/target/*${ARTIFACT_VERSION}-sources.jar
           rm seed4j-server/target/*${ARTIFACT_VERSION}-tests.jar
-          mv seed4j-server/target/seed4j-${ARTIFACT_VERSION}-exec.jar seed4j-server/target/seed4j-${ARTIFACT_VERSION}.jar
+          mv seed4j-server/target/seed4j-server-${ARTIFACT_VERSION}-exec.jar seed4j-server/target/seed4j-server-${ARTIFACT_VERSION}.jar
       - name: 'Artifact: upload JAR'
         uses: actions/upload-artifact@v7
         with:

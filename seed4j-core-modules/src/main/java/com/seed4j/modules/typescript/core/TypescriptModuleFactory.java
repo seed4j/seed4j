@@ -1,0 +1,69 @@
+package com.seed4j.modules.typescript.core;
+
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.packageName;
+import static com.seed4j.api.Seed4JModule.runScriptCommandWith;
+import static com.seed4j.api.Seed4JModule.scriptCommand;
+import static com.seed4j.api.Seed4JModule.scriptKey;
+import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.api.packagejson.NodeModuleFormat.MODULE;
+import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleServices;
+
+class TypescriptModuleFactory {
+
+  private static final Seed4JSource SOURCE = from("typescript");
+  private final NodeLazyPackagesInstaller nodeLazyPackagesInstaller;
+
+  TypescriptModuleFactory(Seed4JModuleServices services) {
+    this.nodeLazyPackagesInstaller = services.nodeLazyPackagesInstaller();
+  }
+
+  Seed4JModule buildModule(Seed4JModuleProperties properties) {
+    Assert.notNull("properties", properties);
+
+    // @formatter:off
+    return moduleBuilder(properties)
+      .packageJson()
+        .type(MODULE)
+        .addDevDependency(packageName("typescript"), COMMON)
+        .addDevDependency(packageName("@tsconfig/recommended"), COMMON)
+        .addDevDependency(packageName("@typescript-eslint/eslint-plugin"), COMMON)
+        .addDevDependency(packageName("@typescript-eslint/parser"), COMMON)
+        .addDevDependency(packageName("@vitest/coverage-istanbul"), COMMON)
+        .addDevDependency(packageName("eslint"), COMMON)
+        .addDevDependency(packageName("eslint-config-prettier"), COMMON)
+        .addDevDependency(packageName("@eslint/js"), COMMON)
+        .addDevDependency(packageName("globals"), COMMON)
+        .addDevDependency(packageName("npm-run-all2"), COMMON)
+        .addDevDependency(packageName("typescript-eslint"), COMMON)
+        .addDevDependency(packageName("vitest"), COMMON)
+        .addDevDependency(packageName("vitest-sonar-reporter"), COMMON)
+        .addScript(scriptKey("lint"), scriptCommand("eslint ."))
+        .addScript(scriptKey("test"), runScriptCommandWith(properties.nodePackageManager(), "watch:test"))
+        .addScript(scriptKey("test:coverage"), scriptCommand("vitest run --coverage"))
+        .addScript(scriptKey("watch"), scriptCommand("npm-run-all --parallel watch:*"))
+        .addScript(scriptKey("watch:tsc"), scriptCommand("tsc --noEmit --watch"))
+        .addScript(scriptKey("watch:test"), scriptCommand("vitest --"))
+        .and()
+      .postActions()
+        .add(context -> nodeLazyPackagesInstaller.runInstallIn(context.projectFolder(), properties.nodePackageManager()))
+        .and()
+      .files()
+        .batch(SOURCE, to("."))
+          .addFile("tsconfig.json")
+          .addTemplate("vitest.config.ts")
+          .addTemplate("eslint.config.js")
+          .and()
+        .and()
+      .build();
+    // @formatter:on
+  }
+}

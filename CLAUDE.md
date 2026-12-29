@@ -19,7 +19,8 @@ Maven reactor (`pom.xml` at the root is `seed4j-parent`) and npm workspaces (roo
 - `seed4j-test/`: test tools for modules (`com.seed4j.test`: `assertThatModule`, `propertiesBuilder`,
   `FakeSeed4JModuleServices`; Cucumber steps in `com.seed4j.test.cucumber`), the test dependency of the official modules
   and the extensions.
-- `seed4j-core-modules/`: the official modules (`com.seed4j.generator`, slugs) and their templates and dependency versions.
+- `seed4j-core-modules/`: the official modules (`com.seed4j.modules.<theme>.<module>`, slugs and dependency versions in
+  `com.seed4j.modules.shared`) and their templates.
 - `seed4j-server/`: the Seed4J application (REST API, Vue frontend, projects, statistics), published as `com.seed4j:seed4j`.
 
 Each module runs its own tests: the api code is tested by the engine tests (the api only tests its OpenRewrite
@@ -98,20 +99,19 @@ my_context/
 
 ### Top-Level Bounded Contexts (`com.seed4j`)
 
-| Package      | Responsibility                                                                                                                                                                      |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `generator/` | One sub-package per technology module (e.g. `springboot`, `vue`, `angular`), in `seed4j-core-modules`: a factory and a resource provider, without Spring (see Module System below). |
-| `module/`    | Module management exposed by the server (REST API, landscape), applying the modules with the engine.                                                                                |
-| `project/`   | Generated-project download and history exposure (server), reading the history through the engine.                                                                                   |
-| `shared/`    | Cross-cutting value types and utilities (`error`, `slug`, `collection`, etc.).                                                                                                      |
-| `statistic/` | Analytics/statistics tracking.                                                                                                                                                      |
-| `wire/`      | Spring wiring for frontend, security, springdoc, git info.                                                                                                                          |
+| Package      | Responsibility                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| `module/`    | Module management exposed by the server (REST API, landscape), applying the modules with the engine. |
+| `project/`   | Generated-project download and history exposure (server), reading the history through the engine.    |
+| `shared/`    | Cross-cutting value types and utilities (`error`, `slug`, `collection`, etc.).                       |
+| `statistic/` | Analytics/statistics tracking.                                                                       |
+| `wire/`      | Spring wiring for frontend, security, springdoc, git info.                                           |
 
 ### Module System (how to add a new generator module)
 
-A module is a single package of `seed4j-core-modules`, `com.seed4j.generator.my_module`, without Spring:
+A module is a single package of `seed4j-core-modules`, `com.seed4j.modules.my_module`, without Spring:
 
-1. **Slug**: add the module slug to the `Seed4JCoreModuleSlug` enum (`com.seed4j.shared.slug.domain`).
+1. **Slug**: add the module slug to the `Seed4JCoreModuleSlug` enum (`com.seed4j.modules.shared.slug`).
 
 2. **Factory**: package-private class `MyModuleFactory` with `buildModule(Seed4JModuleProperties)` returning `Seed4JModule`
    (its constructor takes `Seed4JModuleServices` when it needs the engine services).
@@ -132,7 +132,7 @@ A module is a single package of `seed4j-core-modules`, `com.seed4j.generator.my_
    - Java deps → `seed4j-core-modules/src/main/resources/generator/dependencies/pom.xml`
    - NPM deps → `seed4j-core-modules/src/main/resources/generator/dependencies/common/package.json` (or framework-specific folder)
    - Docker images → `seed4j-core-modules/src/main/resources/generator/dependencies/Dockerfile`
-   - These files are declared by `Seed4JCoreDependenciesVersions` (`com.seed4j.shared.dependencies`), a
+   - These files are declared by `Seed4JCoreDependenciesVersions` (`com.seed4j.modules.shared.dependencies`), a
      `Seed4JDependenciesVersionsProvider`: a new npm framework folder is a new `Seed4JNodePackagesVersionSource` value.
      The engine reads the versions files declared by each module source (seed4j-core-modules, extensions): a module
      uses the versions of its own source first. `EngineResourcesPathsTest` keeps seed4j-core-modules paths out of the

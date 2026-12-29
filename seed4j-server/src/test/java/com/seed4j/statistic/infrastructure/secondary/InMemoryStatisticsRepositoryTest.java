@@ -1,6 +1,6 @@
 package com.seed4j.statistic.infrastructure.secondary;
 
-import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.ANGULAR_CORE;
+import static com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug.ANGULAR_CORE;
 import static com.seed4j.statistic.domain.AppliedModuleFixture.appliedModule;
 import static org.assertj.core.api.Assertions.assertThat;
 

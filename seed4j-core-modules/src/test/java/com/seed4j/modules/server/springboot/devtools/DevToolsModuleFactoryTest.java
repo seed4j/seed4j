@@ -1,0 +1,61 @@
+package com.seed4j.modules.server.springboot.devtools;
+
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
+import static com.seed4j.test.Seed4JModulesAssertions.pomFile;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.modules.UnitTest;
+import com.seed4j.test.Seed4JModulesFixture;
+import com.seed4j.test.TestFileUtils;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class DevToolsModuleFactoryTest {
+
+  private static final DevToolsModuleFactory factory = new DevToolsModuleFactory();
+
+  @Test
+  void shouldBuildModule() {
+    Seed4JModuleProperties properties = Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest())
+      .basePackage("com.seed4j.growth")
+      .projectBaseName("myapp")
+      .build();
+
+    Seed4JModule module = factory.buildModule(properties);
+
+    assertThatModuleWithFiles(module, pomFile())
+      .hasPrefixedFiles("documentation", "dev-tools.md")
+      .hasFile("pom.xml")
+      .containing(
+        """
+            <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-devtools</artifactId>
+              <scope>runtime</scope>
+              <optional>true</optional>
+            </dependency>
+        """
+      )
+      .and()
+      .hasFile("src/main/resources/config/application.yml")
+      .containing(
+        """
+        spring:
+          devtools:
+            restart:
+              enabled: false
+        """
+      )
+      .and()
+      .hasFile("src/main/resources/config/application-local.yml")
+      .containing(
+        """
+        spring:
+          devtools:
+            restart:
+              enabled: true
+        """
+      );
+  }
+}

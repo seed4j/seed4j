@@ -1,6 +1,6 @@
 package com.seed4j.statistic.domain;
 
-import com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug;
+import com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug;
 import java.time.Instant;
 import java.util.UUID;
 

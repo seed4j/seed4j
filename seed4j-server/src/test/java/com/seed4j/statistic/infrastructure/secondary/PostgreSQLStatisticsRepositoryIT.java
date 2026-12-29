@@ -4,7 +4,7 @@ import static com.seed4j.statistic.domain.AppliedModuleFixture.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.IntegrationTest;
-import com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug;
+import com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug;
 import com.seed4j.statistic.domain.AppliedModule;
 import com.seed4j.statistic.domain.StatisticsRepository;
 import com.seed4j.statistic.domain.criteria.StatisticsCriteria;

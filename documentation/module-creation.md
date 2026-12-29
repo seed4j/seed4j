@@ -13,7 +13,7 @@ You can start with the element you prefer but to create a `Seed4JModuleResource`
 
 In fact, you don't just need to create one `Seed4JModule`, you'll need a factory able to create them since each instance depends on the properties chosen by the users.
 
-A module lives in a single package of `seed4j-core-modules`, `com.seed4j.generator.my_module`. You can start with a simple test, in `seed4j-core-modules/src/test/java` (the test tools come from `seed4j-test`):
+A module lives in a single package of `seed4j-core-modules`, `com.seed4j.modules.my_module`. You can start with a simple test, in `seed4j-core-modules/src/test/java` (the test tools come from `seed4j-test`):
 
 ```java
 import static com.seed4j.test.Seed4JModulesAssertions.*;
@@ -106,9 +106,9 @@ And this is it for this part of the documentation... Of course, you can do a lot
 - **NPM versions**
   - Common npm dependencies can be added in the `seed4j-core-modules/src/main/resources/generator/dependencies/common/package.json`
   - Framework specific npm dependencies can be added in the `package.json` of the respective framework folders. For e.g.: `seed4j-core-modules/src/main/resources/generator/dependencies/react/package.json`
-  - A new framework folder is a new `Seed4JNodePackagesVersionSource` value (`com.seed4j.shared.dependencies`).
+  - A new framework folder is a new `Seed4JNodePackagesVersionSource` value (`com.seed4j.modules.shared.dependencies`).
 
-These files are declared by [Seed4JCoreDependenciesVersions](../seed4j-core-modules/src/main/java/com/seed4j/shared/dependencies/Seed4JCoreDependenciesVersions.java), a `Seed4JDependenciesVersionsProvider` discovered by the engine with `ServiceLoader`. An extension declares its own files the same way: for its modules, its versions are used first, then the versions of seed4j-core-modules.
+These files are declared by [Seed4JCoreDependenciesVersions](../seed4j-core-modules/src/main/java/com/seed4j/modules/shared/dependencies/Seed4JCoreDependenciesVersions.java), a `Seed4JDependenciesVersionsProvider` discovered by the engine with `ServiceLoader`. An extension declares its own files the same way: for its modules, its versions are used first, then the versions of seed4j-core-modules.
 
 ## Creating Seed4JModuleResource
 

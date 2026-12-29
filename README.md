@@ -7,7 +7,7 @@
 # Seed4J
 
 [![Seed4J version](https://img.shields.io/github/v/release/seed4j/seed4j)](https://github.com/seed4j/seed4j/releases)
-[![Seed4J Maven Central](https://img.shields.io/maven-central/v/com.seed4j/seed4j?color=blue)](https://repo.maven.apache.org/maven2/com/seed4j/seed4j/)
+[![Seed4J Maven Central](https://img.shields.io/maven-central/v/com.seed4j/seed4j-server?color=blue)](https://repo.maven.apache.org/maven2/com/seed4j/seed4j-server/)
 [![Seed4J Docker doHub](https://img.shields.io/badge/Docker%20Hub-seed4j%2Fseed4j-blue.svg?style=flat)](https://hub.docker.com/r/seed4j/seed4j)
 
 [![Build Status](https://github.com/seed4j/seed4j/actions/workflows/github-actions.yml/badge.svg?branch=main)](https://github.com/seed4j/seed4j/actions)
@@ -74,7 +74,7 @@ Then, you can navigate to http://localhost:1339 in your browser and [apply your 
 If you have an existing project generated with Seed4J, you can handle breaking changes in latest versions by running the following command:
 
 ```bash
-mvn -U org.openrewrite.maven:rewrite-maven-plugin:run -Drewrite.recipeArtifactCoordinates=org.openrewrite.recipe:rewrite-spring:RELEASE,com.seed4j:seed4j:RELEASE -Drewrite.activeRecipes=com.seed4j.UpgradeSeed4J
+mvn -U org.openrewrite.maven:rewrite-maven-plugin:run -Drewrite.recipeArtifactCoordinates=org.openrewrite.recipe:rewrite-spring:RELEASE,com.seed4j:seed4j-server:RELEASE -Drewrite.activeRecipes=com.seed4j.UpgradeSeed4J
 ```
 
 The main interest is for seed4j-extension instances, but it can also be useful if some modules have been renamed: it will update your `.seed4j/modules/history.json` file to use the new module names.

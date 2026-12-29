@@ -21,7 +21,7 @@ Maven reactor (`pom.xml` at the root is `seed4j-parent`) and npm workspaces (roo
   and the extensions.
 - `seed4j-core-modules/`: the official modules (`com.seed4j.modules.<theme>.<module>`, slugs and dependency versions in
   `com.seed4j.modules.shared`) and their templates.
-- `seed4j-server/`: the Seed4J application (`com.seed4j.server`: REST API, Vue frontend, projects, statistics), published as `com.seed4j:seed4j`.
+- `seed4j-server/`: the Seed4J application (`com.seed4j.server`: REST API, Vue frontend, projects, statistics), published as `com.seed4j:seed4j-server`.
 
 Each module runs its own tests: the api code is tested by the engine tests (the api only tests its OpenRewrite
 recipes, in `seed4j-api/src/main/resources/META-INF/rewrite`, migrating the extensions), which are autonomous (frozen copies of the official

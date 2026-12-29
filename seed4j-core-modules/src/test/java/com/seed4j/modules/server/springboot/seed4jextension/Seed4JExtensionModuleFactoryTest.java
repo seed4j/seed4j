@@ -45,11 +45,12 @@ class Seed4JExtensionModuleFactoryTest {
         .notContaining("<artifactId>cucumber-spring</artifactId>")
         .notContaining("<artifactId>spring-boot-resttestclient</artifactId>")
         .notContaining("<type>test-jar</type>")
+        .notContaining("<artifactId>seed4j</artifactId>")
         .containing(
           """
               <dependency>
                 <groupId>com.seed4j</groupId>
-                <artifactId>seed4j</artifactId>
+                <artifactId>seed4j-server</artifactId>
                 <version>${seed4j.version}</version>
               </dependency>
           """

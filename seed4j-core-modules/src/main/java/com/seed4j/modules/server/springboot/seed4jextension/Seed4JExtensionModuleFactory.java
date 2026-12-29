@@ -192,7 +192,7 @@ class Seed4JExtensionModuleFactory {
   }
 
   private JavaDependency seed4jDependency() {
-    return javaDependency().groupId("com.seed4j").artifactId(SEED4J).versionSlug(SEED4J).build();
+    return javaDependency().groupId("com.seed4j").artifactId("seed4j-server").versionSlug(SEED4J).build();
   }
 
   private JavaDependency seed4jTestToolsDependency() {

@@ -12,9 +12,9 @@
     <version>2.4.1-SNAPSHOT</version>
   </parent>
 
-  <artifactId>seed4j</artifactId>
-  <name>seed4j</name>
-  <description>seed4j</description>
+  <artifactId>seed4j-server</artifactId>
+  <name>seed4j-server</name>
+  <description>seed4j server: the Seed4J application</description>
   <packaging>jar</packaging>
 
   <properties>

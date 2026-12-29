@@ -15,7 +15,7 @@ public interface ResponseAsserter {
   ResponseAsserter hasRawBody(String info);
 
   default ElementAsserter<?> hasResponse() {
-    return hasElement(null);
+    return hasElement("$");
   }
 
   default ResponseAsserter hasOkStatus() {

@@ -6,7 +6,7 @@ import static org.mockito.Mockito.mock;
 
 import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
-import com.seed4j.module.domain.Seed4JEngineFixture;
+import com.seed4j.engine.apply.Seed4JEngineFixture;
 import com.seed4j.shared.projectfolder.domain.ProjectFolder;
 import java.util.List;
 import org.junit.jupiter.api.Test;

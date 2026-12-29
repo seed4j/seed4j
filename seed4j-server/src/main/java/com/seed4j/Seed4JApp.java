@@ -1,6 +1,6 @@
 package com.seed4j;
 
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;

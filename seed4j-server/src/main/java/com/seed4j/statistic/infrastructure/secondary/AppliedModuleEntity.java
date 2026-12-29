@@ -1,6 +1,6 @@
 package com.seed4j.statistic.infrastructure.secondary;
 
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import com.seed4j.statistic.domain.AppliedModule;
 import com.uber.nullaway.annotations.Initializer;
 import jakarta.persistence.Column;

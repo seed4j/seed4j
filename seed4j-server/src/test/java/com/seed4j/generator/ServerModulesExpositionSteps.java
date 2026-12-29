@@ -5,6 +5,7 @@ import static com.seed4j.cucumber.rest.CucumberRestAssertions.assertThatLastResp
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.util.Map;
+import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
@@ -23,6 +24,6 @@ public class ServerModulesExpositionSteps {
     assertThatLastResponse()
       .hasOkStatus()
       .hasElement("$.categories[?(@.name=='" + category + "')].modules[?(@.slug=='" + module.get("Slug") + "')].description")
-      .withValues(module.get("Description"));
+      .withValues(Objects.requireNonNull(module.get("Description")));
   }
 }

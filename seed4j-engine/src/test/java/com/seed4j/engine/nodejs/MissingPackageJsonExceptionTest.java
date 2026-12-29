@@ -1,0 +1,22 @@
+package com.seed4j.engine.nodejs;
+
+import static org.assertj.core.api.Assertions.*;
+
+import com.seed4j.UnitTest;
+import com.seed4j.api.error.ErrorCause;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class MissingPackageJsonExceptionTest {
+
+  @Test
+  void shouldGetExceptionInformation() {
+    MissingPackageJsonException exception = new MissingPackageJsonException(new Seed4JProjectFolder("folder"));
+
+    assertThat(exception.getMessage()).isEqualTo("package.json is missing in folder, can't apply module");
+    assertThat(exception.errorCause()).isEqualTo(ErrorCause.USER_INPUT);
+    assertThat(exception.key()).isEqualTo(NodeErrorKey.MISSING_PACKAGE_JSON);
+    assertThat(exception.parameters()).containsOnly(entry("folder", "folder"));
+  }
+}

@@ -3,7 +3,6 @@ package com.seed4j.api.error;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.shared.error.infrastructure.primary.GeneratorExceptionFactory;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +22,7 @@ class GeneratorExceptionTest {
 
   @Test
   void shouldBeTechnicalWithoutExplicitCauseFromPrimary() {
-    GeneratorException exception = GeneratorExceptionFactory.buildEmptyException();
+    GeneratorException exception = GeneratorException.builder(null).build();
 
     assertThat(exception.key()).isEqualTo(StandardErrorKey.INTERNAL_SERVER_ERROR);
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);

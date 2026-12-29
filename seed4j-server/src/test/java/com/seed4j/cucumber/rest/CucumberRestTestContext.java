@@ -19,6 +19,7 @@ import java.util.function.Function;
 import net.minidev.json.JSONArray;
 import org.apache.commons.lang3.StringUtils;
 import org.assertj.core.api.Assertions;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.HttpStatus;
@@ -37,11 +38,11 @@ public final class CucumberRestTestContext {
     queries.addFirst(new RestQuery(request, response, execution, body));
   }
 
-  public static Object getElement(String jsonPath) {
+  public static @Nullable Object getElement(String jsonPath) {
     return lastQuery().response().map(toElement(jsonPath)).orElse(null);
   }
 
-  public static Object getElement(String uri, String jsonPath) {
+  public static @Nullable Object getElement(String uri, String jsonPath) {
     return queries
       .stream()
       .filter(query -> query.forUri(uri))
@@ -83,7 +84,7 @@ public final class CucumberRestTestContext {
     };
   }
 
-  private static Function<String, Object> toElement(String jsonPath) {
+  private static Function<String, @Nullable Object> toElement(String jsonPath) {
     return response -> {
       try {
         return JsonPath.read(jsonReader.parse(response), jsonPath);

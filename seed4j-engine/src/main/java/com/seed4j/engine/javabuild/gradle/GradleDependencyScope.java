@@ -1,0 +1,19 @@
+package com.seed4j.engine.javabuild.gradle;
+
+enum GradleDependencyScope {
+  IMPLEMENTATION("implementation"),
+  COMPILE_ONLY("compileOnly"),
+  RUNTIME_ONLY("runtimeOnly"),
+  TEST_IMPLEMENTATION("testImplementation"),
+  ANNOTATION_PROCESSOR("annotationProcessor");
+
+  private final String command;
+
+  GradleDependencyScope(String command) {
+    this.command = command;
+  }
+
+  public String command() {
+    return command;
+  }
+}

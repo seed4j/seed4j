@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.preset.Presets;
+import com.seed4j.engine.preset.Presets;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 

@@ -1,7 +1,7 @@
 package com.seed4j.module.infrastructure.primary;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.module.domain.resource.Seed4JModulesResources;
+import com.seed4j.engine.catalog.Seed4JModulesResources;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.Comparator;

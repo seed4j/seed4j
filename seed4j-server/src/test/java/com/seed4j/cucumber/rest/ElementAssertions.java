@@ -13,19 +13,11 @@ class ElementAssertions {
   private final String jsonPath;
 
   public ElementAssertions(String jsonPath) {
-    this.jsonPath = buildJsonPath(jsonPath);
+    this.jsonPath = jsonPath;
 
     assertThat(CucumberRestTestContext.getElement(this.jsonPath))
       .as("Can't find " + this.jsonPath + " in response")
       .isNotNull();
-  }
-
-  private String buildJsonPath(String jsonPath) {
-    if (jsonPath == null) {
-      return "$";
-    }
-
-    return jsonPath;
   }
 
   void withValue(Object value) {

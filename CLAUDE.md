@@ -12,8 +12,9 @@ Maven reactor (`pom.xml` at the root is `seed4j-parent`) and npm workspaces (roo
 
 - `seed4j-api/`: what a module is made of (`Seed4JModule` and its building blocks, error utilities), the
   only dependency of the official modules and the extensions. Plain Java, without Spring.
-- `seed4j-engine/`: the engine applying modules to projects (`com.seed4j.module` without its REST adapters), the history of the
-  generated projects (`com.seed4j.history`) and the engine shared kernels, without Spring.
+- `seed4j-engine/`: the engine applying modules to projects and keeping the history of the generated projects, without
+  Spring, split by function rather than by hexagonal layers: `com.seed4j.engine` (the engine, its builder and the types of
+  its API) and `com.seed4j.engine.{catalog,apply,properties,javabuild,nodejs,git,source,history,preset,shared}`.
   `com.seed4j.engine.Seed4JEngine.create()` (or its builder) gives an engine: see `seed4j-engine/README.md`.
 - `seed4j-test/`: test tools for modules (`assertThatModule`, `propertiesBuilder`, `FakeSeed4JModuleServices`), the test
   dependency of the official modules and the extensions.
@@ -81,7 +82,7 @@ docker logs -f sonar-token && SONAR_TOKEN=$(docker logs sonar-token)
 
 ### Hexagonal Architecture (Application Service Flavor)
 
-Every bounded context in `com.seed4j` follows this package structure:
+Every bounded context of `seed4j-server` in `com.seed4j` follows this package structure (`seed4j-engine` is split by function, see Repository Layout):
 
 ```
 my_context/
@@ -99,8 +100,7 @@ my_context/
 | Package      | Responsibility                                                                                                                                                                      |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `generator/` | One sub-package per technology module (e.g. `springboot`, `vue`, `angular`), in `seed4j-core-modules`: a factory and a resource provider, without Spring (see Module System below). |
-| `module/`    | Core module management: applying modules to projects, module landscape, history.                                                                                                    |
-| `history/`   | History of the modules applied to a generated project (engine).                                                                                                                     |
+| `module/`    | Module management exposed by the server (REST API, landscape), applying the modules with the engine.                                                                                |
 | `project/`   | Generated-project download and history exposure (server), reading the history through the engine.                                                                                   |
 | `shared/`    | Cross-cutting value types and utilities (`error`, `slug`, `collection`, etc.).                                                                                                      |
 | `statistic/` | Analytics/statistics tracking.                                                                                                                                                      |

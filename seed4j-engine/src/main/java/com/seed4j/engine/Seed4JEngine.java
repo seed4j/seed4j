@@ -1,44 +1,40 @@
 package com.seed4j.engine;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.history.application.ProjectHistoryApplicationService;
-import com.seed4j.history.infrastructure.primary.JavaProjectHistories;
-import com.seed4j.history.infrastructure.primary.ProjectHistorySummary;
-import com.seed4j.history.infrastructure.secondary.FileSystemProjectHistoryRepository;
-import com.seed4j.module.domain.Seed4JModuleApplied;
-import com.seed4j.module.domain.Seed4JModuleEvents;
-import com.seed4j.module.domain.Seed4JModuleToApply;
-import com.seed4j.module.domain.Seed4JModulesApplyer;
-import com.seed4j.module.domain.Seed4JModulesRepository;
-import com.seed4j.module.domain.Seed4JModulesToApply;
-import com.seed4j.module.domain.Seed4JPresetRepository;
-import com.seed4j.module.domain.javadependency.JavaDependenciesVersionsRepository;
-import com.seed4j.module.domain.javadependency.ProjectJavaDependenciesRepository;
-import com.seed4j.module.domain.landscape.Seed4JLandscape;
-import com.seed4j.module.domain.preset.Presets;
-import com.seed4j.module.domain.resource.Seed4JHiddenModules;
-import com.seed4j.module.domain.resource.Seed4JModulesResources;
-import com.seed4j.module.infrastructure.secondary.FileSystemGeneratedProjectRepository;
-import com.seed4j.module.infrastructure.secondary.FileSystemGitIgnoreHandler;
-import com.seed4j.module.infrastructure.secondary.FileSystemPackageJsonHandler;
-import com.seed4j.module.infrastructure.secondary.FileSystemProjectFiles;
-import com.seed4j.module.infrastructure.secondary.FileSystemReplacer;
-import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModuleFiles;
-import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JModulesRepository;
-import com.seed4j.module.infrastructure.secondary.FileSystemSeed4JPresetRepository;
-import com.seed4j.module.infrastructure.secondary.FileSystemStartupCommandsReadmeCommandsHandler;
-import com.seed4j.module.infrastructure.secondary.file.MustacheTemplateRenderer;
-import com.seed4j.module.infrastructure.secondary.git.JGitGitRepository;
-import com.seed4j.module.infrastructure.secondary.javabuild.FileSystemProjectJavaBuildToolRepository;
-import com.seed4j.module.infrastructure.secondary.javadependency.FileSystemJavaBuildCommandsHandler;
-import com.seed4j.module.infrastructure.secondary.javadependency.Seed4JJavaDependenciesRepository;
-import com.seed4j.module.infrastructure.secondary.javadependency.maven.MavenProjectJavaDependenciesRepository;
-import com.seed4j.module.infrastructure.secondary.nodejs.LazyNodePackagesInstaller;
-import com.seed4j.module.infrastructure.secondary.source.Seed4JModuleSources;
-import com.seed4j.module.infrastructure.secondary.source.Seed4JSourcesVersions;
-import com.seed4j.module.infrastructure.secondary.source.SourcesJavaDependenciesVersionsRepository;
+import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.engine.apply.FileSystemGeneratedProjectRepository;
+import com.seed4j.engine.apply.FileSystemGitIgnoreHandler;
+import com.seed4j.engine.apply.FileSystemProjectFiles;
+import com.seed4j.engine.apply.FileSystemReplacer;
+import com.seed4j.engine.apply.FileSystemSeed4JModuleFiles;
+import com.seed4j.engine.apply.FileSystemSeed4JModulesRepository;
+import com.seed4j.engine.apply.FileSystemStartupCommandsReadmeCommandsHandler;
+import com.seed4j.engine.apply.MustacheTemplateRenderer;
+import com.seed4j.engine.apply.Seed4JModulesApplyer;
+import com.seed4j.engine.catalog.Seed4JHiddenModules;
+import com.seed4j.engine.catalog.Seed4JModulesGraph;
+import com.seed4j.engine.catalog.Seed4JModulesResources;
+import com.seed4j.engine.git.JGitGitRepository;
+import com.seed4j.engine.history.FileSystemProjectHistoryRepository;
+import com.seed4j.engine.history.ProjectHistories;
+import com.seed4j.engine.history.ProjectHistorySummary;
+import com.seed4j.engine.javabuild.FileSystemJavaBuildCommandsHandler;
+import com.seed4j.engine.javabuild.FileSystemProjectJavaBuildToolRepository;
+import com.seed4j.engine.javabuild.Seed4JJavaDependenciesRepository;
+import com.seed4j.engine.javabuild.maven.MavenProjectJavaDependenciesRepository;
+import com.seed4j.engine.nodejs.FileSystemPackageJsonHandler;
+import com.seed4j.engine.nodejs.LazyNodePackagesInstaller;
+import com.seed4j.engine.preset.FileSystemSeed4JPresetRepository;
+import com.seed4j.engine.preset.Presets;
+import com.seed4j.engine.preset.Seed4JPresetRepository;
+import com.seed4j.engine.shared.EngineJson;
+import com.seed4j.engine.source.Seed4JModuleSources;
+import com.seed4j.engine.source.Seed4JSourcesVersions;
+import com.seed4j.engine.source.SourcesJavaDependenciesVersionsRepository;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.ObjectMapper;
@@ -48,53 +44,54 @@ import tools.jackson.databind.ObjectMapper;
  * applies them to projects and reads the history of the applied modules.
  *
  * <p>
- * {@link #create()} gives an engine ready to use; {@link #builder()} replaces some of its parts.
+ * {@link #create()} gives an engine ready to use; {@link #builder()} replaces some of its parts. The module sources are
+ * read when the engine is built: build it once and share it, an engine can be used by several threads at the same time.
  * </p>
  */
 public final class Seed4JEngine {
 
   private final Seed4JModuleEvents events;
-  private final Seed4JModulesRepository modules;
+  private final FileSystemSeed4JModulesRepository modules;
   private final Seed4JModulesApplyer applyer;
   private final Seed4JPresetRepository presets;
-  private final JavaProjectHistories histories;
+  private final ProjectHistories histories;
 
   private Seed4JEngine(Seed4JEngineBuilder builder) {
     ObjectMapper json = EngineJson.mapper();
     FileSystemProjectFiles projectFiles = new FileSystemProjectFiles();
-    ClasspathSources sources = new ClasspathSources();
+    ClasspathSources sources = ClasspathSources.load();
     FileSystemProjectJavaBuildToolRepository javaBuildTools = new FileSystemProjectJavaBuildToolRepository();
 
     events = builder.events;
-    histories = new JavaProjectHistories(new ProjectHistoryApplicationService(new FileSystemProjectHistoryRepository(json)));
-    modules = Optional.ofNullable(builder.modules).orElseGet(() ->
-      defaultModules(sources, projectFiles, javaBuildTools, builder.hiddenModules)
-    );
+    histories = new ProjectHistories(new FileSystemProjectHistoryRepository(json));
+    modules = modules(sources, projectFiles, javaBuildTools, resources(sources, builder));
     presets = Optional.ofNullable(builder.presets).orElseGet(() ->
       new FileSystemSeed4JPresetRepository(json, projectFiles, builder.presetFolder)
     );
 
-    JavaDependenciesVersionsRepository javaVersions = Optional.ofNullable(builder.javaVersions).orElseGet(() ->
-      new SourcesJavaDependenciesVersionsRepository(sources.versions())
-    );
-    ProjectJavaDependenciesRepository projectDependencies = Optional.ofNullable(builder.projectDependencies).orElseGet(() ->
-      new Seed4JJavaDependenciesRepository(List.of(new MavenProjectJavaDependenciesRepository()))
-    );
     applyer = new Seed4JModulesApplyer(
       modules,
-      javaVersions,
-      projectDependencies,
+      new SourcesJavaDependenciesVersionsRepository(sources.versions()),
+      new Seed4JJavaDependenciesRepository(List.of(new MavenProjectJavaDependenciesRepository())),
       javaBuildTools,
       new JGitGitRepository(),
       new FileSystemGeneratedProjectRepository()
     );
   }
 
-  private FileSystemSeed4JModulesRepository defaultModules(
+  private static Seed4JModulesResources resources(ClasspathSources sources, Seed4JEngineBuilder builder) {
+    if (builder.modules == null) {
+      return sources.sources().resources(sources.versions(), builder.hiddenModules, new LazyNodePackagesInstaller());
+    }
+
+    return new Seed4JModulesResources(Map.of(sources.sources().first(), builder.modules), new Seed4JHiddenModules(List.of(), List.of()));
+  }
+
+  private FileSystemSeed4JModulesRepository modules(
     ClasspathSources sources,
     FileSystemProjectFiles projectFiles,
     FileSystemProjectJavaBuildToolRepository javaBuildTools,
-    Seed4JHiddenModules hiddenModules
+    Seed4JModulesResources resources
   ) {
     MustacheTemplateRenderer templateRenderer = new MustacheTemplateRenderer();
     FileSystemReplacer fileReplacer = new FileSystemReplacer(templateRenderer);
@@ -102,7 +99,7 @@ public final class Seed4JEngine {
 
     return new FileSystemSeed4JModulesRepository(
       histories,
-      sources.sources().resources(sources.versions(), hiddenModules, new LazyNodePackagesInstaller()),
+      resources,
       files,
       fileReplacer,
       new FileSystemGitIgnoreHandler(fileReplacer),
@@ -126,12 +123,19 @@ public final class Seed4JEngine {
     return new Seed4JEngineBuilder();
   }
 
+  /**
+   * Applies the given modules in the order of the modules graph (a module after the ones it depends on, without adding
+   * them); the events listener receives each applied module.
+   */
   public void apply(Seed4JModulesToApply modulesToApply) {
     Collection<Seed4JModuleApplied> modulesApplied = applyer.apply(modulesToApply);
 
     modulesApplied.forEach(events::dispatch);
   }
 
+  /**
+   * Applies the given module only, without the modules it depends on; the events listener receives it.
+   */
   public void apply(Seed4JModuleToApply moduleToApply) {
     Seed4JModuleApplied moduleApplied = applyer.apply(moduleToApply);
 
@@ -145,10 +149,16 @@ public final class Seed4JEngine {
     return modules.resources();
   }
 
-  public Seed4JLandscape landscape() {
-    return modules.landscape();
+  /**
+   * The available modules and features by dependency level: the order in which the modules apply.
+   */
+  public Seed4JModulesGraph graph() {
+    return modules.graph();
   }
 
+  /**
+   * The presets (lists of modules to apply together), read at each call.
+   */
   public Presets presets() {
     return presets.getPresets();
   }
@@ -157,31 +167,17 @@ public final class Seed4JEngine {
    * The modules applied to the given project, and their latest properties.
    */
   public ProjectHistorySummary history(String projectFolder) {
-    return histories.get(projectFolder);
+    return histories.summary(new Seed4JProjectFolder(projectFolder));
   }
 
   /**
-   * The module sources of the thread class loader, read when a part of the engine needs them.
+   * The module sources of the thread class loader and the versions of their dependencies, read once.
    */
-  private static final class ClasspathSources {
+  private record ClasspathSources(Seed4JModuleSources sources, Seed4JSourcesVersions versions) {
+    private static ClasspathSources load() {
+      Seed4JModuleSources sources = Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader());
 
-    private @Nullable Seed4JModuleSources sources;
-    private @Nullable Seed4JSourcesVersions versions;
-
-    private Seed4JModuleSources sources() {
-      if (sources == null) {
-        sources = Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader());
-      }
-
-      return sources;
-    }
-
-    private Seed4JSourcesVersions versions() {
-      if (versions == null) {
-        versions = new Seed4JSourcesVersions(sources());
-      }
-
-      return versions;
+      return new ClasspathSources(sources, new Seed4JSourcesVersions(sources));
     }
   }
 
@@ -190,9 +186,7 @@ public final class Seed4JEngine {
     private Seed4JHiddenModules hiddenModules = new Seed4JHiddenModules(List.of(), List.of());
     private Seed4JModuleEvents events = moduleApplied -> {};
     private String presetFolder = "presets";
-    private @Nullable Seed4JModulesRepository modules;
-    private @Nullable JavaDependenciesVersionsRepository javaVersions;
-    private @Nullable ProjectJavaDependenciesRepository projectDependencies;
+    private @Nullable Collection<Seed4JModuleResource> modules;
     private @Nullable Seed4JPresetRepository presets;
 
     private Seed4JEngineBuilder() {}
@@ -232,34 +226,13 @@ public final class Seed4JEngine {
 
     /**
      * The modules to provide and apply, instead of the modules of the classpath sources (the hidden modules are not used).
+     * They are read as modules of the first classpath source (the project under test): its files and the versions of its
+     * dependencies come first, then the ones of the other classpath sources.
      */
-    public Seed4JEngineBuilder modules(Seed4JModulesRepository modules) {
+    public Seed4JEngineBuilder modules(Collection<Seed4JModuleResource> modules) {
       Assert.notNull("modules", modules);
 
-      this.modules = modules;
-
-      return this;
-    }
-
-    /**
-     * The versions of the Java dependencies added by the modules, instead of the versions of the classpath sources.
-     */
-    public Seed4JEngineBuilder javaVersions(JavaDependenciesVersionsRepository javaVersions) {
-      Assert.notNull("javaVersions", javaVersions);
-
-      this.javaVersions = javaVersions;
-
-      return this;
-    }
-
-    /**
-     * The Java dependencies already in the projects, instead of the ones read from their build files.
-     */
-    public Seed4JEngineBuilder projectDependencies(ProjectJavaDependenciesRepository projectDependencies) {
-      Assert.notNull("projectDependencies", projectDependencies);
-
-      this.projectDependencies = projectDependencies;
-
+      this.modules = List.copyOf(modules);
       return this;
     }
 
@@ -274,6 +247,12 @@ public final class Seed4JEngine {
       return this;
     }
 
+    /**
+     * The engine with the given parts, reading the module sources of the thread class loader.
+     *
+     * @throws com.seed4j.api.error.GeneratorException when the modules can't make a graph (no module, duplicated slug,
+     *     unknown dependency)
+     */
     public Seed4JEngine build() {
       return new Seed4JEngine(this);
     }

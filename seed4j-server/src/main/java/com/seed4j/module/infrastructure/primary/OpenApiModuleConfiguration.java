@@ -9,7 +9,7 @@ import com.seed4j.api.resource.Seed4JModuleApiDoc;
 import com.seed4j.api.resource.Seed4JModulePropertyDefinition;
 import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JEngine;
-import com.seed4j.module.domain.resource.Seed4JModulesResources;
+import com.seed4j.engine.catalog.Seed4JModulesResources;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.Paths;

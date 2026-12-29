@@ -1,6 +1,6 @@
 package com.seed4j.module.infrastructure.primary;
 
-import com.seed4j.module.domain.landscape.Seed4JLandscapeLevel;
+import com.seed4j.engine.catalog.Seed4JGraphLevel;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 import java.util.Collection;
@@ -14,7 +14,7 @@ final class RestSeed4JLandscapeLevel {
     this.elements = elements;
   }
 
-  static RestSeed4JLandscapeLevel from(Seed4JLandscapeLevel level) {
+  static RestSeed4JLandscapeLevel from(Seed4JGraphLevel level) {
     return new RestSeed4JLandscapeLevel(level.elements().stream().map(RestSeed4JLandscapeElement::from).toList());
   }
 

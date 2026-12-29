@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minidev.json.JSONArray;
@@ -304,8 +305,8 @@ public class ServerModulesSteps {
     assertThatLastResponse().hasOkStatus();
 
     elements.forEach(element -> {
-      JSONArray types = (JSONArray) CucumberRestTestContext.getElement(
-        "$.levels[" + level + "].elements[?(@.slug=='" + element.get("Slug") + "')].type"
+      JSONArray types = (JSONArray) Objects.requireNonNull(
+        CucumberRestTestContext.getElement("$.levels[" + level + "].elements[?(@.slug=='" + element.get("Slug") + "')].type")
       );
 
       assertThat(types.getFirst()).isEqualTo(element.get("Type"));

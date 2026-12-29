@@ -1,6 +1,6 @@
 package com.seed4j.statistic.infrastructure.primary;
 
-import com.seed4j.module.domain.Seed4JModuleApplied;
+import com.seed4j.engine.Seed4JModuleApplied;
 import com.seed4j.statistic.application.StatisticsApplicationService;
 import com.seed4j.statistic.domain.AppliedModule;
 import com.seed4j.statistic.domain.AppliedModuleId;

@@ -1,7 +1,7 @@
 package com.seed4j;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import org.apache.commons.lang3.ArrayUtils;

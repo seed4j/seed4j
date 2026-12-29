@@ -2,7 +2,7 @@ package com.seed4j.module.infrastructure.primary;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.module.domain.Seed4JModulesToApply;
+import com.seed4j.engine.Seed4JModulesToApply;
 import com.seed4j.shared.projectfolder.domain.ProjectFolder;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;

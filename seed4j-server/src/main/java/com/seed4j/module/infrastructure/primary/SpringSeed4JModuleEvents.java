@@ -1,8 +1,8 @@
 package com.seed4j.module.infrastructure.primary;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.module.domain.Seed4JModuleApplied;
-import com.seed4j.module.domain.Seed4JModuleEvents;
+import com.seed4j.engine.Seed4JModuleApplied;
+import com.seed4j.engine.Seed4JModuleEvents;
 import org.springframework.context.ApplicationEventPublisher;
 
 class SpringSeed4JModuleEvents implements Seed4JModuleEvents {

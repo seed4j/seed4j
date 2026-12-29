@@ -1,6 +1,6 @@
 package com.seed4j.api.mavenplugin;
 
-import static com.seed4j.module.domain.Seed4JEngineFixture.*;
+import static com.seed4j.engine.apply.Seed4JEngineFixture.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;

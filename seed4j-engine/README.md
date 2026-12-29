@@ -18,6 +18,9 @@ The engine applying Seed4J modules to projects. Use it to build your own Seed4J 
 </dependency>
 ```
 
+The engine logs with the SLF4J API: the application provides the implementation (Logback, `slf4j-simple`...), without
+it the logs are dropped.
+
 ## Start the engine
 
 The engine is a plain Java object, without framework: create it once and keep it.
@@ -48,7 +51,7 @@ Seed4JModuleProperties properties = new Seed4JModuleProperties(projectFolder, tr
 engine.apply(new Seed4JModulesToApply(List.of(new Seed4JModuleSlug("init"), new Seed4JModuleSlug("maven-java")), properties));
 ```
 
-It also gives the available modules (`modules()`), their landscape (`landscape()`) and the presets (`presets()`).
+It also gives the available modules (`modules()`), the graph of their dependencies (`graph()`, in the order they apply) and the presets (`presets()`).
 
 The modules applied to a project are recorded in its `.seed4j/modules` folder: `history(projectFolder)` reads them back.
 
@@ -70,7 +73,7 @@ Seed4JEngine engine = Seed4JEngine.builder()
 | `eventsListener` | Receives each applied module (`Seed4JModuleApplied`)                   | does nothing |
 | `presetFolder`   | Classpath folder of the presets (`*.json` files)                       | `presets`    |
 
-The other methods (`modules`, `javaVersions`, `projectDependencies`, `presets`) replace parts of the engine in tests.
+The other methods replace parts of the engine, in tests: `modules` gives the modules to apply instead of the ones of the classpath sources (their files and dependencies versions still come from these sources), `presets` gives the presets.
 
 ## Native image
 

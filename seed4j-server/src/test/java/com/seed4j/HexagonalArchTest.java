@@ -32,15 +32,18 @@ class HexagonalArchTest {
   // seed4j-api itself (its packages are not domain packages): its Maven module keeps it plain Java
   private static final String API_PACKAGES = ROOT_PACKAGE.concat(".api..");
 
-  // only the engine and the server are made of business contexts and shared kernels
-  private static final List<Path> CONTEXTS_MODULES = Stream.of(".", "../seed4j-engine").map(Path::of).toList();
+  // the domains of the server can use the engine shared utilities (Seed4JCollections, ExcludeFromGeneratedCodeCoverage)
+  private static final String ENGINE_SHARED_PACKAGES = ROOT_PACKAGE.concat(".engine.shared..");
 
-  // seed4j-test holds test tools, not business contexts
-  private static final Pattern SEED4J_TEST_CLASSES = Pattern.compile(".*/seed4j-test(/target/classes/|-[^/]*\\.jar!/).*");
+  // only the server is made of business contexts and shared kernels
+  private static final List<Path> CONTEXTS_MODULES = Stream.of(".").map(Path::of).toList();
+
+  // seed4j-test holds test tools and seed4j-engine is split by function, not by hexagonal layers
+  private static final Pattern NOT_HEXAGONAL_CLASSES = Pattern.compile(".*/seed4j-(test|engine)(/target/classes/|-[^/]*\\.jar!/).*");
 
   private static final JavaClasses classes = new ClassFileImporter()
     .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-    .withImportOption(location -> !location.matches(SEED4J_TEST_CLASSES))
+    .withImportOption(location -> !location.matches(NOT_HEXAGONAL_CLASSES))
     .importPackages(ROOT_PACKAGE);
 
   private static final JavaClasses contextsModulesClasses = new ClassFileImporter().importPaths(
@@ -191,7 +194,12 @@ class HexagonalArchTest {
     }
 
     private String[] authorizedDomainPackages() {
-      return Stream.of(List.of("..domain..", API_PACKAGES), vanillaPackages, commonToolsAndUtilsPackages, sharedKernelsPackages)
+      return Stream.of(
+        List.of("..domain..", API_PACKAGES, ENGINE_SHARED_PACKAGES),
+        vanillaPackages,
+        commonToolsAndUtilsPackages,
+        sharedKernelsPackages
+      )
         .flatMap(Collection::stream)
         .toArray(String[]::new);
     }

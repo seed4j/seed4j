@@ -70,7 +70,7 @@ Seed4JEngine engine = Seed4JEngine.builder()
 | `eventsListener` | Receives each applied module (`Seed4JModuleApplied`)                   | does nothing |
 | `presetFolder`   | Classpath folder of the presets (`*.json` files)                       | `presets`    |
 
-The other methods (`modules`, `javaVersions`, `projectDependencies`, `presets`) replace parts of the engine in tests.
+The other methods replace parts of the engine, in tests: `modules` gives the modules to apply instead of the ones of the classpath sources (their files and dependencies versions still come from these sources), `presets` gives the presets.
 
 ## Native image
 

@@ -1,14 +1,20 @@
 package com.seed4j.engine;
 
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.engine.catalog.Seed4JModulesResourceFixture.defaultModuleResource;
+import static com.seed4j.engine.catalog.Seed4JModulesResourceFixture.defaultModuleResourceBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JEngine.Seed4JEngineBuilder;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
+import com.seed4j.engine.preset.Presets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -63,6 +69,30 @@ class Seed4JEngineTest {
     assertThat(engine.presets().presets())
       .extracting(preset -> preset.name().name())
       .containsExactly("Test preset");
+  }
+
+  @Test
+  void shouldReadPresetsFromGivenRepository() {
+    Presets presets = new Presets(List.of());
+    Seed4JEngine engine = Seed4JEngine.builder()
+      .presets(() -> presets)
+      .build();
+
+    assertThat(engine.presets()).isSameAs(presets);
+  }
+
+  @Test
+  void shouldApplyGivenModulesWithClasspathSourcesFiles(@TempDir Path project) {
+    Seed4JModuleResource given = defaultModuleResourceBuilder()
+      .slug("given-module")
+      .factory(properties -> moduleBuilder(properties).files().add(from("init/gitignore"), to(".gitignore")).and().build())
+      .build();
+    Seed4JEngine engine = Seed4JEngine.builder().modules(List.of(given)).build();
+
+    engine.apply(new Seed4JModuleToApply(given.slug(), properties(project)));
+
+    assertThat(project.resolve(".gitignore")).exists();
+    assertThat(engine.modules().stream()).containsExactly(given);
   }
 
   private static Seed4JModuleProperties properties(Path project) {

@@ -8,11 +8,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @ExcludeFromGeneratedCodeCoverage(reason = "Cases can only be tested by using different computers")
-public class NodePackageManagerInstallationReader {
+class NodePackageManagerInstallationReader {
 
   private static final Logger log = LoggerFactory.getLogger(NodePackageManagerInstallationReader.class);
 
-  public NodePackageManagerInstallationType get(NodePackageManager nodePackageManager) {
+  NodePackageManagerInstallationType get(NodePackageManager nodePackageManager) {
     if (has(nodePackageManager.command(), "--version")) {
       return NodePackageManagerInstallationType.UNIX;
     }

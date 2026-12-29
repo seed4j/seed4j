@@ -14,7 +14,7 @@ class ProjectHistoryTest {
 
   @Test
   void shouldGetMergedProperties() {
-    ProjectHistory history = new ProjectHistory(projectFolder(), List.of(firstAction(), projectAction()));
+    ProjectHistory history = new ProjectHistory(List.of(firstAction(), projectAction()));
 
     ModuleParameters properties = history.latestProperties();
 

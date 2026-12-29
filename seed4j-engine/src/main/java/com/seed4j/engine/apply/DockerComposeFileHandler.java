@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class DockerComposeFileHandler {
+class DockerComposeFileHandler {
 
   private static final String DASH = "-";
   private static final String SPACER = " ";
@@ -19,7 +19,7 @@ public class DockerComposeFileHandler {
   private final Indentation indentation;
   private final Path file;
 
-  public DockerComposeFileHandler(Indentation indentation, Path file) {
+  DockerComposeFileHandler(Indentation indentation, Path file) {
     Assert.notNull("indentation", indentation);
     Assert.notNull("file", file);
 
@@ -27,7 +27,7 @@ public class DockerComposeFileHandler {
     this.file = file;
   }
 
-  public void append(DockerComposeFile dockerComposeFile) {
+  void append(DockerComposeFile dockerComposeFile) {
     Assert.notNull("dockerComposeFile", dockerComposeFile);
 
     updateDockerComposeFile(dockerComposeFile);

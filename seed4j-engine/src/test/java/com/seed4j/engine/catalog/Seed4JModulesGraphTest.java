@@ -34,14 +34,14 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldNotBuildLandscapeWithoutRootElement() {
+  void shouldNotBuildGraphWithoutRootElement() {
     assertThatThrownBy(() -> Seed4JModulesGraph.from(moduleResources(defaultModuleResourceBuilder().moduleDependency("unknown").build())))
       .isExactlyInstanceOf(InvalidModulesGraphException.class)
       .hasMessageContaining("root element");
   }
 
   @Test
-  void shouldNotBuildLandscapeWithUnknownDependency() {
+  void shouldNotBuildGraphWithUnknownDependency() {
     assertThatThrownBy(() ->
       Seed4JModulesGraph.from(
         moduleResources(defaultModuleResource(), defaultModuleResourceBuilder().slug("dummy").moduleDependency("unknown").build())
@@ -52,7 +52,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldNotBuildLandscapeWithLoopingDependencies() {
+  void shouldNotBuildGraphWithLoopingDependencies() {
     Seed4JModuleResource root = defaultModuleResource();
     Seed4JModuleResource first = defaultModuleResourceBuilder().slug("first").moduleDependency("second").build();
     Seed4JModuleResource second = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
@@ -63,7 +63,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldBuildOneLevelLandscapeFromOneModule() {
+  void shouldBuildOneLevelGraphFromOneModule() {
     Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(defaultModuleResource()));
 
     assertThat(landscape.levels().get())
@@ -72,7 +72,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldBuildOneLevelLandscapeFromOneFeatureWithOneModule() {
+  void shouldBuildOneLevelGraphFromOneFeatureWithOneModule() {
     Seed4JModulesGraph landscape = Seed4JModulesGraph.from(moduleResources(defaultModuleResourceBuilder().feature("my-feature").build()));
 
     assertThat(landscape.levels().get())
@@ -81,7 +81,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldBuildOneLevelLandscapeFromOneFeatureWithTwoModules() {
+  void shouldBuildOneLevelGraphFromOneFeatureWithTwoModules() {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").feature("my-feature").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").feature("my-feature").build();
 
@@ -93,7 +93,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldBuildTwoLevelsLandscapeFromTwoModules() {
+  void shouldBuildTwoLevelsGraphFromTwoModules() {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
 
@@ -105,7 +105,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldBuildTwoLevelsLandscapeFromTwoModulesWithModuleDependencyInsideAFeature() {
+  void shouldBuildTwoLevelsGraphFromTwoModulesWithModuleDependencyInsideAFeature() {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").feature("root").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").moduleDependency("first").build();
 
@@ -120,7 +120,7 @@ class Seed4JModulesGraphTest {
   }
 
   @Test
-  void shouldBuildThreeLevelsLandscapeFromFourModules() {
+  void shouldBuildThreeLevelsGraphFromFourModules() {
     Seed4JModuleResource firstModule = defaultModuleResourceBuilder().slug("first").build();
     Seed4JModuleResource secondModule = defaultModuleResourceBuilder().slug("second").feature("my-feature").build();
     Seed4JModuleResource thirdModule = defaultModuleResourceBuilder().slug("third").feature("my-feature").moduleDependency("first").build();

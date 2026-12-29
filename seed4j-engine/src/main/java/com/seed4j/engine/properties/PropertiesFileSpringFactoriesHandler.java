@@ -12,20 +12,20 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class PropertiesFileSpringFactoriesHandler {
+class PropertiesFileSpringFactoriesHandler {
 
   private static final String EQUAL = "=";
   private static final String COLLECTION_SEPARATOR = ",";
 
   private final Path file;
 
-  public PropertiesFileSpringFactoriesHandler(Path file) {
+  PropertiesFileSpringFactoriesHandler(Path file) {
     Assert.notNull("file", file);
 
     this.file = file;
   }
 
-  public void append(PropertyKey key, PropertyValue value) {
+  void append(PropertyKey key, PropertyValue value) {
     Assert.notNull("key", key);
     Assert.notNull("value", value);
 

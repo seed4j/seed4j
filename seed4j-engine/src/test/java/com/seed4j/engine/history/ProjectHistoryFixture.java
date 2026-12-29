@@ -10,7 +10,7 @@ public final class ProjectHistoryFixture {
   private ProjectHistoryFixture() {}
 
   public static ProjectHistory projectHistory() {
-    return new ProjectHistory(projectFolder(), List.of(projectAction()));
+    return new ProjectHistory(List.of(projectAction()));
   }
 
   public static Seed4JProjectFolder projectFolder() {

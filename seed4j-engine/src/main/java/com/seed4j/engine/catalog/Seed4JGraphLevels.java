@@ -77,7 +77,7 @@ public record Seed4JGraphLevels(Collection<Seed4JGraphLevel> levels) {
 
     public Seed4JGraphLevels build() {
       List<Seed4JGraphElement> elements = Stream.concat(features.entrySet().stream().map(toFeature()), modules.stream()).toList();
-      Seed4JLandscapeLevelsDispatcher dispatcher = new Seed4JLandscapeLevelsDispatcher(elements);
+      Seed4JGraphLevelsDispatcher dispatcher = new Seed4JGraphLevelsDispatcher(elements);
 
       dispatcher.buildRoot();
 
@@ -93,12 +93,12 @@ public record Seed4JGraphLevels(Collection<Seed4JGraphLevel> levels) {
     }
   }
 
-  private static final class Seed4JLandscapeLevelsDispatcher {
+  private static final class Seed4JGraphLevelsDispatcher {
 
     private final List<Seed4JGraphLevel> levels = new ArrayList<>();
     private List<Seed4JGraphElement> elementsToDispatch;
 
-    private Seed4JLandscapeLevelsDispatcher(List<Seed4JGraphElement> elements) {
+    private Seed4JGraphLevelsDispatcher(List<Seed4JGraphElement> elements) {
       elementsToDispatch = elements;
     }
 

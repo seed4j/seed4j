@@ -77,7 +77,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
       .map(PersistedProjectAction::toDomain)
       .toList();
 
-    return new ProjectHistory(path, actions);
+    return new ProjectHistory(actions);
   }
 
   private Stream<PersistedProjectAction> folderActions(Path historyFolder) {

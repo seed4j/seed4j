@@ -8,7 +8,7 @@ import com.seed4j.api.resource.Seed4JModuleServices;
 /**
  * The services given to the modules of a source: the dependencies versions are resolved from this source first.
  */
-public record SourceSeed4JModuleServices(
+record SourceSeed4JModuleServices(
   DockerImages dockerImages,
   NodeVersions nodeVersions,
   NodeLazyPackagesInstaller nodeLazyPackagesInstaller

@@ -106,7 +106,6 @@ class FileSystemProjectHistoryRepositoryTest {
 
       ProjectHistory history = histories.get(path);
 
-      assertThat(history.path()).isEqualTo(path);
       assertThat(history.actions()).isEmpty();
     }
 
@@ -116,7 +115,6 @@ class FileSystemProjectHistoryRepositoryTest {
 
       ProjectHistory history = histories.get(path);
 
-      assertThat(history.path()).isEqualTo(path);
       assertThat(history.actions()).usingRecursiveFieldByFieldElementComparator().containsExactly(projectAction());
     }
 

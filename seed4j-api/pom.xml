@@ -84,6 +84,44 @@
         <artifactId>modernizer-maven-plugin</artifactId>
       </plugin>
       <plugin>
+        <groupId>com.github.siom79.japicmp</groupId>
+        <artifactId>japicmp-maven-plugin</artifactId>
+        <version>${japicmp-maven-plugin.version}</version>
+        <configuration>
+          <oldVersion>
+            <dependency>
+              <groupId>com.seed4j</groupId>
+              <artifactId>seed4j-api</artifactId>
+              <version>${seed4j-api.baseline-version}</version>
+            </dependency>
+          </oldVersion>
+          <parameter>
+            <breakBuildBasedOnSemanticVersioning>true</breakBuildBasedOnSemanticVersioning>
+            <onlyModified>true</onlyModified>
+            <!-- a baseline that cannot be resolved must fail the build, not skip the check: -Djapicmp.skip to build offline -->
+            <ignoreMissingOldVersion>false</ignoreMissingOldVersion>
+            <!-- a new method is an addition, which needs a new minor version (japicmp sees a patch) -->
+            <overrideCompatibilityChangeParameters>
+              <overrideCompatibilityChangeParameter>
+                <compatibilityChange>METHOD_ADDED_TO_PUBLIC_CLASS</compatibilityChange>
+                <binaryCompatible>true</binaryCompatible>
+                <sourceCompatible>true</sourceCompatible>
+                <semanticVersionLevel>MINOR</semanticVersionLevel>
+              </overrideCompatibilityChangeParameter>
+            </overrideCompatibilityChangeParameters>
+          </parameter>
+        </configuration>
+        <executions>
+          <execution>
+            <id>check-binary-compatibility</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>cmp</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
         <executions>

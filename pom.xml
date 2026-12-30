@@ -57,6 +57,8 @@
   <properties>
     <!-- own semver version of seed4j-api, changed only when seed4j-api changes, see CONTRIBUTING.md -->
     <seed4j-api.version>3.0.0-SNAPSHOT</seed4j-api.version>
+    <!-- last published version of seed4j-api: japicmp checks the compatibility against it, moved by release.sh -->
+    <seed4j-api.baseline-version>2.4.0</seed4j-api.baseline-version>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -86,6 +88,7 @@
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
+    <japicmp-maven-plugin.version>1.1.0</japicmp-maven-plugin.version>
 
     <!-- all the tests run in seed4j-server, which aggregates the coverage of all the modules -->
     <seed4j.coverage-report>${maven.multiModuleProjectDirectory}/seed4j-server/target/jacoco-aggregate/jacoco.xml</seed4j.coverage-report>

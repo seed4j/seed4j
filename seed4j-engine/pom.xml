@@ -148,6 +148,9 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+          <systemPropertyVariables>
+            <seed4j-api.version>${seed4j-api.version}</seed4j-api.version>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
       <plugin>

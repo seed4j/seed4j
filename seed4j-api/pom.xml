@@ -75,6 +75,22 @@
   </dependencies>
 
   <build>
+    <resources>
+      <resource>
+        <!-- only the version of seed4j-api is filtered (@...@, the delimiter of the Spring Boot parent) -->
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>META-INF/seed4j-api.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>META-INF/seed4j-api.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.jacoco</groupId>

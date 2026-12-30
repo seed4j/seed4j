@@ -1,0 +1,108 @@
+package com.seed4j.engine.source;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+
+import com.seed4j.api.Seed4JModule;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.UncheckedIOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.jar.JarEntry;
+import java.util.jar.JarOutputStream;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import javax.tools.JavaCompiler;
+import javax.tools.ToolProvider;
+import org.apache.commons.lang3.StringUtils;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Module sources built during the tests: Java sources compiled against seed4j-api, and resources.
+ */
+public final class SourceJars {
+
+  private SourceJars() {}
+
+  /**
+   * A jar named {@code jarName} in {@code folder}, with the compiled classes (fully qualified class name to source code)
+   * and the resources (path to content).
+   */
+  public static Path jar(Path folder, String jarName, Map<String, String> javaSources, Map<String, String> resources) {
+    Path classes = classesFolder(folder.resolve(jarName + "-classes"), javaSources, resources);
+    Path jar = folder.resolve(jarName);
+
+    try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar)); Stream<Path> files = Files.walk(classes)) {
+      for (Path file : files.filter(Files::isRegularFile).toList()) {
+        output.putNextEntry(new JarEntry(classes.relativize(file).toString().replace('\\', '/')));
+        Files.copy(file, output);
+        output.closeEntry();
+      }
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+
+    return jar;
+  }
+
+  /**
+   * A classes folder (as {@code target/classes}) with the compiled classes and the resources.
+   */
+  public static Path classesFolder(Path folder, Map<String, String> javaSources, Map<String, String> resources) {
+    try {
+      Files.createDirectories(folder);
+      compile(folder, javaSources);
+
+      for (Map.Entry<String, String> resource : resources.entrySet()) {
+        Path file = folder.resolve(resource.getKey());
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, resource.getValue(), UTF_8);
+      }
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+
+    return folder;
+  }
+
+  private static void compile(Path output, Map<String, String> javaSources) throws IOException {
+    if (javaSources.isEmpty()) {
+      return;
+    }
+
+    Path sourcesFolder = Files.createTempDirectory("seed4j-source-jar-");
+    List<String> arguments = new ArrayList<>(List.of("-d", output.toString(), "-classpath", classpath(), "-proc:none"));
+    for (Map.Entry<String, String> source : javaSources.entrySet()) {
+      Path file = sourcesFolder.resolve(source.getKey().replace('.', '/') + ".java");
+      Files.createDirectories(file.getParent());
+      Files.writeString(file, source.getValue(), UTF_8);
+      arguments.add(file.toString());
+    }
+
+    JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+    OutputStream errors = new java.io.ByteArrayOutputStream();
+    int result = compiler.run(null, null, errors, arguments.toArray(String[]::new));
+    if (result != 0) {
+      throw new IllegalStateException("Can't compile the test sources: " + errors);
+    }
+  }
+
+  // not java.class.path: under Surefire, it can be a jar whose manifest lists the real classpath
+  private static String classpath() {
+    return Stream.of(Seed4JModule.class, Nullable.class, StringUtils.class)
+      .map(SourceJars::location)
+      .collect(Collectors.joining(java.io.File.pathSeparator));
+  }
+
+  private static String location(Class<?> type) {
+    try {
+      return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
+    } catch (URISyntaxException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+}

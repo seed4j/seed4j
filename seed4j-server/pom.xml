@@ -688,6 +688,18 @@
 
   <profiles>
     <profile>
+      <!-- merged with the native profile of spring-boot-starter-parent: a native image can't load the module sources at
+      runtime, it uses the modules of its classpath -->
+      <id>native</id>
+      <dependencies>
+        <dependency>
+          <groupId>com.seed4j</groupId>
+          <artifactId>seed4j-core-modules</artifactId>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+    <profile>
       <id>jacoco-check</id>
       <activation>
         <os>

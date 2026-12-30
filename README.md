@@ -143,6 +143,9 @@ To launch tests and integration tests:
 ## GraalVM Native Support
 
 This project has been configured to let you generate either a lightweight container or a native executable. It is also possible to run your tests in a native image.
+
+A native image can't load classes at runtime: it contains the modules of `seed4j-core-modules` and ignores the
+`seed4j.sources` property, so it can't use extensions. Use the JVM jar or Docker image to add extensions.
 Lightweight Container with Cloud Native Buildpacks
 
 If you're already familiar with Spring Boot container images support, this is the easiest way to get started.

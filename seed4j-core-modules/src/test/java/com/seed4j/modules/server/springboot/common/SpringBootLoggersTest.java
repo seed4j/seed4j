@@ -1,8 +1,8 @@
-package com.seed4j.modules.server.springboot.common.domain;
+package com.seed4j.modules.server.springboot.common;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springMainLogger;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springTestLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springMainLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.test.Seed4JModulesAssertions.logbackFile;
 import static com.seed4j.test.Seed4JModulesAssertions.testLogbackFile;
@@ -30,26 +30,6 @@ class SpringBootLoggersTest {
   @Test
   void shouldAddTestLoggerToTestLogbackFile() {
     Seed4JModule module = moduleBuilder(properties()).with(springTestLogger("org.hibernate", LogLevel.OFF)).build();
-
-    assertThatModuleWithFiles(module, testLogbackFile())
-      .hasFile("src/test/resources/logback.xml")
-      .containing("<logger name=\"org.hibernate\" level=\"OFF\" />");
-  }
-
-  @Test
-  @SuppressWarnings("removal")
-  void shouldAddMainLoggerWithDeprecatedBuilderMethod() {
-    Seed4JModule module = moduleBuilder(properties()).springMainLogger("org.hibernate", LogLevel.WARN).build();
-
-    assertThatModuleWithFiles(module, logbackFile())
-      .hasFile("src/main/resources/logback-spring.xml")
-      .containing("<logger name=\"org.hibernate\" level=\"WARN\" />");
-  }
-
-  @Test
-  @SuppressWarnings("removal")
-  void shouldAddTestLoggerWithDeprecatedBuilderMethod() {
-    Seed4JModule module = moduleBuilder(properties()).springTestLogger("org.hibernate", LogLevel.OFF).build();
 
     assertThatModuleWithFiles(module, testLogbackFile())
       .hasFile("src/test/resources/logback.xml")

@@ -12,7 +12,7 @@ import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
+import static com.seed4j.modules.server.micronaut.common.MicronautProperties.MICRONAUT_MAIN;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;

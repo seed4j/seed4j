@@ -14,10 +14,10 @@ import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestResources;
 import static com.seed4j.api.properties.SpringConfigurationFormat.PROPERTIES;
 import static com.seed4j.api.properties.SpringConfigurationFormat.YAML;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springMainLogger;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springTestLogger;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springMainLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;

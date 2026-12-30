@@ -5,7 +5,7 @@ import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springTestLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;

@@ -1,8 +1,8 @@
-package com.seed4j.modules.server.logback.domain;
+package com.seed4j.modules.server.logback;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.path;
-import static com.seed4j.modules.server.logback.domain.LogbackShortcuts.logbackLogger;
+import static com.seed4j.modules.server.logback.LogbackShortcuts.logbackLogger;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModule;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.test.Seed4JModulesAssertions.testLogbackFile;

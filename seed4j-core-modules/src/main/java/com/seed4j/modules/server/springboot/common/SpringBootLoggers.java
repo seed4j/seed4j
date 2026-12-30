@@ -1,7 +1,7 @@
-package com.seed4j.modules.server.springboot.common.domain;
+package com.seed4j.modules.server.springboot.common;
 
 import static com.seed4j.api.Seed4JModule.path;
-import static com.seed4j.modules.server.logback.domain.LogbackShortcuts.logbackLogger;
+import static com.seed4j.modules.server.logback.LogbackShortcuts.logbackLogger;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;

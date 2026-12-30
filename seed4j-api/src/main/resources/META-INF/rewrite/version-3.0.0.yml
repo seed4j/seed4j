@@ -11,6 +11,9 @@ recipeList:
       existingFullyQualifiedConstantName: com.seed4j.shared.error.domain.ErrorStatus.BAD_REQUEST
       fullyQualifiedConstantName: com.seed4j.api.error.ErrorCause.USER_INPUT
   - org.openrewrite.java.ChangeMethodName:
+      methodPattern: 'com.seed4j.module.domain.Seed4JModule$Seed4JModuleBuilder apply(java.util.function.Consumer)'
+      newMethodName: with
+  - org.openrewrite.java.ChangeMethodName:
       methodPattern: 'com.seed4j.shared.error.domain.GeneratorException internalServerError(..)'
       newMethodName: technical
       matchOverrides: true
@@ -419,9 +422,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.javaproperties.SpringFactoryType
       newFullyQualifiedTypeName: com.seed4j.api.javaproperties.SpringFactoryType
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: com.seed4j.module.domain.javaproperties.SpringProfile
-      newFullyQualifiedTypeName: com.seed4j.api.javaproperties.SpringProfile
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.landscape.Seed4JFeatureDependency
       newFullyQualifiedTypeName: com.seed4j.api.moduledependency.Seed4JFeatureDependency

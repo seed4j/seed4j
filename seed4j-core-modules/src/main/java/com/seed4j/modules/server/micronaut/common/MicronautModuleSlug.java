@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.micronaut.common.domain;
+package com.seed4j.modules.server.micronaut.common;
 
 import static com.seed4j.api.resource.Seed4JModuleRank.RANK_D;
 

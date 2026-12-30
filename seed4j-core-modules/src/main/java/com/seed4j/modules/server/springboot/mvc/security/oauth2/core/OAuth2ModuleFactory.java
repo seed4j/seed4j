@@ -13,9 +13,9 @@ import static com.seed4j.api.Seed4JModule.text;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
-import static com.seed4j.modules.server.springboot.mvc.security.common.domain.AuthenticationModuleFactory.authenticationModuleBuilder;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.mvc.security.common.AuthenticationModuleFactory.authenticationModuleBuilder;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImageVersion;

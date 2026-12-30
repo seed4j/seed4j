@@ -1,8 +1,8 @@
 package com.seed4j.modules.server.springboot.logging.logstash;
 
 import static com.seed4j.api.Seed4JModule.*;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springTestLogger;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;

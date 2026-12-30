@@ -12,8 +12,9 @@ import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.common.SpringBootTestExtensions.integrationTestExtension;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;
@@ -63,7 +64,7 @@ class KafkaModuleFactory {
         .add(SOURCE.template("KafkaConfiguration.java"), toSrcMainJava().append(packagePath + "/" + TECHNICAL_INFRASTRUCTURE_CONFIG_KAFKA + "/KafkaConfiguration.java"))
         .nullMarkedJavaPackage(toSrcMainJava().append(packagePath + TECHNICAL_INFRASTRUCTURE_CONFIG_KAFKA))
         .and()
-      .integrationTestExtension("KafkaTestContainerExtension")
+      .with(integrationTestExtension(properties, "KafkaTestContainerExtension"))
       .applicationProperties(SPRING_MAIN)
         .set(propertyKey("kafka.bootstrap-servers"), propertyValue("localhost:9092"))
         .set(propertyKey("kafka.consumer.'[key.deserializer]'"), propertyValue(STRING_DESERIALIZER))

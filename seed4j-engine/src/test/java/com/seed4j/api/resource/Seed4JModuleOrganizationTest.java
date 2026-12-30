@@ -11,15 +11,6 @@ import org.junit.jupiter.api.Test;
 class Seed4JModuleOrganizationTest {
 
   @Test
-  @SuppressWarnings("removal")
-  void shouldDependOnSpringBootWithDeprecatedOrganization() {
-    Seed4JModuleOrganization organization = Seed4JModuleOrganization.SPRINGBOOT_DEPENDENCY;
-
-    assertThat(organization.feature()).isEmpty();
-    assertThat(organization.dependencies()).containsExactly(new Seed4JModuleDependency(new Seed4JModuleSlug("spring-boot")));
-  }
-
-  @Test
   void shouldDependOnModuleBySlug() {
     Seed4JModuleOrganization organization = Seed4JModuleOrganization.builder().addDependency("spring-boot").build();
 

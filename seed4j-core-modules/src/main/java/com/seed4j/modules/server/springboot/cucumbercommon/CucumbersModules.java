@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.cucumbercommon.domain;
+package com.seed4j.modules.server.springboot.cucumbercommon;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import static com.seed4j.api.Seed4JModule.javaDependency;

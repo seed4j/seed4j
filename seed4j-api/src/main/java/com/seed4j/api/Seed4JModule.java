@@ -62,7 +62,6 @@ import com.seed4j.api.javaproperties.Seed4JModuleSpringFactories.Seed4JModuleSpr
 import com.seed4j.api.javaproperties.SpringFactories;
 import com.seed4j.api.javaproperties.SpringFactory;
 import com.seed4j.api.javaproperties.SpringFactoryType;
-import com.seed4j.api.javaproperties.SpringProfile;
 import com.seed4j.api.mavenplugin.MavenPlugin;
 import com.seed4j.api.mavenplugin.MavenPlugin.MavenPluginGroupIdBuilder;
 import com.seed4j.api.mavenplugin.MavenPluginExecution;
@@ -104,7 +103,6 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Pattern;
@@ -395,14 +393,6 @@ public final class Seed4JModule {
     return PropertyValue.of(values);
   }
 
-  /**
-   * @deprecated use {@link ApplicationPropertiesFile#profile(String)} instead
-   */
-  @Deprecated(since = "2.3.0", forRemoval = true)
-  public static SpringProfile springProfile(String profile) {
-    return new SpringProfile(profile);
-  }
-
   public static DockerComposeFile dockerComposeFile(String file) {
     return new DockerComposeFile(file);
   }
@@ -569,30 +559,6 @@ public final class Seed4JModule {
 
   public static final class Seed4JModuleBuilder {
 
-    private static final String PROFILE = "profile";
-
-    // Spring Boot locations, kept here only for the deprecated spring*Properties() methods: use SpringBootProperties instead
-    private static final String SPRING_MAIN_CONFIG_FOLDER = "src/main/resources/config/";
-    private static final String SPRING_MAIN_RESOURCES_FOLDER = "src/main/resources/";
-    private static final String SPRING_TEST_CONFIG_FOLDER = "src/test/resources/config/";
-    private static final String SPRING_TEST_RESOURCES_FOLDER = "src/test/resources/";
-    private static final ApplicationPropertiesFile SPRING_MAIN_PROPERTIES = ApplicationPropertiesFile.named("application").in(
-      SPRING_MAIN_CONFIG_FOLDER,
-      SPRING_MAIN_RESOURCES_FOLDER
-    );
-    private static final ApplicationPropertiesFile SPRING_MAIN_BOOTSTRAP_PROPERTIES = ApplicationPropertiesFile.named("bootstrap").in(
-      SPRING_MAIN_CONFIG_FOLDER,
-      SPRING_MAIN_RESOURCES_FOLDER
-    );
-    private static final ApplicationPropertiesFile SPRING_TEST_PROPERTIES = ApplicationPropertiesFile.named("application").in(
-      SPRING_TEST_CONFIG_FOLDER,
-      SPRING_TEST_RESOURCES_FOLDER
-    );
-    private static final ApplicationPropertiesFile SPRING_TEST_BOOTSTRAP_PROPERTIES = ApplicationPropertiesFile.named("bootstrap").in(
-      SPRING_TEST_CONFIG_FOLDER,
-      SPRING_TEST_RESOURCES_FOLDER
-    );
-
     private final Seed4JModuleProperties properties;
     private final Seed4JModuleContextBuilder context;
     private final Seed4JModuleFilesBuilder files = Seed4JModuleFiles.builder(this);
@@ -631,8 +597,9 @@ public final class Seed4JModule {
     }
 
     /**
-     * Add a reusable part of a module, typically a shortcut from a shared kernel, for example
-     * {@code .with(springTestLogger("org.hibernate", LogLevel.WARN))}.
+     * Add a reusable part of a module, typically a shortcut shared by several modules, for example
+     * {@code .with(MyShortcuts.hibernateLogger(LogLevel.WARN))} where {@code hibernateLogger} returns a
+     * {@code Consumer<Seed4JModuleBuilder>}.
      *
      * @param builderCustomizer
      *          customization of this module builder
@@ -643,14 +610,6 @@ public final class Seed4JModule {
       builderCustomizer.accept(this);
 
       return this;
-    }
-
-    /**
-     * @deprecated use {@link #with(Consumer)} instead
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleBuilder apply(Consumer<Seed4JModuleBuilder> builderCustomizer) {
-      return with(builderCustomizer);
     }
 
     public Seed4JModuleBuilder documentation(DocumentationTitle title, Seed4JSource source) {
@@ -691,32 +650,6 @@ public final class Seed4JModule {
 
     public Seed4JModuleMandatoryReplacementsFactoryBuilder mandatoryReplacements() {
       return mandatoryReplacements;
-    }
-
-    /**
-     * @deprecated use {@link #with(Consumer)} with {@code SpringBootLoggers.springTestLogger(name, level)}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleBuilder springTestLogger(String name, LogLevel level) {
-      with(Seed4JModuleShortcuts.springTestLogger(name, level));
-
-      return this;
-    }
-
-    /**
-     * @deprecated use {@link #with(Consumer)} with {@code SpringBootLoggers.springMainLogger(name, level)}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleBuilder springMainLogger(String name, LogLevel level) {
-      with(Seed4JModuleShortcuts.springMainLogger(name, level));
-
-      return this;
-    }
-
-    public Seed4JModuleBuilder integrationTestExtension(String extensionClass) {
-      with(Seed4JModuleShortcuts.integrationTestExtension(extensionClass));
-
-      return this;
     }
 
     public Seed4JModuleOptionalReplacementsFactoryBuilder optionalReplacements() {
@@ -789,86 +722,6 @@ public final class Seed4JModule {
       return applicationProperties.computeIfAbsent(file, key -> Seed4JModuleApplicationProperties.builder(this));
     }
 
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_MAIN}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springMainProperties() {
-      return applicationProperties(SPRING_MAIN_PROPERTIES);
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_LOCAL}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springLocalProperties() {
-      return applicationProperties(SPRING_MAIN_PROPERTIES.profile("local"));
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_MAIN_BOOTSTRAP}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springMainBootstrapProperties() {
-      return applicationProperties(SPRING_MAIN_BOOTSTRAP_PROPERTIES);
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with
-     *             {@code SpringBootProperties.SPRING_MAIN_BOOTSTRAP.profile(...)}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springMainBootstrapProperties(SpringProfile profile) {
-      Assert.notNull(PROFILE, profile);
-
-      return applicationProperties(withProfile(SPRING_MAIN_BOOTSTRAP_PROPERTIES, profile));
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_MAIN.profile(...)}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springMainProperties(SpringProfile profile) {
-      Assert.notNull(PROFILE, profile);
-
-      return applicationProperties(withProfile(SPRING_MAIN_PROPERTIES, profile));
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_TEST}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springTestProperties() {
-      return applicationProperties(SPRING_TEST_PROPERTIES.profile("test"));
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_TEST_BOOTSTRAP}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springTestBootstrapProperties() {
-      return applicationProperties(SPRING_TEST_BOOTSTRAP_PROPERTIES);
-    }
-
-    /**
-     * @deprecated use {@link #applicationProperties(ApplicationPropertiesFile)} with {@code SpringBootProperties.SPRING_TEST.profile(...)}
-     */
-    @Deprecated(since = "2.3.0", forRemoval = true)
-    public Seed4JModuleApplicationPropertiesBuilder springTestProperties(SpringProfile profile) {
-      Assert.notNull(PROFILE, profile);
-
-      return applicationProperties(withProfile(SPRING_TEST_PROPERTIES, profile));
-    }
-
-    @SuppressWarnings("removal")
-    private static ApplicationPropertiesFile withProfile(ApplicationPropertiesFile file, SpringProfile profile) {
-      if (profile.isDefault()) {
-        return file;
-      }
-
-      return file.profile(Objects.requireNonNull(profile.get()));
-    }
-
     public Seed4JModuleSpringFactoriesBuilder springTestFactories() {
       return springFactories.computeIfAbsent(SpringFactoryType.TEST_FACTORIES, key -> Seed4JModuleSpringFactories.builder(this));
     }
@@ -882,10 +735,6 @@ public final class Seed4JModule {
 
     public Seed4JModuleDockerComposeFileBuilder dockerComposeFile() {
       return dockerComposeFile;
-    }
-
-    String packagePath() {
-      return properties.basePackage().path();
     }
 
     /**

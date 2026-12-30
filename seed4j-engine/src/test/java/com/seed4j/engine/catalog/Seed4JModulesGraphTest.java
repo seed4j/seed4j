@@ -35,20 +35,9 @@ class Seed4JModulesGraphTest {
 
   @Test
   void shouldNotBuildGraphWithoutRootElement() {
-    assertThatThrownBy(() -> Seed4JModulesGraph.from(moduleResources(defaultModuleResourceBuilder().moduleDependency("unknown").build())))
+    assertThatThrownBy(() -> Seed4JModulesGraph.from(moduleResources(defaultModuleResourceBuilder().moduleDependency("slug").build())))
       .isExactlyInstanceOf(InvalidModulesGraphException.class)
       .hasMessageContaining("root element");
-  }
-
-  @Test
-  void shouldNotBuildGraphWithUnknownDependency() {
-    assertThatThrownBy(() ->
-      Seed4JModulesGraph.from(
-        moduleResources(defaultModuleResource(), defaultModuleResourceBuilder().slug("dummy").moduleDependency("unknown").build())
-      )
-    )
-      .isExactlyInstanceOf(InvalidModulesGraphException.class)
-      .hasMessageContaining("unknown dependency");
   }
 
   @Test

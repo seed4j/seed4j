@@ -80,6 +80,60 @@ class Seed4JModulesResourcesTest {
   }
 
   @Test
+  void shouldNotBuildWithDependencyOnUnknownModule() {
+    Map<Seed4JModuleSourceId, List<Seed4JModuleResource>> resourcesBySource = Map.of(
+      new Seed4JModuleSourceId("source-a"),
+      List.of(defaultModuleResourceBuilder().slug("a").moduleDependency("missing").build())
+    );
+
+    assertThatThrownBy(() -> new Seed4JModulesResources(resourcesBySource, emptyHiddenModules()))
+      .isExactlyInstanceOf(UnknownDependencyException.class)
+      .hasMessage("Module a of source source-a depends on missing, which no source provides");
+  }
+
+  @Test
+  void shouldNotBuildWithDependencyOnUnknownFeature() {
+    Map<Seed4JModuleSourceId, List<Seed4JModuleResource>> resourcesBySource = Map.of(
+      new Seed4JModuleSourceId("source-a"),
+      List.of(defaultModuleResourceBuilder().slug("a").featureDependency("missing-feature").build())
+    );
+
+    assertThatThrownBy(() -> new Seed4JModulesResources(resourcesBySource, emptyHiddenModules()))
+      .isExactlyInstanceOf(UnknownDependencyException.class)
+      .hasMessage("Module a of source source-a depends on missing-feature, which no source provides");
+  }
+
+  @Test
+  void shouldNotTakeModuleSlugForFeatureDependency() {
+    Seed4JModuleResource module = defaultModuleResourceBuilder().slug("shared-name").build();
+    Seed4JModuleResource dependent = defaultModuleResourceBuilder().slug("a").featureDependency("shared-name").build();
+
+    assertThatThrownBy(() -> new Seed4JModulesResources(List.of(module, dependent), emptyHiddenModules())).isExactlyInstanceOf(
+      UnknownDependencyException.class
+    );
+  }
+
+  @Test
+  void shouldBuildWithDependenciesOnOtherSource() {
+    Map<Seed4JModuleSourceId, List<Seed4JModuleResource>> resourcesBySource = new LinkedHashMap<>();
+    resourcesBySource.put(
+      new Seed4JModuleSourceId("source-a"),
+      List.of(
+        defaultModuleResourceBuilder().slug("init").build(),
+        defaultModuleResourceBuilder().slug("other").feature("my-feature").build()
+      )
+    );
+    resourcesBySource.put(
+      new Seed4JModuleSourceId("source-b"),
+      List.of(defaultModuleResourceBuilder().slug("b").moduleDependency("init").featureDependency("my-feature").build())
+    );
+
+    Seed4JModulesResources resources = new Seed4JModulesResources(resourcesBySource, emptyHiddenModules());
+
+    assertThat(resources.source(new Seed4JModuleSlug("b"))).isEqualTo(new Seed4JModuleSourceId("source-b"));
+  }
+
+  @Test
   void shouldHaveMeaningfulToString() {
     var resource = defaultModuleResourceBuilder().slug("dummy").build();
 

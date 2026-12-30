@@ -5,6 +5,7 @@ import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.moduledependency.Seed4JFeatureDependency;
+import com.seed4j.api.moduledependency.Seed4JLandscapeDependency;
 import com.seed4j.api.moduledependency.Seed4JModuleDependency;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.api.resource.Seed4JModuleResource;
@@ -47,6 +48,7 @@ public class Seed4JModulesResources {
     Assert.field("modulesResources", modulesResources).noNullElement();
 
     sources = Collections.unmodifiableMap(sourcesBySlug(resourcesBySource));
+    assertKnownDependencies(resourcesBySource, modulesResources);
 
     resources = Collections.unmodifiableMap(
       removeHiddenModules(modulesResources, hiddenModules).collect(
@@ -78,6 +80,38 @@ public class Seed4JModulesResources {
     Map<Seed4JModuleSlug, Seed4JModuleSourceId> sourcesBySlug = new LinkedHashMap<>();
     declarations.forEach((slug, declaringSources) -> sourcesBySlug.put(slug, declaringSources.getFirst()));
     return sourcesBySlug;
+  }
+
+  private static void assertKnownDependencies(
+    Map<Seed4JModuleSourceId, ? extends Collection<Seed4JModuleResource>> resourcesBySource,
+    Collection<Seed4JModuleResource> modulesResources
+  ) {
+    Set<Seed4JModuleSlug> modules = modulesResources.stream().map(Seed4JModuleResource::slug).collect(Collectors.toSet());
+    Set<Seed4JFeatureSlug> features = modulesResources
+      .stream()
+      .flatMap(resource -> resource.organization().feature().stream())
+      .collect(Collectors.toSet());
+
+    resourcesBySource.forEach((source, resources) ->
+      resources.forEach(resource ->
+        resource
+          .organization()
+          .dependencies()
+          .stream()
+          .filter(dependency -> isUnknown(dependency, modules, features))
+          .findFirst()
+          .ifPresent(dependency -> {
+            throw new UnknownDependencyException(resource.slug(), source, dependency.slug());
+          })
+      )
+    );
+  }
+
+  private static boolean isUnknown(Seed4JLandscapeDependency dependency, Set<Seed4JModuleSlug> modules, Set<Seed4JFeatureSlug> features) {
+    return switch (dependency) {
+      case Seed4JModuleDependency module -> !modules.contains(module.module());
+      case Seed4JFeatureDependency feature -> !features.contains(feature.feature());
+    };
   }
 
   private Stream<Seed4JModuleResource> removeHiddenModules(

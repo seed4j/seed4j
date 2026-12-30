@@ -23,6 +23,7 @@
     <night-config.version>3.9.0</night-config.version>
     <mustache.java.version>0.9.14</mustache.java.version>
     <equalsverifier.version>4.5.2</equalsverifier.version>
+    <mima.version>3.0.5</mima.version>
     <!-- covered by the aggregated report of seed4j-server, where all the tests run -->
     <sonar.coverage.jacoco.xmlReportPaths>${seed4j.coverage-report}</sonar.coverage.jacoco.xmlReportPaths>
   </properties>
@@ -57,6 +58,16 @@
       <groupId>com.google.errorprone</groupId>
       <artifactId>error_prone_annotations</artifactId>
       <version>${error-prone.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>eu.maveniverse.maven.mima</groupId>
+      <artifactId>context</artifactId>
+      <version>${mima.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>eu.maveniverse.maven.mima.runtime</groupId>
+      <artifactId>standalone-static</artifactId>
+      <version>${mima.version}</version>
     </dependency>
     <dependency>
       <groupId>org.eclipse.jgit</groupId>

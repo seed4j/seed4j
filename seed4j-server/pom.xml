@@ -24,7 +24,6 @@
     <npm.version>11.7.0</npm.version>
 
     <maven.version>3.6.3</maven.version>
-    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <start-class>com.seed4j.server.Seed4JApp</start-class>
 
     <springdoc-openapi.version>3.3.0</springdoc-openapi.version>

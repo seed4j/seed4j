@@ -415,6 +415,30 @@ To ensure consistency throughout the source code, keep these rules in mind as yo
 
 Please ensure to run `npm run prettier:format` on the project root before submitting a pull request.
 
+### Changing seed4j-api
+
+`seed4j-api` has its own [semantic version](https://semver.org/), which changes only when `seed4j-api` changes: the
+other artifacts share the version of the project. The engine will accept a module source compiled against a `seed4j-api`
+of the same major version and of a lower or equal minor version, so this version must say what changed.
+
+A pull request that changes `seed4j-api/src/main` (code or resources, such as the OpenRewrite recipes) sets the version
+of `seed4j-api` (`<version>` of `seed4j-api/pom.xml` and the `seed4j-api.version` property of the root `pom.xml`) to the
+next `-SNAPSHOT` version after the last published one (`seed4j-api.baseline-version`):
+
+- patch: a fix that does not change the API;
+- minor: an addition (class, method, constructor, field, enum constant);
+- major: a breaking change, with the OpenRewrite recipe migrating the extensions.
+
+A pull request that adds a dependency to `seed4j-api` sets a new version too: nothing checks it, and a dependency version
+changed in the root `pom.xml` does not publish a new `seed4j-api`.
+
+The CI checks the version: `bash tests-ci/check-seed4j-api-version.sh` fails when `seed4j-api/src/main` changed without
+a version after the last published one (or got a new version without changing), and japicmp, in the build, fails when
+the version is too low for the binary changes. japicmp does not see a new constructor, field or enum constant, nor a new
+class without methods (such as an exception with only constructors): use a minor version for them. japicmp downloads
+the last published `seed4j-api`: build with `-Djapicmp.skip` when offline. The release publishes `seed4j-api` only when
+its version is a `-SNAPSHOT` version.
+
 ## <a name="commit"></a> Git Commit Guidelines
 
 We have rules over how our git commit messages must be formatted. Please ensure to [squash](https://help.github.com/articles/about-git-rebase/#commands-available-while-rebasing) unnecessary commits so that your commit history is clean.

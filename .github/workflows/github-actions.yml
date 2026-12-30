@@ -133,6 +133,8 @@ jobs:
         run: npm ci
       - name: 'Lint: check'
         run: npm run lint:ci
+      - name: 'Check: seed4j-api version'
+        run: bash tests-ci/check-seed4j-api-version.sh
       - name: 'Start local Sonar'
         run: docker compose -f seed4j-server/src/main/docker/sonar.yml up -d
       - name: 'Test: run backend tests'

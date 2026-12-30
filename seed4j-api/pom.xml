@@ -13,12 +13,14 @@
   </parent>
 
   <artifactId>seed4j-api</artifactId>
+  <version>3.0.0-SNAPSHOT</version>
   <name>seed4j-api</name>
   <description>seed4j API: what a module is made of</description>
   <packaging>jar</packaging>
 
   <properties>
     <apache-commons-io.version>2.22.0</apache-commons-io.version>
+    <japicmp-maven-plugin.version>1.1.0</japicmp-maven-plugin.version>
     <!-- covered by the aggregated report of seed4j-server, where all the tests run -->
     <sonar.coverage.jacoco.xmlReportPaths>${seed4j.coverage-report}</sonar.coverage.jacoco.xmlReportPaths>
   </properties>
@@ -81,6 +83,66 @@
       <plugin>
         <groupId>org.gaul</groupId>
         <artifactId>modernizer-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>com.github.siom79.japicmp</groupId>
+        <artifactId>japicmp-maven-plugin</artifactId>
+        <version>${japicmp-maven-plugin.version}</version>
+        <configuration>
+          <oldVersion>
+            <dependency>
+              <groupId>com.seed4j</groupId>
+              <artifactId>seed4j-api</artifactId>
+              <version>${seed4j-api.baseline-version}</version>
+            </dependency>
+          </oldVersion>
+          <parameter>
+            <breakBuildBasedOnSemanticVersioning>true</breakBuildBasedOnSemanticVersioning>
+            <onlyModified>true</onlyModified>
+            <!-- a baseline that cannot be resolved must fail the build, not skip the check: -Djapicmp.skip to build offline -->
+            <ignoreMissingOldVersion>false</ignoreMissingOldVersion>
+            <!-- a new method is an addition, which needs a new minor version (japicmp sees a patch) -->
+            <overrideCompatibilityChangeParameters>
+              <overrideCompatibilityChangeParameter>
+                <compatibilityChange>METHOD_ADDED_TO_PUBLIC_CLASS</compatibilityChange>
+                <binaryCompatible>true</binaryCompatible>
+                <sourceCompatible>true</sourceCompatible>
+                <semanticVersionLevel>MINOR</semanticVersionLevel>
+              </overrideCompatibilityChangeParameter>
+            </overrideCompatibilityChangeParameters>
+          </parameter>
+        </configuration>
+        <executions>
+          <execution>
+            <id>check-binary-compatibility</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>cmp</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>seed4j-api-version</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireProperty>
+                  <property>seed4j-api.version</property>
+                  <regex>\Q${project.version}\E</regex>
+                  <regexMessage>seed4j-api.version of seed4j-parent must be the version of seed4j-api</regexMessage>
+                </requireProperty>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

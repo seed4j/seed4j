@@ -10,6 +10,7 @@ import com.seed4j.engine.source.fixture.Marker;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Collections;
@@ -168,8 +169,12 @@ class SourceClassLoaderTest {
     return new SourceClassLoader(jar.getFileName().toString(), List.of(jar), HOST);
   }
 
+  // without the JVM cache of jar files, which would keep the jar open
   private static String read(@Nullable URL resource) throws IOException {
-    try (InputStream input = Objects.requireNonNull(resource).openStream()) {
+    URLConnection connection = Objects.requireNonNull(resource).openConnection();
+    connection.setUseCaches(false);
+
+    try (InputStream input = connection.getInputStream()) {
       return new String(input.readAllBytes(), StandardCharsets.UTF_8);
     }
   }

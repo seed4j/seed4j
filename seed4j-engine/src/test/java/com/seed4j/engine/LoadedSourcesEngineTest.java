@@ -31,22 +31,38 @@ class LoadedSourcesEngineTest {
 
   @Test
   void shouldListModulesOfLoadedSources() {
+    try (
+      Seed4JEngine engine = Seed4JEngine.builder()
+        .sources(List.of(Seed4JDeclaredSource.path(templateModuleJar(), List.of())))
+        .build()
+    ) {
+      assertThat(engine.modules().stream())
+        .extracting(resource -> resource.slug().get())
+        .containsExactly("loaded-module");
+    }
+  }
+
+  @Test
+  void shouldReleaseSourcesOnClose() {
     Seed4JEngine engine = Seed4JEngine.builder()
       .sources(List.of(Seed4JDeclaredSource.path(templateModuleJar(), List.of())))
       .build();
+    ClassLoader loader = engine.modules().get(new Seed4JModuleSlug("loaded-module")).factory().getClass().getClassLoader();
 
-    assertThat(engine.modules().stream())
-      .extracting(resource -> resource.slug().get())
-      .containsExactly("loaded-module");
+    engine.close();
+
+    assertThatThrownBy(() -> loader.loadClass("com.example.loaded.NotYetLoaded")).isInstanceOf(ClassNotFoundException.class);
   }
 
   @Test
   void shouldApplyModuleWithTemplateOfItsSource(@TempDir Path project) throws IOException {
-    Seed4JEngine engine = Seed4JEngine.builder()
-      .sources(List.of(Seed4JDeclaredSource.path(templateModuleJar(), List.of())))
-      .build();
-
-    engine.apply(new Seed4JModuleToApply(new Seed4JModuleSlug("loaded-module"), properties(project)));
+    try (
+      Seed4JEngine engine = Seed4JEngine.builder()
+        .sources(List.of(Seed4JDeclaredSource.path(templateModuleJar(), List.of())))
+        .build()
+    ) {
+      engine.apply(new Seed4JModuleToApply(new Seed4JModuleSlug("loaded-module"), properties(project)));
+    }
 
     assertThat(Files.readString(project.resolve("LOADED.md"))).contains("Loaded from myapp");
   }
@@ -54,11 +70,13 @@ class LoadedSourcesEngineTest {
   @Test
   void shouldApplyModuleOfClassesFolderSource(@TempDir Path project) throws IOException {
     Path classes = SourceJars.classesFolder(folder.resolve("classes"), templateModuleSources(), templateModuleResources());
-    Seed4JEngine engine = Seed4JEngine.builder()
-      .sources(List.of(Seed4JDeclaredSource.path(classes, List.of())))
-      .build();
-
-    engine.apply(new Seed4JModuleToApply(new Seed4JModuleSlug("loaded-module"), properties(project)));
+    try (
+      Seed4JEngine engine = Seed4JEngine.builder()
+        .sources(List.of(Seed4JDeclaredSource.path(classes, List.of())))
+        .build()
+    ) {
+      engine.apply(new Seed4JModuleToApply(new Seed4JModuleSlug("loaded-module"), properties(project)));
+    }
 
     assertThat(Files.readString(project.resolve("LOADED.md"))).contains("Loaded from myapp");
   }
@@ -102,6 +120,8 @@ class LoadedSourcesEngineTest {
 
   private static Map<String, String> templateModuleSources() {
     return Map.of(
+      "com.example.loaded.NotYetLoaded",
+      "package com.example.loaded; public class NotYetLoaded {}",
       PROVIDER,
       """
       package com.example.loaded;

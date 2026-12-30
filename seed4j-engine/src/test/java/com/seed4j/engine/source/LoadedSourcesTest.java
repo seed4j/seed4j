@@ -18,10 +18,12 @@ import java.io.UncheckedIOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -34,6 +36,8 @@ class LoadedSourcesTest {
   @TempDir
   private Path folder;
 
+  private final List<Seed4JModuleSources> openedSources = new ArrayList<>();
+
   @Test
   void shouldDiscoverProvidersOfSourceJar() {
     Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
@@ -42,6 +46,27 @@ class LoadedSourcesTest {
 
     assertThat(contents).hasSize(1);
     assertThat(slugs(contents.getFirst())).containsExactly("loaded-module");
+  }
+
+  @Test
+  void shouldCloseClassLoadersOfSources() throws Exception {
+    Path jar = SourceJars.jar(
+      folder,
+      "closed.jar",
+      Map.of(
+        PROVIDER,
+        moduleProvider(PROVIDER, "loaded-module"),
+        "com.example.loaded.NotYetLoaded",
+        "package com.example.loaded; public class NotYetLoaded {}"
+      ),
+      Map.ofEntries(services(Seed4JModuleResourceProvider.class, PROVIDER))
+    );
+    Seed4JModuleSources sources = Seed4JModuleSources.loaded(List.of(Seed4JDeclaredSource.path(jar, List.of())), HOST);
+    ClassLoader loader = sources.all().getFirst().modules().getFirst().getClass().getClassLoader();
+
+    sources.close();
+
+    assertThatThrownBy(() -> loader.loadClass("com.example.loaded.NotYetLoaded")).isInstanceOf(ClassNotFoundException.class);
   }
 
   @Test
@@ -160,7 +185,7 @@ class LoadedSourcesTest {
 
     assertThatThrownBy(() -> load(Seed4JDeclaredSource.path(jar, List.of())))
       .isExactlyInstanceOf(EmptySourceException.class)
-      .hasMessageContaining(jar.toString())
+      .hasMessageContaining(realPath(jar).toString())
       .hasMessageContaining("declares no module nor dependencies versions");
   }
 
@@ -174,9 +199,8 @@ class LoadedSourcesTest {
     );
     Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
 
-    List<SourceContent> contents = Seed4JModuleSources.loaded(
-      List.of(Seed4JDeclaredSource.path(jar, List.of())),
-      new LocationlessClassLoader(hostClasses)
+    List<SourceContent> contents = opened(
+      Seed4JModuleSources.loaded(List.of(Seed4JDeclaredSource.path(jar, List.of())), new LocationlessClassLoader(hostClasses))
     ).all();
 
     assertThat(slugs(contents.getFirst())).containsExactly("loaded-module");
@@ -305,8 +329,19 @@ class LoadedSourcesTest {
     );
   }
 
-  private static List<SourceContent> load(Seed4JDeclaredSource... sources) {
-    return Seed4JModuleSources.loaded(List.of(sources), HOST).all();
+  private List<SourceContent> load(Seed4JDeclaredSource... sources) {
+    return opened(Seed4JModuleSources.loaded(List.of(sources), HOST)).all();
+  }
+
+  private Seed4JModuleSources opened(Seed4JModuleSources sources) {
+    openedSources.add(sources);
+
+    return sources;
+  }
+
+  @AfterEach
+  void closeSources() {
+    openedSources.forEach(Seed4JModuleSources::close);
   }
 
   private static List<String> slugs(SourceContent content) {

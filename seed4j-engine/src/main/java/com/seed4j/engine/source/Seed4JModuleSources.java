@@ -30,12 +30,18 @@ import java.util.stream.Stream;
 /**
  * The module sources, in discovery order, with the providers each one declares.
  */
-public final class Seed4JModuleSources {
+public final class Seed4JModuleSources implements AutoCloseable {
 
   private final List<SourceContent> sources;
+  private final List<SourceClassLoader> loaders;
 
   private Seed4JModuleSources(List<SourceContent> sources) {
+    this(sources, List.of());
+  }
+
+  private Seed4JModuleSources(List<SourceContent> sources, List<SourceClassLoader> loaders) {
     this.sources = List.copyOf(sources);
+    this.loaders = List.copyOf(loaders);
   }
 
   public static Seed4JModuleSources load(ClassLoader loader) {
@@ -68,24 +74,31 @@ public final class Seed4JModuleSources {
 
     Set<Path> locations = new HashSet<>();
     List<SourceContent> contents = new ArrayList<>();
-    for (Seed4JDeclaredSource source : sources) {
-      assertExists(source.location());
-      Path location = realPath(source.location());
-      if (!locations.add(location)) {
-        throw new DuplicatedSourceException(location);
-      }
+    List<SourceClassLoader> loaders = new ArrayList<>();
+    try {
+      for (Seed4JDeclaredSource source : sources) {
+        assertExists(source.location());
+        Path location = realPath(source.location());
+        if (!locations.add(location)) {
+          throw new DuplicatedSourceException(location);
+        }
 
-      contents.add(loaded(source, location, host));
+        contents.add(loaded(source, location, host, loaders));
+      }
+    } catch (RuntimeException e) {
+      close(loaders);
+      throw e;
     }
 
-    return new Seed4JModuleSources(contents);
+    return new Seed4JModuleSources(contents, loaders);
   }
 
-  private static SourceContent loaded(Seed4JDeclaredSource declared, Path location, ClassLoader host) {
+  private static SourceContent loaded(Seed4JDeclaredSource declared, Path location, ClassLoader host, List<SourceClassLoader> loaders) {
     declared.dependencies().forEach(Seed4JModuleSources::assertExists);
 
     List<Path> paths = Stream.concat(Stream.of(location), declared.dependencies().stream()).toList();
     SourceClassLoader loader = new SourceClassLoader(location.toString(), paths, host);
+    loaders.add(loader);
     List<Seed4JModuleResourceProvider> modules = ownProviders(Seed4JModuleResourceProvider.class, loader, location);
     List<Seed4JDependenciesVersionsProvider> versions = ownProviders(Seed4JDependenciesVersionsProvider.class, loader, location);
 
@@ -144,6 +157,27 @@ public final class Seed4JModuleSources {
       return path.toUri().toURL();
     } catch (MalformedURLException e) {
       throw GeneratorException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
+    }
+  }
+
+  /**
+   * Releases the jars and folders of the loaded sources: their classes can't be loaded anymore.
+   */
+  @Override
+  public void close() {
+    close(loaders);
+  }
+
+  private static void close(List<SourceClassLoader> loaders) {
+    loaders.forEach(Seed4JModuleSources::close);
+  }
+
+  @ExcludeFromGeneratedCodeCoverage(reason = "Closing a class loader only fails on an I/O error of the system")
+  private static void close(SourceClassLoader loader) {
+    try {
+      loader.close();
+    } catch (IOException e) {
+      throw GeneratorException.technicalError("Can't close module source " + loader.getName() + ": " + e.getMessage(), e);
     }
   }
 

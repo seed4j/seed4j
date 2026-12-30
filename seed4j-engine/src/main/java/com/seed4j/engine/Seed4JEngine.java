@@ -48,37 +48,54 @@ import tools.jackson.databind.ObjectMapper;
  * <p>
  * {@link #create()} gives an engine ready to use; {@link #builder()} replaces some of its parts. The module sources are
  * read when the engine is built: build it once and share it, an engine can be used by several threads at the same time.
+ * Close it when it is not used anymore, to release the files of the given module sources.
  * </p>
  */
-public final class Seed4JEngine {
+public final class Seed4JEngine implements AutoCloseable {
 
   private final Seed4JModuleEvents events;
   private final FileSystemSeed4JModulesRepository modules;
   private final Seed4JModulesApplyer applyer;
   private final Seed4JPresetRepository presets;
   private final ProjectHistories histories;
+  private final Seed4JModuleSources sources;
 
   private Seed4JEngine(Seed4JEngineBuilder builder) {
     ObjectMapper json = EngineJson.mapper();
     FileSystemProjectFiles projectFiles = new FileSystemProjectFiles();
-    EngineSources sources = EngineSources.of(builder.sources);
+    EngineSources engineSources = EngineSources.of(builder.sources);
     FileSystemProjectJavaBuildToolRepository javaBuildTools = new FileSystemProjectJavaBuildToolRepository();
 
+    sources = engineSources.sources();
     events = builder.events;
     histories = new ProjectHistories(new FileSystemProjectHistoryRepository(json));
-    modules = modules(sources, projectFiles, javaBuildTools, resources(sources, builder));
+    try {
+      modules = modules(engineSources, projectFiles, javaBuildTools, resources(engineSources, builder));
+    } catch (RuntimeException e) {
+      sources.close();
+      throw e;
+    }
     presets = Optional.ofNullable(builder.presets).orElseGet(() ->
       new FileSystemSeed4JPresetRepository(json, projectFiles, builder.presetFolder)
     );
 
     applyer = new Seed4JModulesApplyer(
       modules,
-      new SourcesJavaDependenciesVersionsRepository(sources.versions()),
+      new SourcesJavaDependenciesVersionsRepository(engineSources.versions()),
       new Seed4JJavaDependenciesRepository(List.of(new MavenProjectJavaDependenciesRepository())),
       javaBuildTools,
       new JGitGitRepository(),
       new FileSystemGeneratedProjectRepository()
     );
+  }
+
+  /**
+   * Releases the jars and folders of the module sources given to {@link Seed4JEngineBuilder#sources(List)}: the engine
+   * can't be used afterwards. Nothing to release for the sources of the classpath.
+   */
+  @Override
+  public void close() {
+    sources.close();
   }
 
   private static Seed4JModulesResources resources(EngineSources sources, Seed4JEngineBuilder builder) {

@@ -1,11 +1,11 @@
 package com.seed4j.engine.sourcesresolution;
 
 import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
-import java.util.Objects;
 import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,18 +30,27 @@ public record Seed4JApiVersion(int major, int minor) {
    * The version of the seed4j-api of the application running the engine.
    */
   public static Seed4JApiVersion host() {
-    return parse(hostVersion());
+    return read(Seed4JModule.class, HOST_VERSION_FILE);
+  }
+
+  static Seed4JApiVersion read(Class<?> anchor, String file) {
+    InputStream input = anchor.getResourceAsStream(file);
+    if (input == null) {
+      throw GeneratorException.technicalError("Can't find " + file + " in seed4j-api: the seed4j-api jar was repackaged without it");
+    }
+
+    return parse(version(input, file));
   }
 
   @ExcludeFromGeneratedCodeCoverage(reason = "Reading a resource of the seed4j-api jar only fails on an I/O error of the system")
-  private static String hostVersion() {
-    try (InputStream input = Objects.requireNonNull(Seed4JModule.class.getResourceAsStream(HOST_VERSION_FILE))) {
+  private static String version(InputStream input, String file) {
+    try (input) {
       Properties properties = new Properties();
       properties.load(input);
 
       return properties.getProperty("version", "");
     } catch (IOException e) {
-      throw new UncheckedIOException("Can't read " + HOST_VERSION_FILE + " of seed4j-api", e);
+      throw new UncheckedIOException("Can't read " + file + " of seed4j-api", e);
     }
   }
 

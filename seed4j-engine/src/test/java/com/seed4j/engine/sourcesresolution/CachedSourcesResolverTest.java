@@ -17,8 +17,11 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 @UnitTest
 class CachedSourcesResolverTest {
@@ -133,6 +136,44 @@ class CachedSourcesResolverTest {
     cached(options()).resolve(List.of(EXT));
 
     assertThat(resolver.calls).isEqualTo(2);
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = { "null", "{ \"format\" : 1 }", "{ \"format\" : 1, \"key\" : null, \"resolvedAt\" : null, \"sources\" : null }" })
+  void shouldResolveAgainWhenCacheContentIsIncomplete(String content) throws IOException {
+    Files.createDirectories(cacheFile().getParent());
+    Files.writeString(cacheFile(), content, UTF_8);
+
+    List<ResolvedSource> resolved = cached(options()).resolve(List.of(EXT));
+
+    assertThat(resolver.calls).isEqualTo(1);
+    assertThat(resolved).hasSize(1);
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = { "\"coordinate\" : \"com.example:ext:1.0.0\"|\"coordinate\" : \"not a coordinate\"", "\"3.1\"|\"latest\"" })
+  void shouldResolveAgainWhenCachedSourceIsInvalid(String replacement) throws IOException {
+    cached(options()).resolve(List.of(EXT));
+    String[] parts = replacement.split("\\|");
+    Files.writeString(cacheFile(), Files.readString(cacheFile()).replace(parts[0], parts[1]), UTF_8);
+
+    cached(options()).resolve(List.of(EXT));
+
+    assertThat(resolver.calls).isEqualTo(2);
+  }
+
+  @Test
+  void shouldNotLeaveTemporaryFileWhenCacheCannotBeMoved() throws IOException {
+    Files.createDirectories(cacheFile().resolve("not-empty"));
+
+    List<ResolvedSource> resolved = cached(options()).resolve(List.of(EXT));
+
+    assertThat(resolved).hasSize(1);
+    try (Stream<Path> files = Files.list(cacheFile().getParent())) {
+      assertThat(files)
+        .extracting(file -> file.getFileName().toString())
+        .containsExactly("sources-resolution.json");
+    }
   }
 
   @Test

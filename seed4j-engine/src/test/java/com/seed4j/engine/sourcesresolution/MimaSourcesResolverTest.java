@@ -8,6 +8,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.seed4j.UnitTest;
 import com.seed4j.engine.Seed4JDeclaredSource;
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
+import java.io.IOException;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -121,6 +124,22 @@ class MimaSourcesResolverTest {
     );
 
     assertThat(resolve(repository, EXT).getFirst().apiVersion()).isEqualTo(new Seed4JApiVersion(3, 4));
+  }
+
+  @Test
+  void shouldResolveWhenThreadContextClassLoaderDoesNotSeeMima() throws IOException {
+    TestRepository repository = TestRepository.in(folder);
+    Path ext = repository.installLibrary("com.example:ext:1.0.0", dependencies(dependency(API, "provided")));
+    Thread thread = Thread.currentThread();
+    ClassLoader original = thread.getContextClassLoader();
+
+    try (URLClassLoader bootstrapOnly = new URLClassLoader(new URL[0], null)) {
+      thread.setContextClassLoader(bootstrapOnly);
+
+      assertThat(resolve(repository, EXT).getFirst().jar()).isEqualTo(ext);
+    } finally {
+      thread.setContextClassLoader(original);
+    }
   }
 
   @Test

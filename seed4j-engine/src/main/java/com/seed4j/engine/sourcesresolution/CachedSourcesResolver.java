@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tools.jackson.core.JacksonException;
@@ -64,11 +65,29 @@ final class CachedSourcesResolver implements SourcesResolver {
 
   private Optional<List<ResolvedSource>> cached(CacheKey key, boolean expiring) {
     return read()
-      .filter(content -> content.format() == FORMAT && content.key().equals(key))
-      .filter(content -> !expiring || content.resolvedAt().plus(options.snapshotsRefresh()).isAfter(clock.instant()))
-      .map(CacheContent::sources)
-      .filter(sources -> sources.stream().allMatch(CachedSource::filesExist))
-      .map(sources -> sources.stream().map(CachedSource::toResolved).toList());
+      .filter(content -> content.format() == FORMAT && key.equals(content.key()))
+      .filter(content -> !expiring || isFresh(content))
+      .flatMap(CachedSourcesResolver::resolvedSources);
+  }
+
+  private boolean isFresh(CacheContent content) {
+    return Optional.ofNullable(content.resolvedAt())
+      .map(resolvedAt -> resolvedAt.plus(options.snapshotsRefresh()).isAfter(clock.instant()))
+      .orElse(false);
+  }
+
+  private static Optional<List<ResolvedSource>> resolvedSources(CacheContent content) {
+    return Optional.ofNullable(content.sources()).flatMap(sources -> {
+      try {
+        return Optional.of(sources)
+          .filter(cached -> cached.stream().allMatch(CachedSource::filesExist))
+          .map(cached -> cached.stream().map(CachedSource::toResolved).toList());
+      } catch (RuntimeException e) {
+        log.debug("Unusable module sources resolution cache: {}", e.getMessage());
+
+        return Optional.empty();
+      }
+    });
   }
 
   private Optional<CacheContent> read() {
@@ -78,7 +97,7 @@ final class CachedSourcesResolver implements SourcesResolver {
     }
 
     try {
-      return Optional.of(JSON.readValue(file.toFile(), CacheContent.class));
+      return Optional.ofNullable(JSON.readValue(file.toFile(), CacheContent.class));
     } catch (JacksonException e) {
       log.debug("Unreadable module sources resolution cache {}: {}", file, e.getMessage());
 
@@ -89,9 +108,13 @@ final class CachedSourcesResolver implements SourcesResolver {
   private void write(CacheContent content) {
     try {
       Files.createDirectories(options.cacheFolder());
-      Path temporary = Files.createTempFile(options.cacheFolder(), "resolution", ".tmp");
-      JSON.writerWithDefaultPrettyPrinter().writeValue(temporary.toFile(), content);
-      move(temporary, cacheFile());
+      Path temporary = Files.createTempFile(options.cacheFolder(), "sources-resolution", ".tmp");
+      try {
+        JSON.writerWithDefaultPrettyPrinter().writeValue(temporary.toFile(), content);
+        move(temporary, cacheFile());
+      } finally {
+        Files.deleteIfExists(temporary);
+      }
     } catch (IOException | JacksonException e) {
       log.warn("Can't write the module sources resolution cache in {}: {}", options.cacheFolder(), e.getMessage());
     }
@@ -110,7 +133,10 @@ final class CachedSourcesResolver implements SourcesResolver {
     return options.cacheFolder().resolve(CACHE_FILE);
   }
 
-  private record CacheContent(int format, CacheKey key, Instant resolvedAt, List<CachedSource> sources) {}
+  /**
+   * The content of the cache file: any field can be missing from a file written by hand.
+   */
+  private record CacheContent(int format, @Nullable CacheKey key, @Nullable Instant resolvedAt, @Nullable List<CachedSource> sources) {}
 
   private record CacheKey(String settings, String localRepository, boolean offline, List<String> coordinates) {
     private static CacheKey of(Seed4JSourcesResolution options, List<MavenSource> sources) {

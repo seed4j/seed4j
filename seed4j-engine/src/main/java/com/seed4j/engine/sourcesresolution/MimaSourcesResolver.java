@@ -4,7 +4,7 @@ import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 import com.seed4j.engine.Seed4JSourcesResolution;
 import eu.maveniverse.maven.mima.context.Context;
 import eu.maveniverse.maven.mima.context.ContextOverrides;
-import eu.maveniverse.maven.mima.context.Runtimes;
+import eu.maveniverse.maven.mima.runtime.standalonestatic.StandaloneStaticRuntime;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,7 +37,7 @@ final class MimaSourcesResolver implements SourcesResolver {
 
   @Override
   public List<ResolvedSource> resolve(List<MavenSource> sources) {
-    try (Context context = Runtimes.INSTANCE.getRuntime().create(overrides())) {
+    try (Context context = new StandaloneStaticRuntime().create(overrides())) {
       return sources
         .stream()
         .map(source -> resolve(context, source))

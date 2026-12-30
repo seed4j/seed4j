@@ -21,7 +21,17 @@ tag_exists() {
 }
 
 fetch_tag() {
-  git fetch -q --depth=1 "$remote" "refs/tags/$1:refs/tags/$1" 2> /dev/null
+  # --depth=1 would turn a full clone into a shallow one: only for the shallow clones of the CI
+  local depth=()
+  if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+    depth=(--depth=1)
+  fi
+  git fetch -q "${depth[@]}" "$remote" "refs/tags/$1:refs/tags/$1" 2> /dev/null
+}
+
+# true when the first version is strictly greater than the second one
+greater_than() {
+  [[ $1 != "$2" && $(printf '%s\n' "$1" "$2" | sort -V | tail -1) == "$1" ]]
 }
 
 baseline_tag=""
@@ -44,8 +54,8 @@ if git diff --quiet "$baseline_tag" -- seed4j-api/src/main; then
   fi
   echo "seed4j-api: unchanged since $baseline_tag, version $version"
 else
-  if [[ $version != *-SNAPSHOT ]]; then
-    echo "*** seed4j-api changed since $baseline: set its version to the next patch, minor or major -SNAPSHOT version (japicmp tells which one), see CONTRIBUTING.md" >&2
+  if [[ $version != *-SNAPSHOT ]] || ! greater_than "${version%-SNAPSHOT}" "$baseline"; then
+    echo "*** seed4j-api changed since $baseline: set its version to the next patch, minor or major -SNAPSHOT version after $baseline (japicmp tells which one), see CONTRIBUTING.md (it is $version)" >&2
     exit 1
   fi
   echo "seed4j-api: changed since $baseline_tag, version $version"

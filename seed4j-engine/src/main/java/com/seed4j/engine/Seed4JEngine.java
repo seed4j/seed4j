@@ -245,9 +245,9 @@ public final class Seed4JEngine {
     }
 
     /**
-     * The modules to provide and apply, instead of the modules of the classpath sources (the hidden modules are not used).
-     * They are read as modules of the first classpath source (the project under test): its files and the versions of its
-     * dependencies come first, then the ones of the other classpath sources.
+     * The modules to provide and apply, instead of the modules of the sources (the hidden modules are not used). They are
+     * read as modules of the first source (the first given to {@link #sources(List)}, else the first classpath source: the
+     * project under test): its files and the versions of its dependencies come first, then the ones of the other sources.
      */
     public Seed4JEngineBuilder modules(Collection<Seed4JModuleResource> modules) {
       Assert.notNull("modules", modules);

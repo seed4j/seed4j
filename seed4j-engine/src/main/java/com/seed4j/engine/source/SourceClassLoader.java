@@ -10,16 +10,24 @@ import java.nio.file.Path;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
  * The class loader of a loaded module source: looks in the jars and folders of the source first, except for the classes
- * shared with the host (the JDK, seed4j-api and the logging API), always taken from the host.
+ * shared with the host (the JDK, seed4j-api and the logging API), always taken from the host. The JDK classes are the
+ * ones of the packages of the boot modules, not only {@code java.*}: a source jar can hold a copy of {@code javax.xml}.
  */
 final class SourceClassLoader extends URLClassLoader {
 
   private static final List<String> SHARED_PREFIXES = List.of("java.", "com.seed4j.api.", "org.slf4j.");
+  private static final Set<String> JDK_PACKAGES = ModuleLayer.boot()
+    .modules()
+    .stream()
+    .flatMap(module -> module.getPackages().stream())
+    .collect(Collectors.toUnmodifiableSet());
 
   SourceClassLoader(String name, List<Path> paths, ClassLoader host) {
     super(name, urls(paths), host);
@@ -63,7 +71,16 @@ final class SourceClassLoader extends URLClassLoader {
   }
 
   private static boolean isShared(String className) {
-    return SHARED_PREFIXES.stream().anyMatch(className::startsWith);
+    return SHARED_PREFIXES.stream().anyMatch(className::startsWith) || JDK_PACKAGES.contains(packageName(className));
+  }
+
+  private static String packageName(String className) {
+    int lastDot = className.lastIndexOf('.');
+    if (lastDot == -1) {
+      return "";
+    }
+
+    return className.substring(0, lastDot);
   }
 
   @Override

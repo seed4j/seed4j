@@ -18,10 +18,13 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
@@ -63,25 +66,31 @@ public final class Seed4JModuleSources {
     Assert.notNull("sources", sources);
     Assert.notNull("host", host);
 
-    return new Seed4JModuleSources(
-      sources
-        .stream()
-        .map(source -> loaded(source, host))
-        .toList()
-    );
+    Set<Path> locations = new HashSet<>();
+    List<SourceContent> contents = new ArrayList<>();
+    for (Seed4JDeclaredSource source : sources) {
+      assertExists(source.location());
+      Path location = realPath(source.location());
+      if (!locations.add(location)) {
+        throw new DuplicatedSourceException(location);
+      }
+
+      contents.add(loaded(source, location, host));
+    }
+
+    return new Seed4JModuleSources(contents);
   }
 
-  private static SourceContent loaded(Seed4JDeclaredSource declared, ClassLoader host) {
-    List<Path> paths = Stream.concat(Stream.of(declared.location()), declared.dependencies().stream()).toList();
-    paths.forEach(Seed4JModuleSources::assertExists);
+  private static SourceContent loaded(Seed4JDeclaredSource declared, Path location, ClassLoader host) {
+    declared.dependencies().forEach(Seed4JModuleSources::assertExists);
 
-    Path location = realPath(declared.location());
-    SourceClassLoader loader = new SourceClassLoader(declared.location().toString(), paths, host);
+    List<Path> paths = Stream.concat(Stream.of(location), declared.dependencies().stream()).toList();
+    SourceClassLoader loader = new SourceClassLoader(location.toString(), paths, host);
     List<Seed4JModuleResourceProvider> modules = ownProviders(Seed4JModuleResourceProvider.class, loader, location);
     List<Seed4JDependenciesVersionsProvider> versions = ownProviders(Seed4JDependenciesVersionsProvider.class, loader, location);
 
     if (modules.isEmpty() && versions.isEmpty()) {
-      throw new EmptySourceException(declared.location());
+      throw new EmptySourceException(location);
     }
 
     return new SourceContent(Seed4JModuleSource.rooted(url(location)), modules, versions);
@@ -93,12 +102,17 @@ public final class Seed4JModuleSources {
     }
   }
 
-  private static <T> List<T> ownProviders(Class<T> service, ClassLoader loader, Path location) {
-    return ServiceLoader.load(service, loader)
-      .stream()
-      .filter(provider -> location.equals(codeLocation(provider.type())))
-      .map(ServiceLoader.Provider::get)
-      .toList();
+  // the providers of the host and of other loaders are rejected before reading their location, which may not be a file
+  private static <T> List<T> ownProviders(Class<T> service, SourceClassLoader loader, Path location) {
+    try {
+      return ServiceLoader.load(service, loader)
+        .stream()
+        .filter(provider -> provider.type().getClassLoader() == loader && location.equals(codeLocation(provider.type())))
+        .map(ServiceLoader.Provider::get)
+        .toList();
+    } catch (ServiceConfigurationError e) {
+      throw new UnreadableSourceException(location, e);
+    }
   }
 
   // compared as real paths: the URL of a code source and the declared path may encode spaces or accents differently

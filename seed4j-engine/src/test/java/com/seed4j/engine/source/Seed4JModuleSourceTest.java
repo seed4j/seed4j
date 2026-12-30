@@ -78,7 +78,7 @@ class Seed4JModuleSourceTest {
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jar.toUri().toURL());
 
     try {
-      assertThat(source.id().value()).startsWith("jar:file:").endsWith("sample.jar!/");
+      assertThat(source.id().value()).isEqualTo(jar.toString());
       assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
       assertThat(source.read("/generator/missing.txt")).isEmpty();
     } finally {
@@ -94,7 +94,7 @@ class Seed4JModuleSourceTest {
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jarUrl);
 
     try {
-      assertThat(source.id().value()).isEqualTo(jarUrl.toString());
+      assertThat(source.id().value()).isEqualTo(jar.toString());
       assertThat(source.read("/generator/a.txt")).isPresent();
     } finally {
       releaseCachedJar(jar);
@@ -124,7 +124,7 @@ class Seed4JModuleSourceTest {
   void shouldIdentifyJarSourceByJarRoot() {
     Seed4JModuleSource source = Seed4JModuleSource.of(Test.class);
 
-    assertThat(source.id().value()).startsWith("jar:file:").contains("junit-jupiter-api").endsWith("!/");
+    assertThat(source.id().value()).startsWith("/").contains("junit-jupiter-api").endsWith(".jar");
     assertThat(source).hasToString(source.id().value());
   }
 

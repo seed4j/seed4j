@@ -59,7 +59,8 @@ Seed4JEngine engine = Seed4JEngine.builder()
 Each source gets its own class loader, sharing only the JDK, seed4j-api and the SLF4J API with the engine: two sources
 can use different versions of a same library. A source only provides the modules and dependencies versions declared in
 its own jar or folder, not the ones of its dependencies. After its own source, a module reads the other sources in the
-given order. A path that does not exist, or a source declaring no module nor dependencies versions, stops the engine.
+given order. A path that does not exist, a source declared twice, a provider that can't be loaded, or a source
+declaring no module nor dependencies versions stops the engine.
 
 ## Apply modules
 

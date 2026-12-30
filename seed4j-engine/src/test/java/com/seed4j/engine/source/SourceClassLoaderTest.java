@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import javax.xml.parsers.DocumentBuilderFactory;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
@@ -80,6 +81,29 @@ class SourceClassLoaderTest {
 
     try (SourceClassLoader loader = loader(jar)) {
       assertThat(loader.loadClass(Seed4JModuleSlug.class.getName())).isSameAs(Seed4JModuleSlug.class);
+    }
+  }
+
+  @Test
+  void shouldShareJdkClassesOutsideJavaPackages() throws Exception {
+    String jdkClass = "javax/xml/parsers/DocumentBuilderFactory.class";
+    byte[] bytes;
+    try (InputStream input = Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(jdkClass))) {
+      bytes = input.readAllBytes();
+    }
+    Path jar = SourceJars.binaryJar(folder, "xml-apis.jar", Map.of(jdkClass, bytes));
+
+    try (SourceClassLoader loader = loader(jar)) {
+      assertThat(loader.loadClass(DocumentBuilderFactory.class.getName())).isSameAs(DocumentBuilderFactory.class);
+    }
+  }
+
+  @Test
+  void shouldLoadOwnClassesOfDefaultPackage() throws Exception {
+    Path jar = SourceJars.jar(folder, "default-package.jar", Map.of("Unnamed", "public class Unnamed {}"), Map.of());
+
+    try (SourceClassLoader loader = loader(jar)) {
+      assertThat(loader.loadClass("Unnamed").getClassLoader()).isSameAs(loader);
     }
   }
 

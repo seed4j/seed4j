@@ -13,7 +13,13 @@ import com.seed4j.api.resource.Seed4JModuleResourceProvider;
 import com.seed4j.api.resource.Seed4JModuleServices;
 import com.seed4j.engine.Seed4JDeclaredSource;
 import com.seed4j.engine.source.Seed4JModuleSources.SourceContent;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.URL;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -49,6 +55,7 @@ class LoadedSourcesTest {
     List<SourceContent> contents = load(Seed4JDeclaredSource.path(classes, List.of()));
 
     assertThat(slugs(contents.getFirst())).containsExactly("loaded-module");
+    assertThat(contents.getFirst().source().id().value()).isEqualTo(realPath(classes).toString());
   }
 
   @Test
@@ -155,6 +162,138 @@ class LoadedSourcesTest {
       .isExactlyInstanceOf(EmptySourceException.class)
       .hasMessageContaining(jar.toString())
       .hasMessageContaining("declares no module nor dependencies versions");
+  }
+
+  @Test
+  void shouldIgnoreHostProvidersWithoutFileLocation() {
+    String hostProvider = "com.example.host.HostModuleResource";
+    Path hostClasses = SourceJars.classesFolder(
+      folder.resolve("host-classes"),
+      Map.of(hostProvider, moduleProvider(hostProvider, "from-host")),
+      Map.ofEntries(services(Seed4JModuleResourceProvider.class, hostProvider))
+    );
+    Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
+
+    List<SourceContent> contents = Seed4JModuleSources.loaded(
+      List.of(Seed4JDeclaredSource.path(jar, List.of())),
+      new LocationlessClassLoader(hostClasses)
+    ).all();
+
+    assertThat(slugs(contents.getFirst())).containsExactly("loaded-module");
+  }
+
+  @Test
+  void shouldRejectSourceDeclaredTwice() {
+    Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
+    Path sameJar = folder.resolve(".").resolve("loaded.jar");
+
+    assertThatThrownBy(() -> load(Seed4JDeclaredSource.path(jar, List.of()), Seed4JDeclaredSource.path(sameJar, List.of())))
+      .isExactlyInstanceOf(DuplicatedSourceException.class)
+      .hasMessageContaining(realPath(jar).toString())
+      .hasMessageContaining("declared several times");
+  }
+
+  @Test
+  void shouldNameSourceOfUnknownProviderClass() {
+    Path jar = SourceJars.jar(
+      folder,
+      "unknown-provider.jar",
+      Map.of(),
+      Map.ofEntries(services(Seed4JModuleResourceProvider.class, "com.example.Missing"))
+    );
+
+    assertThatThrownBy(() -> load(Seed4JDeclaredSource.path(jar, List.of())))
+      .isExactlyInstanceOf(UnreadableSourceException.class)
+      .hasMessageContaining(realPath(jar).toString())
+      .hasMessageContaining("com.example.Missing");
+  }
+
+  @Test
+  void shouldNameSourceOfFailingProvider() {
+    String failing = "com.example.failing.FailingResource";
+    Path jar = SourceJars.jar(
+      folder,
+      "failing-provider.jar",
+      Map.of(
+        failing,
+        """
+        package com.example.failing;
+
+        import com.seed4j.api.resource.Seed4JModuleResource;
+        import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+        import com.seed4j.api.resource.Seed4JModuleServices;
+
+        public class FailingResource implements Seed4JModuleResourceProvider {
+
+          public FailingResource() {
+            throw new IllegalStateException("broken provider");
+          }
+
+          @Override
+          public Seed4JModuleResource get(Seed4JModuleServices services) {
+            throw new UnsupportedOperationException();
+          }
+        }
+        """
+      ),
+      Map.ofEntries(services(Seed4JModuleResourceProvider.class, failing))
+    );
+
+    assertThatThrownBy(() -> load(Seed4JDeclaredSource.path(jar, List.of())))
+      .isExactlyInstanceOf(UnreadableSourceException.class)
+      .hasMessageContaining(realPath(jar).toString())
+      .hasMessageContaining(failing);
+  }
+
+  @Test
+  void shouldNameSourceWithItsReadablePath() {
+    Path jar = moduleJar(folder.resolve("my sources é"), "loaded.jar", "loaded-module");
+
+    List<SourceContent> contents = load(Seed4JDeclaredSource.path(jar, List.of()));
+
+    assertThat(contents.getFirst().source().id().value()).isEqualTo(realPath(jar).toString());
+  }
+
+  private static Path realPath(Path path) {
+    try {
+      return path.toRealPath();
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  /**
+   * A host class loader defining its classes without file location, as the nested jars of an executable Spring Boot jar.
+   */
+  private static final class LocationlessClassLoader extends ClassLoader {
+
+    private final Path classes;
+
+    private LocationlessClassLoader(Path classes) {
+      super(HOST);
+      this.classes = classes;
+    }
+
+    @Override
+    protected Class<?> findClass(String name) throws ClassNotFoundException {
+      try {
+        byte[] bytes = Files.readAllBytes(classes.resolve(name.replace('.', '/') + ".class"));
+
+        return defineClass(name, bytes, 0, bytes.length);
+      } catch (IOException e) {
+        throw new ClassNotFoundException(name, e);
+      }
+    }
+
+    @Override
+    protected Enumeration<URL> findResources(String name) throws IOException {
+      Path resource = classes.resolve(name);
+      if (Files.notExists(resource)) {
+        return Collections.emptyEnumeration();
+      }
+
+      return Collections.enumeration(List.of(resource.toUri().toURL()));
+    }
   }
 
   private static Path moduleJar(Path folder, String name, String slug) {

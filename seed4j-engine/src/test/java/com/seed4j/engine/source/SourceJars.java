@@ -33,12 +33,32 @@ public final class SourceJars {
    * and the resources (path to content).
    */
   public static Path jar(Path folder, String jarName, Map<String, String> javaSources, Map<String, String> resources) {
-    Path classes = classesFolder(folder.resolve(jarName + "-classes"), javaSources, resources);
-    Path jar = folder.resolve(jarName);
+    return pack(classesFolder(folder.resolve(jarName + "-classes"), javaSources, resources), folder.resolve(jarName));
+  }
 
-    try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar)); Stream<Path> files = Files.walk(classes)) {
+  /**
+   * A jar named {@code jarName} in {@code folder} with the given files (path to content), as they are.
+   */
+  public static Path binaryJar(Path folder, String jarName, Map<String, byte[]> files) {
+    Path content = folder.resolve(jarName + "-content");
+
+    try {
+      for (Map.Entry<String, byte[]> file : files.entrySet()) {
+        Path target = content.resolve(file.getKey());
+        Files.createDirectories(target.getParent());
+        Files.write(target, file.getValue());
+      }
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+
+    return pack(content, folder.resolve(jarName));
+  }
+
+  private static Path pack(Path content, Path jar) {
+    try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar)); Stream<Path> files = Files.walk(content)) {
       for (Path file : files.filter(Files::isRegularFile).toList()) {
-        output.putNextEntry(new JarEntry(classes.relativize(file).toString().replace('\\', '/')));
+        output.putNextEntry(new JarEntry(content.relativize(file).toString().replace('\\', '/')));
         Files.copy(file, output);
         output.closeEntry();
       }

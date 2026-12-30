@@ -42,6 +42,25 @@ A module uses the versions and the templates of its own source first, then those
 use another version than seed4j-core-modules for its own modules, without changing the modules of seed4j-core-modules.
 A slug provided by two sources stops the engine.
 
+The sources can also be given instead of the classpath ones, each one with the jars or folders of its dependencies
+(without seed4j-api, which the engine provides):
+
+```java
+Seed4JEngine engine = Seed4JEngine.builder()
+  .sources(
+    List.of(
+      Seed4JDeclaredSource.path(Path.of("seed4j-core-modules.jar"), List.of()),
+      Seed4JDeclaredSource.path(Path.of("my-extension.jar"), List.of(Path.of("my-library.jar")))
+    )
+  )
+  .build();
+```
+
+Each source gets its own class loader, sharing only the JDK, seed4j-api and the SLF4J API with the engine: two sources
+can use different versions of a same library. A source only provides the modules and dependencies versions declared in
+its own jar or folder, not the ones of its dependencies. After its own source, a module reads the other sources in the
+given order. A path that does not exist, or a source declaring no module nor dependencies versions, stops the engine.
+
 ## Apply modules
 
 ```java

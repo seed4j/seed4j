@@ -131,11 +131,18 @@ public final class Seed4JModuleSource {
   public static Seed4JModuleSource rooted(URL root) {
     Assert.notNull("root", root);
 
+    return rooted(root, readableLocation(normalize(root)));
+  }
+
+  /**
+   * A source rooted at the given jar or folder, identified by the given name (a coordinate, for example).
+   */
+  public static Seed4JModuleSource rooted(URL root, String name) {
+    Assert.notNull("root", root);
+    Assert.notBlank("name", name);
+
     URI normalized = normalize(root);
-    String location = readableLocation(normalized);
-    return new Seed4JModuleSource(new Seed4JModuleSourceId(location), location, relativePath ->
-      openUncached(toUrl(normalized, relativePath))
-    );
+    return new Seed4JModuleSource(new Seed4JModuleSourceId(name), name, relativePath -> openUncached(toUrl(normalized, relativePath)));
   }
 
   // the JVM cache of jar files would keep the jar open (and locked on Windows) as long as the JVM runs

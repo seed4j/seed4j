@@ -96,6 +96,15 @@ class LoadedSourcesEngineTest {
   }
 
   @Test
+  void shouldNotBuildWithCoordinateSourceYet() {
+    Seed4JEngine.Seed4JEngineBuilder builder = Seed4JEngine.builder().sources(
+      List.of(Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0"))
+    );
+
+    assertThatThrownBy(builder::build).isInstanceOf(GeneratorException.class).hasMessageContaining("not supported yet");
+  }
+
+  @Test
   void shouldNotBuildWithoutSources() {
     Seed4JEngine.Seed4JEngineBuilder builder = Seed4JEngine.builder();
     List<Seed4JDeclaredSource> sources = List.of();

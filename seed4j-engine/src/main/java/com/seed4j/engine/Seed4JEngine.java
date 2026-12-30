@@ -2,8 +2,11 @@ package com.seed4j.engine;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.engine.Seed4JDeclaredSource.LocalSource;
+import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 import com.seed4j.engine.apply.FileSystemGeneratedProjectRepository;
 import com.seed4j.engine.apply.FileSystemGitIgnoreHandler;
 import com.seed4j.engine.apply.FileSystemProjectFiles;
@@ -30,6 +33,7 @@ import com.seed4j.engine.preset.FileSystemSeed4JPresetRepository;
 import com.seed4j.engine.preset.Presets;
 import com.seed4j.engine.preset.Seed4JPresetRepository;
 import com.seed4j.engine.shared.EngineJson;
+import com.seed4j.engine.source.LocatedSource;
 import com.seed4j.engine.source.Seed4JModuleSources;
 import com.seed4j.engine.source.Seed4JSourcesVersions;
 import com.seed4j.engine.source.SourcesJavaDependenciesVersionsRepository;
@@ -198,9 +202,22 @@ public final class Seed4JEngine implements AutoCloseable {
       Seed4JModuleSources sources =
         declared == null
           ? Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader())
-          : Seed4JModuleSources.loaded(declared, Seed4JModule.class.getClassLoader());
+          : Seed4JModuleSources.loaded(located(declared), Seed4JModule.class.getClassLoader());
 
       return new EngineSources(sources, new Seed4JSourcesVersions(sources));
+    }
+
+    private static List<LocatedSource> located(List<Seed4JDeclaredSource> declared) {
+      return declared.stream().map(EngineSources::located).toList();
+    }
+
+    private static LocatedSource located(Seed4JDeclaredSource declared) {
+      return switch (declared) {
+        case LocalSource local -> LocatedSource.local(local.location(), local.dependencies());
+        case MavenSource maven -> throw GeneratorException.technicalError(
+          "Module sources declared by coordinate are not supported yet: " + maven
+        );
+      };
     }
   }
 

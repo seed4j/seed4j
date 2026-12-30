@@ -13,6 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.resource.Seed4JDependenciesVersions;
+import com.seed4j.engine.Seed4JModuleApplied;
 import com.seed4j.engine.source.Seed4JModuleSource;
 import com.seed4j.engine.source.Seed4JModuleSources;
 import com.seed4j.engine.source.Seed4JModuleSources.SourceContent;
@@ -70,11 +71,12 @@ class SourcedModulesApplyingTest {
       )
     );
 
-    TestSeed4JModules.apply(module(extensionProject), sources, extensionSource.id());
+    Seed4JModuleApplied applied = TestSeed4JModules.apply(module(extensionProject), sources, extensionSource.id());
     TestSeed4JModules.apply(module(coreProject), sources, coreSource.id());
 
     assertThat(extensionProject.resolve("file.txt")).hasContent("extension content");
     assertThat(Files.readString(extensionProject.resolve("pom.xml"))).contains("<spring-boot.version>4.1.0</spring-boot.version>");
+    assertThat(applied.source()).isEqualTo(extensionSource.id());
     assertThat(coreProject.resolve("file.txt")).hasContent("core content");
     assertThat(Files.readString(coreProject.resolve("pom.xml"))).contains("<spring-boot.version>4.0.0</spring-boot.version>");
   }

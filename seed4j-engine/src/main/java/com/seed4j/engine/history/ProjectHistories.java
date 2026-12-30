@@ -28,6 +28,7 @@ public class ProjectHistories implements AppliedModulesHistory {
     return ProjectAction.builder()
       .module(moduleApplied.slug())
       .date(moduleApplied.time())
+      .source(moduleApplied.source())
       .parameters(moduleApplied.properties().getParameters());
   }
 

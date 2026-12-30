@@ -2,6 +2,7 @@ package com.seed4j.engine.history;
 
 import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.error.Assert;
+import com.seed4j.engine.source.Seed4JModuleSourceId;
 import java.time.Instant;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
@@ -10,15 +11,18 @@ public final class ProjectAction {
 
   private final Seed4JModuleSlug module;
   private final Instant date;
+  private final Seed4JModuleSourceId source;
   private final ModuleParameters parameters;
 
   private ProjectAction(ProjectActionBuilder builder) {
     Assert.notNull("module", builder.module);
     Assert.notNull("date", builder.date);
+    Assert.notNull("source", builder.source);
     Assert.notNull("parameters", builder.parameters);
 
     module = builder.module;
     date = builder.date;
+    source = builder.source;
     parameters = builder.parameters;
   }
 
@@ -34,16 +38,25 @@ public final class ProjectAction {
     return date;
   }
 
+  /**
+   * The source that provided the module: its coordinate (groupId:artifactId:version) or its path,
+   * {@link Seed4JModuleSourceId#UNKNOWN} for an action recorded before the sources were recorded.
+   */
+  public Seed4JModuleSourceId source() {
+    return source;
+  }
+
   public ModuleParameters parameters() {
     return parameters;
   }
 
   private static final class ProjectActionBuilder
-    implements ProjectActionModuleBuilder, ProjectActionDateBuilder, ProjectActionParametersBuilder
+    implements ProjectActionModuleBuilder, ProjectActionDateBuilder, ProjectActionSourceBuilder, ProjectActionParametersBuilder
   {
 
     private @Nullable Seed4JModuleSlug module;
     private @Nullable Instant date;
+    private @Nullable Seed4JModuleSourceId source;
     private @Nullable ModuleParameters parameters;
 
     @Override
@@ -54,8 +67,15 @@ public final class ProjectAction {
     }
 
     @Override
-    public ProjectActionParametersBuilder date(Instant date) {
+    public ProjectActionSourceBuilder date(Instant date) {
       this.date = date;
+
+      return this;
+    }
+
+    @Override
+    public ProjectActionParametersBuilder source(Seed4JModuleSourceId source) {
+      this.source = source;
 
       return this;
     }
@@ -77,7 +97,11 @@ public final class ProjectAction {
   }
 
   public interface ProjectActionDateBuilder {
-    ProjectActionParametersBuilder date(Instant date);
+    ProjectActionSourceBuilder date(Instant date);
+  }
+
+  public interface ProjectActionSourceBuilder {
+    ProjectActionParametersBuilder source(Seed4JModuleSourceId source);
   }
 
   public interface ProjectActionParametersBuilder {

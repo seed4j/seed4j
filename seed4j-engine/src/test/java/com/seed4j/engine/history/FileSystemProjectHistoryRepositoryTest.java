@@ -14,11 +14,15 @@ import static org.mockito.Mockito.when;
 import com.seed4j.JsonHelper;
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
+import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.error.GeneratorException;
 import com.seed4j.api.properties.Seed4JProjectFolder;
+import com.seed4j.engine.source.Seed4JModuleSourceId;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.util.Map;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -73,6 +77,24 @@ class FileSystemProjectHistoryRepositoryTest {
     }
 
     @Test
+    void shouldWriteActionSource() throws IOException {
+      Seed4JProjectFolder path = folder().build();
+
+      histories.save(
+        path,
+        ProjectAction.builder()
+          .module("test-module")
+          .date(Instant.parse("2021-12-03T10:15:30Z"))
+          .source(new Seed4JModuleSourceId("com.example:ext:1.0.0"))
+          .parameters(Map.of())
+      );
+
+      try (Stream<Path> files = Files.list(Path.of(path.get(), ".seed4j/modules"))) {
+        assertThat(Files.readString(files.findFirst().orElseThrow())).contains("\"source\" : \"com.example:ext:1.0.0\"");
+      }
+    }
+
+    @Test
     void shouldSaveHistoryInSeed4JFolderOfAProjectWithLegacyJHipsterHistory() throws IOException {
       Seed4JProjectFolder path = folder().add("src/test/resources/projects/history/history.json", ".jhipster/modules/history.json").build();
 
@@ -107,6 +129,23 @@ class FileSystemProjectHistoryRepositoryTest {
       ProjectHistory history = histories.get(path);
 
       assertThat(history.actions()).isEmpty();
+    }
+
+    @Test
+    void shouldReadActionWithoutSourceAsUnknown() {
+      Seed4JProjectFolder path = folder()
+        .add("src/test/resources/engine-history/20261228103615926-init.json", ".seed4j/modules/20261228103615926-init.json")
+        .build();
+
+      ProjectHistory history = histories.get(path);
+
+      assertThat(history.actions())
+        .singleElement()
+        .satisfies(action -> {
+          assertThat(action.source()).isEqualTo(Seed4JModuleSourceId.UNKNOWN);
+          assertThat(action.module()).isEqualTo(new Seed4JModuleSlug("init"));
+          assertThat(action.parameters().get()).containsEntry("projectName", "Growth Project");
+        });
     }
 
     @Test

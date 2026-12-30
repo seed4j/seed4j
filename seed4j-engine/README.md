@@ -110,7 +110,9 @@ engine.apply(new Seed4JModulesToApply(List.of(new Seed4JModuleSlug("init"), new 
 
 It also gives the available modules (`modules()`), the graph of their dependencies (`graph()`, in the order they apply) and the presets (`presets()`).
 
-The modules applied to a project are recorded in its `.seed4j/modules` folder: `history(projectFolder)` reads them back.
+The modules applied to a project are recorded in its `.seed4j/modules` folder: `history(projectFolder)` reads them back. Each
+recorded action keeps the source that provided the module (`ProjectAction.source()`): its coordinate
+(`groupId:artifactId:version`) or its path; the actions recorded before give `Seed4JModuleSourceId.UNKNOWN`.
 
 ## Configuration
 

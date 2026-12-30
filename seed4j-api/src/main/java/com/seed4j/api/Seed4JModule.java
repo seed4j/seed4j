@@ -651,12 +651,6 @@ public final class Seed4JModule {
       return mandatoryReplacements;
     }
 
-    public Seed4JModuleBuilder integrationTestExtension(String extensionClass) {
-      with(Seed4JModuleShortcuts.integrationTestExtension(extensionClass));
-
-      return this;
-    }
-
     public Seed4JModuleOptionalReplacementsFactoryBuilder optionalReplacements() {
       return optionalReplacements;
     }
@@ -740,10 +734,6 @@ public final class Seed4JModule {
 
     public Seed4JModuleDockerComposeFileBuilder dockerComposeFile() {
       return dockerComposeFile;
-    }
-
-    String packagePath() {
-      return properties.basePackage().path();
     }
 
     /**

@@ -53,20 +53,6 @@ final class Seed4JModuleShortcuts {
     return builder -> builder.optionalReplacements().in(README).add(SEED4J_PREREQUISITES, prerequisites);
   }
 
-  static Consumer<Seed4JModuleBuilder> integrationTestExtension(String extensionClass) {
-    Assert.notBlank("extensionClass", extensionClass);
-
-    return builder ->
-      builder
-        .mandatoryReplacements()
-        .in(path("src/test/java").append(builder.packagePath()).append("IntegrationTest.java"))
-        .add(
-          lineBeforeText("import org.springframework.boot.test.context.SpringBootTest;"),
-          "import org.junit.jupiter.api.extension.ExtendWith;"
-        )
-        .add(lineBeforeText("public @interface"), "@ExtendWith(" + extensionClass + ".class)");
-  }
-
   static Consumer<Seed4JModuleBuilder> preCommitActions(StagedFilesFilter stagedFilesFilter, PreCommitCommands preCommitCommands) {
     Assert.notNull("stagedFilesFilter", stagedFilesFilter);
     Assert.notNull("preCommitCommands", preCommitCommands);

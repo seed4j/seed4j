@@ -12,6 +12,7 @@ import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
 import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.common.domain.SpringBootTestExtensions.integrationTestExtension;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;
@@ -72,7 +73,7 @@ class PulsarModuleFactory {
         .set(propertyKey("pulsar.consumer.topic-names[0]"), propertyValue("test-topic"))
         .set(propertyKey("pulsar.consumer.subscription-name"), propertyValue("test-subscription"))
         .and()
-      .integrationTestExtension("PulsarTestContainerExtension")
+      .with(integrationTestExtension(properties, "PulsarTestContainerExtension"))
       .build();
     // @formatter:on
   }

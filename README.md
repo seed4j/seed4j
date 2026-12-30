@@ -97,7 +97,8 @@ Run it before upgrading the Seed4J version of your extension, then fix by hand w
   - `springMainProperties()`: `applicationProperties(ApplicationPropertiesFile.named("application").in("src/main/resources/config/", "src/main/resources/"))`, add `.profile("local")` to this file for `springLocalProperties()` and `.profile("my-profile")` for `springMainProperties(springProfile("my-profile"))`. `springMainBootstrapProperties(...)`: the same with `named("bootstrap")`;
   - `springTestProperties()`: `applicationProperties(ApplicationPropertiesFile.named("application").in("src/test/resources/config/", "src/test/resources/").profile("test"))`, `.profile("my-profile")` instead of `.profile("test")` for `springTestProperties(springProfile("my-profile"))`. `springTestBootstrapProperties()`: `named("bootstrap")` in the same folders, without profile;
   - `springMainLogger(name, level)` and `springTestLogger(name, level)`: `optionalReplacements().in(path("src/main/resources/logback-spring.xml"))` (`src/test/resources/logback.xml` for the test logger) `.add(lineBeforeText("<!-- seed4j-needle-logback-add-log -->"), "  <logger name=\"my.logger\" level=\"WARN\" />")`;
-  - `Seed4JModuleOrganization.SPRINGBOOT_DEPENDENCY`: `Seed4JModuleOrganization.builder().addDependency("spring-boot").build()`.
+  - `Seed4JModuleOrganization.SPRINGBOOT_DEPENDENCY`: `Seed4JModuleOrganization.builder().addDependency("spring-boot").build()`;
+- `integrationTestExtension(extensionClass)` of the module builder, specific to Spring Boot, is removed: add the two mandatory replacements in the `IntegrationTest.java` of the project yourself, `import org.junit.jupiter.api.extension.ExtendWith;` before `import org.springframework.boot.test.context.SpringBootTest;` and `@ExtendWith(MyExtension.class)` before `public @interface`.
 
 ## Prerequisites
 

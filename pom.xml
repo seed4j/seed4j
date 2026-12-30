@@ -75,6 +75,7 @@
     <approvaltests.version>32.2.0</approvaltests.version>
     <equalsverifier.version>4.5.2</equalsverifier.version>
     <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <archunit.version>1.5.1</archunit.version>
     <cucumber.version>8.1.0</cucumber.version>
     <rewrite.version>8.90.4</rewrite.version>

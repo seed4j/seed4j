@@ -674,7 +674,7 @@ jobs:
   #--------------------------------------------------
   status-checks:
     name: status-checks
-    needs: [tests-linux, generation]
+    needs: [tests-linux, tests-windows, generation]
     permissions:
       contents: none
     if: always()
@@ -685,7 +685,7 @@ jobs:
         run: |
           echo 'Configuration for Status checks that are required'
           echo '${{ toJSON(needs) }}'
-          if [[ (('skipped' == '${{ needs.tests-linux.result }}') || ('success' == '${{ needs.tests-linux.result }}')) && (('skipped' == '${{ needs.generation.result }}') || ('success' == '${{ needs.generation.result }}')) ]]; then
+          if [[ (('skipped' == '${{ needs.tests-linux.result }}') || ('success' == '${{ needs.tests-linux.result }}')) && (('skipped' == '${{ needs.tests-windows.result }}') || ('success' == '${{ needs.tests-windows.result }}')) && (('skipped' == '${{ needs.generation.result }}') || ('success' == '${{ needs.generation.result }}')) ]]; then
             exit 0
           fi
           exit 1

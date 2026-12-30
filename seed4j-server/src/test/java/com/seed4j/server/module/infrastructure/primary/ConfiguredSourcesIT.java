@@ -9,16 +9,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.engine.Seed4JEngine;
 import com.seed4j.engine.source.Seed4JModuleSourceId;
-import com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug;
+import com.seed4j.server.CoreModulesSource;
 import com.seed4j.server.IntegrationTest;
 import com.seed4j.server.Seed4JApp;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.net.URISyntaxException;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
-import org.apache.commons.lang3.StringUtils;
-import org.jspecify.annotations.NullMarked;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,9 +46,9 @@ class ConfiguredSourcesIT {
   @DynamicPropertySource
   static void sources(DynamicPropertyRegistry registry) {
     registry.add("seed4j.sources-from-classpath", () -> "false");
-    registry.add("seed4j.sources[0].path", () -> codeSource(Seed4JCoreModuleSlug.class));
-    registry.add("seed4j.sources[0].dependencies[0]", () -> codeSource(StringUtils.class));
-    registry.add("seed4j.sources[0].dependencies[1]", () -> codeSource(NullMarked.class));
+    registry.add("seed4j.sources[0].path", () -> CoreModulesSource.path().toString());
+    registry.add("seed4j.sources[0].dependencies[0]", () -> CoreModulesSource.dependencies().get(0).toString());
+    registry.add("seed4j.sources[0].dependencies[1]", () -> CoreModulesSource.dependencies().get(1).toString());
     registry.add("seed4j.sources-resolution.cache-folder", () -> cache.toString());
   }
 
@@ -62,7 +59,7 @@ class ConfiguredSourcesIT {
       .andExpect(status().isOk())
       .andExpect(content().string(containsString("\"slug\":\"init\"")));
 
-    assertThat(engine.modules().source(INIT)).isEqualTo(new Seed4JModuleSourceId(realPath(codeSource(Seed4JCoreModuleSlug.class))));
+    assertThat(engine.modules().source(INIT)).isEqualTo(new Seed4JModuleSourceId(realPath(CoreModulesSource.path())));
     assertThat(engine.modules().get(INIT).factory().getClass().getClassLoader()).isNotSameAs(ConfiguredSourcesIT.class.getClassLoader());
   }
 
@@ -72,9 +69,9 @@ class ConfiguredSourcesIT {
       .web(WebApplicationType.NONE)
       .properties(
         "seed4j.sources-from-classpath=false",
-        "seed4j.sources[0].path=" + codeSource(Seed4JCoreModuleSlug.class),
-        "seed4j.sources[0].dependencies[0]=" + codeSource(StringUtils.class),
-        "seed4j.sources[0].dependencies[1]=" + codeSource(NullMarked.class)
+        "seed4j.sources[0].path=" + CoreModulesSource.path(),
+        "seed4j.sources[0].dependencies[0]=" + CoreModulesSource.dependencies().get(0),
+        "seed4j.sources[0].dependencies[1]=" + CoreModulesSource.dependencies().get(1)
       )
       .run();
     URLClassLoader loader = (URLClassLoader) context.getBean(Seed4JEngine.class).modules().get(INIT).factory().getClass().getClassLoader();
@@ -85,17 +82,9 @@ class ConfiguredSourcesIT {
     assertThat(loader.findResource(PROVIDERS)).isNull();
   }
 
-  private static String codeSource(Class<?> type) {
+  private static String realPath(Path path) {
     try {
-      return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
-    } catch (URISyntaxException e) {
-      throw new IllegalStateException(e);
-    }
-  }
-
-  private static String realPath(String path) {
-    try {
-      return Path.of(path).toRealPath().toString();
+      return path.toRealPath().toString();
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }

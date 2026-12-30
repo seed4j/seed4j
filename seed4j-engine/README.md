@@ -77,9 +77,9 @@ Seed4JEngine engine = Seed4JEngine.builder()
   .build();
 ```
 
-By default, the resolution uses the Maven settings and local repository of the user (`~/.m2/settings.xml`,
-`~/.m2/repository`), online: the repositories, mirrors, proxies and credentials of the settings apply. Change them with
-`sourcesResolution(...)`:
+By default, the resolution uses the Maven settings of the user (`~/.m2/settings.xml`) and the local repository they
+declare (`~/.m2/repository` if none), online: the repositories, mirrors, proxies and credentials of the settings apply.
+Change them with `sourcesResolution(...)`:
 
 ```java
 Seed4JEngine engine = Seed4JEngine.builder()

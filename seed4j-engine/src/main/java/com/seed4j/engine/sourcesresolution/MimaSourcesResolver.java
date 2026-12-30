@@ -46,12 +46,17 @@ final class MimaSourcesResolver implements SourcesResolver {
   }
 
   private ContextOverrides overrides() {
-    return ContextOverrides.create()
+    ContextOverrides.Builder overrides = ContextOverrides.create()
       .withUserSettings(true)
       .withUserSettingsXmlOverride(options.settings())
-      .withLocalRepositoryOverride(options.localRepository())
-      .offline(options.offline())
-      .build();
+      .offline(options.offline());
+
+    Path localRepository = options.localRepository();
+    if (localRepository != null) {
+      overrides.withLocalRepositoryOverride(localRepository);
+    }
+
+    return overrides.build();
   }
 
   private ResolvedSource resolve(Context context, MavenSource source) {

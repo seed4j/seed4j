@@ -116,7 +116,7 @@ final class CachedSourcesResolver implements SourcesResolver {
     private static CacheKey of(Seed4JSourcesResolution options, List<MavenSource> sources) {
       return new CacheKey(
         absolute(options.settings()),
-        absolute(options.localRepository()),
+        Optional.ofNullable(options.localRepository()).map(CachedSourcesResolver::absolute).orElse(""),
         options.offline(),
         sources.stream().map(MavenSource::toString).toList()
       );

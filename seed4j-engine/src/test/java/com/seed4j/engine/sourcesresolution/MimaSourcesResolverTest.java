@@ -75,6 +75,55 @@ class MimaSourcesResolverTest {
   }
 
   @Test
+  void shouldUseLocalRepositoryOfSettings() {
+    TestRepository repository = TestRepository.in(folder);
+    Path ext = repository.installLibrary("com.example:ext:1.0.0", dependencies(dependency(API, "provided")));
+
+    ResolvedSource resolved = new MimaSourcesResolver(repository.resolutionWithSettingsLocalRepository()).resolve(List.of(EXT)).getFirst();
+
+    assertThat(resolved.jar()).isEqualTo(ext);
+  }
+
+  @Test
+  void shouldReadSeed4JApiVersionFromParent() {
+    TestRepository repository = TestRepository.in(folder);
+    repository.installPom(
+      "com.example:parent:1.0.0",
+      """
+      <packaging>pom</packaging>
+      <dependencyManagement>
+        <dependencies>
+          <dependency>
+            <groupId>com.seed4j</groupId>
+            <artifactId>seed4j-api</artifactId>
+            <version>3.4.1</version>
+          </dependency>
+        </dependencies>
+      </dependencyManagement>
+      """
+    );
+    repository.installLibrary(
+      "com.example:ext:1.0.0",
+      """
+      <parent>
+        <groupId>com.example</groupId>
+        <artifactId>parent</artifactId>
+        <version>1.0.0</version>
+      </parent>
+      <dependencies>
+        <dependency>
+          <groupId>com.seed4j</groupId>
+          <artifactId>seed4j-api</artifactId>
+          <scope>provided</scope>
+        </dependency>
+      </dependencies>
+      """
+    );
+
+    assertThat(resolve(repository, EXT).getFirst().apiVersion()).isEqualTo(new Seed4JApiVersion(3, 4));
+  }
+
+  @Test
   void shouldReadSeed4JApiVersionFromProperty() {
     TestRepository repository = TestRepository.in(folder);
     repository.installLibrary(

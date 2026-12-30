@@ -50,6 +50,21 @@ public final class TestRepository {
   }
 
   /**
+   * Installs a pom without jar (a parent), whose {@code <project>} holds the given XML.
+   */
+  public void installPom(String coordinate, String pomContent) {
+    String[] parts = coordinate.split(":");
+    Path artifactFolder = localRepository().resolve(parts[0].replace('.', '/')).resolve(parts[1]).resolve(parts[2]);
+
+    try {
+      Files.createDirectories(artifactFolder);
+      Files.writeString(artifactFolder.resolve(parts[1] + "-" + parts[2] + ".pom"), pom(parts, pomContent), UTF_8);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  /**
    * Installs a jar holding only a marker resource.
    */
   public Path installLibrary(String coordinate, String pomContent) {
@@ -79,6 +94,16 @@ public final class TestRepository {
     return Seed4JSourcesResolution.defaults()
       .settings(settings("<settings/>"))
       .localRepository(localRepository())
+      .offline(true)
+      .cacheFolder(folder.resolve("cache"));
+  }
+
+  /**
+   * Offline, without local repository in the options: the one of the settings is used.
+   */
+  public Seed4JSourcesResolution resolutionWithSettingsLocalRepository() {
+    return Seed4JSourcesResolution.defaults()
+      .settings(settings("<settings><localRepository>%s</localRepository></settings>".formatted(localRepository())))
       .offline(true)
       .cacheFolder(folder.resolve("cache"));
   }

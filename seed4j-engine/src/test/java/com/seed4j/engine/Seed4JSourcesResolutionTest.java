@@ -17,7 +17,7 @@ class Seed4JSourcesResolutionTest {
     Seed4JSourcesResolution resolution = Seed4JSourcesResolution.defaults();
 
     assertThat(resolution.settings()).isEqualTo(home.resolve(".m2/settings.xml"));
-    assertThat(resolution.localRepository()).isEqualTo(home.resolve(".m2/repository"));
+    assertThat(resolution.localRepository()).isNull();
     assertThat(resolution.offline()).isFalse();
     assertThat(resolution.cacheFolder()).isEqualTo(home.resolve(".cache/seed4j"));
     assertThat(resolution.snapshotsRefresh()).isEqualTo(Duration.ofDays(1));

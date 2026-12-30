@@ -66,8 +66,10 @@
       <artifactId>seed4j-engine</artifactId>
     </dependency>
     <dependency>
+      <!-- resolved from seed4j.sources at runtime, on the classpath for the tests and the development run -->
       <groupId>com.seed4j</groupId>
       <artifactId>seed4j-core-modules</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -582,6 +584,15 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <!-- development run (./mvnw): seed4j-core-modules from its compiled classes -->
+          <arguments>
+            <argument>--seed4j.sources-from-classpath=true</argument>
+          </arguments>
+          <additionalClasspathElements>
+            <additionalClasspathElement>${project.basedir}/../seed4j-core-modules/target/classes</additionalClasspathElement>
+          </additionalClasspathElements>
+        </configuration>
         <executions>
           <execution>
             <id>repackage</id>

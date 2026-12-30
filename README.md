@@ -247,16 +247,39 @@ You can run the project using Maven, as `spring-boot:run` is the default target:
 ./mvnw
 ```
 
+It uses the modules of `seed4j-core-modules` compiled in the project (`seed4j-core-modules/target/classes`).
+
 Or, first, you can package as jar:
 
 ```bash
-./mvnw package
+./mvnw install
 ```
 
 Then, run:
 
 ```bash
-java -jar seed4j-server/target/*.jar
+java -jar seed4j-server/target/*-exec.jar
+```
+
+The jar doesn't contain the modules: it resolves their sources from the Maven repositories at startup, by default
+`com.seed4j:seed4j-core-modules` at the version of Seed4J (installed in `~/.m2` by `./mvnw install`, from Maven Central for a
+released version). The resolution is cached: the following starts do no Maven work. The sources are set in the
+`seed4j.sources` property, in this order, each one by its Maven coordinate or by a local path:
+
+```yaml
+seed4j:
+  sources:
+    - coordinate: com.seed4j:seed4j-core-modules:3.0.0
+    - coordinate: com.example:my-extension:1.2.0
+    - path: /opt/seed4j/other-extension.jar
+      dependencies:
+        - /opt/seed4j/other-extension-library.jar
+  sources-resolution: # all optional, absolute paths
+    settings: /home/me/.m2/settings.xml # repositories, mirrors, proxies, credentials; default ~/.m2/settings.xml
+    local-repository: /home/me/.m2/repository # default: the one of the settings, else ~/.m2/repository
+    offline: false
+    cache-folder: /home/me/.cache/seed4j # default ~/.cache/seed4j
+    snapshots-refresh: 1d # how long a resolved -SNAPSHOT is kept before looking for a newer one
 ```
 
 So you can navigate to http://localhost:1339 in your browser.

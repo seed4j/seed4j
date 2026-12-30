@@ -65,6 +65,11 @@ application:
 
 seed4j:
   #  forced-project-folder: /tmp/seed4j
+  # the module sources, in this order: Maven coordinates (groupId:artifactId:version) or local paths (path, dependencies)
+  sources:
+    - coordinate: com.seed4j:seed4j-core-modules:@project.version@
+  # true: the modules of the application classpath instead of the sources (tests, development run)
+  sources-from-classpath: false
   hidden-resources:
     slugs:
   preset-folder: presets

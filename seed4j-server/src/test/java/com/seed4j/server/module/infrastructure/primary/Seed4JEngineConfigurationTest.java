@@ -10,9 +10,9 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 @UnitTest
 class Seed4JEngineConfigurationTest {
 
-  private final ApplicationContextRunner contextRunner = new ApplicationContextRunner().withUserConfiguration(
-    Seed4JEngineConfiguration.class
-  );
+  private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
+    .withUserConfiguration(Seed4JEngineConfiguration.class)
+    .withPropertyValues("seed4j.sources-from-classpath=true");
 
   @Test
   void shouldHideConfiguredModules() {

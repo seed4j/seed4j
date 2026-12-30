@@ -321,6 +321,36 @@ podman run --rm --pull=always -p 1339:1339 -v $(pwd):/tmp/seed4j/:Z -u root -it 
 
 Then, go to [http://localhost:1339](http://localhost:1339)
 
+The image contains `seed4j-core-modules` in its local Maven repository (`/code/repository`): with the default module
+sources, it starts without network.
+
+To add extensions, set the module sources with environment variables. A list given by the environment replaces the whole
+default list, so declare `seed4j-core-modules` too:
+
+```yaml
+services:
+  seed4j:
+    image: seed4j/seed4j:latest
+    ports:
+      - 1339:1339
+    environment:
+      SEED4J_SOURCES_0_COORDINATE: com.seed4j:seed4j-core-modules:3.0.0
+      SEED4J_SOURCES_1_COORDINATE: com.example:my-extension:1.2.0
+    volumes:
+      - .:/tmp/seed4j
+      - seed4j-repository:/code/repository
+      - seed4j-cache:/home/seed4j/.cache/seed4j
+volumes:
+  seed4j-repository:
+  seed4j-cache:
+```
+
+A source missing from the repository of the image is downloaded at the first start, from Maven Central (or from the
+repositories of a `settings.xml` mounted in the container and set with `SEED4J_SOURCESRESOLUTION_SETTINGS`). With the
+`seed4j-repository` volume, it is downloaded once; with the `seed4j-cache` volume, the following starts reuse the
+resolution without any Maven work. The other options of `seed4j.sources-resolution` are set the same way, for example
+`SEED4J_SOURCESRESOLUTION_OFFLINE: 'true'`.
+
 ## e2e tests
 
 You need to run the project first and to install the Playwright browser once (`npm run test:install-browser --workspace seed4j-server`). Then, you can run the end-to-end tests:

@@ -36,6 +36,10 @@ class RecipeTest implements RewriteTest {
 
       public static class Seed4JModuleBuilder {
 
+        public Seed4JModuleBuilder apply(java.util.function.Consumer<Seed4JModuleBuilder> customizer) {
+          return this;
+        }
+
         public Seed4JModule build() {
           return new Seed4JModule();
         }
@@ -167,6 +171,55 @@ class RecipeTest implements RewriteTest {
             Seed4JModuleBuilder builder = moduleBuilder(properties);
 
             return builder.build();
+          }
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldReplaceDeprecatedApplyByWith() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
+
+        import com.seed4j.module.domain.Seed4JModule;
+        import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+        import java.util.function.Function;
+
+        class MyModuleFactory {
+
+          private static final Function<Integer, Integer> DOUBLE = value -> value * 2;
+
+          Seed4JModule buildModule(Seed4JModuleProperties properties) {
+            DOUBLE.apply(1);
+
+            return moduleBuilder(properties).apply(builder -> {}).build();
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.api.Seed4JModule;
+        import com.seed4j.api.properties.Seed4JModuleProperties;
+
+        import java.util.function.Function;
+
+        import static com.seed4j.api.Seed4JModule.moduleBuilder;
+
+        class MyModuleFactory {
+
+          private static final Function<Integer, Integer> DOUBLE = value -> value * 2;
+
+          Seed4JModule buildModule(Seed4JModuleProperties properties) {
+            DOUBLE.apply(1);
+
+            return moduleBuilder(properties).with(builder -> {}).build();
           }
         }
         """

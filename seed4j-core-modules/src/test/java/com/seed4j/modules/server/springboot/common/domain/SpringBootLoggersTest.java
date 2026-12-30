@@ -36,26 +36,6 @@ class SpringBootLoggersTest {
       .containing("<logger name=\"org.hibernate\" level=\"OFF\" />");
   }
 
-  @Test
-  @SuppressWarnings("removal")
-  void shouldAddMainLoggerWithDeprecatedBuilderMethod() {
-    Seed4JModule module = moduleBuilder(properties()).springMainLogger("org.hibernate", LogLevel.WARN).build();
-
-    assertThatModuleWithFiles(module, logbackFile())
-      .hasFile("src/main/resources/logback-spring.xml")
-      .containing("<logger name=\"org.hibernate\" level=\"WARN\" />");
-  }
-
-  @Test
-  @SuppressWarnings("removal")
-  void shouldAddTestLoggerWithDeprecatedBuilderMethod() {
-    Seed4JModule module = moduleBuilder(properties()).springTestLogger("org.hibernate", LogLevel.OFF).build();
-
-    assertThatModuleWithFiles(module, testLogbackFile())
-      .hasFile("src/test/resources/logback.xml")
-      .containing("<logger name=\"org.hibernate\" level=\"OFF\" />");
-  }
-
   private static Seed4JModuleProperties properties() {
     return Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest()).build();
   }

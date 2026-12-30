@@ -30,14 +30,4 @@ class Seed4JModuleTest {
     assertThat(builder.with(customized::set)).isSameAs(builder);
     assertThat(customized).hasValue(builder);
   }
-
-  @Test
-  @SuppressWarnings("removal")
-  void shouldCustomizeBuilderWithDeprecatedApply() {
-    Seed4JModuleBuilder builder = moduleBuilder(testModuleProperties());
-    AtomicReference<Seed4JModuleBuilder> customized = new AtomicReference<>();
-
-    assertThat(builder.apply(customized::set)).isSameAs(builder);
-    assertThat(customized).hasValue(builder);
-  }
 }

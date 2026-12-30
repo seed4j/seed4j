@@ -17,12 +17,6 @@ public final class Seed4JModuleOrganization {
 
   public static final Seed4JModuleOrganization STANDALONE = builder().build();
 
-  /**
-   * @deprecated declare the dependency of the module instead: {@code builder().addDependency(SPRING_BOOT).build()}
-   */
-  @Deprecated(since = "2.3.0", forRemoval = true)
-  public static final Seed4JModuleOrganization SPRINGBOOT_DEPENDENCY = builder().addDependency(new Seed4JModuleSlug("spring-boot")).build();
-
   private final Optional<Seed4JFeatureSlug> feature;
   private final Collection<Seed4JLandscapeDependency> dependencies;
 

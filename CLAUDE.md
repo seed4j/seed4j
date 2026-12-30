@@ -11,7 +11,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Maven reactor (`pom.xml` at the root is `seed4j-parent`) and npm workspaces (root `package.json`):
 
 - `seed4j-api/`: what a module is made of (`Seed4JModule` and its building blocks, error utilities), the
-  only dependency of the official modules and the extensions. Plain Java, without Spring.
+  only dependency of the official modules and the extensions. Plain Java, without Spring. It has its own semver version,
+  changed only when it changes: see CONTRIBUTING.md ("Changing seed4j-api").
 - `seed4j-engine/`: the engine applying modules to projects and keeping the history of the generated projects, without
   Spring, split by function rather than by hexagonal layers: `com.seed4j.engine` (the engine, its builder and the types of
   its API) and `com.seed4j.engine.{catalog,apply,properties,javabuild,nodejs,git,source,history,preset,shared}`.

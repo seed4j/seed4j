@@ -12,6 +12,7 @@ import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
 import com.seed4j.api.resource.Seed4JModuleResourceProvider;
 import com.seed4j.api.resource.Seed4JModuleServices;
 import com.seed4j.engine.Seed4JDeclaredSource;
+import com.seed4j.engine.Seed4JDeclaredSource.LocalSource;
 import com.seed4j.engine.source.Seed4JModuleSources.SourceContent;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -23,6 +24,7 @@ import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -61,7 +63,7 @@ class LoadedSourcesTest {
       ),
       Map.ofEntries(services(Seed4JModuleResourceProvider.class, PROVIDER))
     );
-    Seed4JModuleSources sources = Seed4JModuleSources.loaded(List.of(Seed4JDeclaredSource.path(jar, List.of())), HOST);
+    Seed4JModuleSources sources = Seed4JModuleSources.loaded(located(Seed4JDeclaredSource.path(jar, List.of())), HOST);
     ClassLoader loader = sources.all().getFirst().modules().getFirst().getClass().getClassLoader();
 
     sources.close();
@@ -161,6 +163,26 @@ class LoadedSourcesTest {
   }
 
   @Test
+  void shouldNameResolvedSourceByItsName() {
+    Path jar = moduleJar(folder, "resolved.jar", "loaded-module");
+
+    List<SourceContent> contents = opened(
+      Seed4JModuleSources.loaded(List.of(LocatedSource.resolved("com.example:ext:1.0.0", jar, List.of())), HOST)
+    ).all();
+
+    assertThat(contents.getFirst().source().id()).isEqualTo(new Seed4JModuleSourceId("com.example:ext:1.0.0"));
+  }
+
+  @Test
+  void shouldNameResolvedSourceInErrors() {
+    Path jar = SourceJars.jar(folder, "empty-resolved.jar", Map.of(), Map.of("empty.txt", "empty"));
+
+    assertThatThrownBy(() -> Seed4JModuleSources.loaded(List.of(LocatedSource.resolved("com.example:empty:1.0.0", jar, List.of())), HOST))
+      .isExactlyInstanceOf(EmptySourceException.class)
+      .hasMessageContaining("com.example:empty:1.0.0");
+  }
+
+  @Test
   void shouldRejectMissingPath() {
     Path missing = folder.resolve("missing.jar");
 
@@ -200,7 +222,7 @@ class LoadedSourcesTest {
     Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
 
     List<SourceContent> contents = opened(
-      Seed4JModuleSources.loaded(List.of(Seed4JDeclaredSource.path(jar, List.of())), new LocationlessClassLoader(hostClasses))
+      Seed4JModuleSources.loaded(located(Seed4JDeclaredSource.path(jar, List.of())), new LocationlessClassLoader(hostClasses))
     ).all();
 
     assertThat(slugs(contents.getFirst())).containsExactly("loaded-module");
@@ -329,8 +351,14 @@ class LoadedSourcesTest {
     );
   }
 
-  private List<SourceContent> load(Seed4JDeclaredSource... sources) {
-    return opened(Seed4JModuleSources.loaded(List.of(sources), HOST)).all();
+  private List<SourceContent> load(LocalSource... sources) {
+    return opened(Seed4JModuleSources.loaded(located(sources), HOST)).all();
+  }
+
+  private static List<LocatedSource> located(LocalSource... sources) {
+    return Stream.of(sources)
+      .map(source -> LocatedSource.local(source.location(), source.dependencies()))
+      .toList();
   }
 
   private Seed4JModuleSources opened(Seed4JModuleSources sources) {

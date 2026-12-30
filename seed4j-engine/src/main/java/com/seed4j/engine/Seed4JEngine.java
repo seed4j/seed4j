@@ -4,6 +4,8 @@ import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.api.resource.Seed4JModuleResource;
+import com.seed4j.engine.Seed4JDeclaredSource.LocalSource;
+import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 import com.seed4j.engine.apply.FileSystemGeneratedProjectRepository;
 import com.seed4j.engine.apply.FileSystemGitIgnoreHandler;
 import com.seed4j.engine.apply.FileSystemProjectFiles;
@@ -30,10 +32,14 @@ import com.seed4j.engine.preset.FileSystemSeed4JPresetRepository;
 import com.seed4j.engine.preset.Presets;
 import com.seed4j.engine.preset.Seed4JPresetRepository;
 import com.seed4j.engine.shared.EngineJson;
+import com.seed4j.engine.source.LocatedSource;
 import com.seed4j.engine.source.Seed4JModuleSources;
 import com.seed4j.engine.source.Seed4JSourcesVersions;
 import com.seed4j.engine.source.SourcesJavaDependenciesVersionsRepository;
+import com.seed4j.engine.sourcesresolution.ResolvedSource;
+import com.seed4j.engine.sourcesresolution.SourcesResolvers;
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -63,7 +69,7 @@ public final class Seed4JEngine implements AutoCloseable {
   private Seed4JEngine(Seed4JEngineBuilder builder) {
     ObjectMapper json = EngineJson.mapper();
     FileSystemProjectFiles projectFiles = new FileSystemProjectFiles();
-    EngineSources engineSources = EngineSources.of(builder.sources);
+    EngineSources engineSources = EngineSources.of(builder.sources, builder.sourcesResolution);
     FileSystemProjectJavaBuildToolRepository javaBuildTools = new FileSystemProjectJavaBuildToolRepository();
 
     sources = engineSources.sources();
@@ -194,13 +200,42 @@ public final class Seed4JEngine implements AutoCloseable {
    * dependencies, read once.
    */
   private record EngineSources(Seed4JModuleSources sources, Seed4JSourcesVersions versions) {
-    private static EngineSources of(@Nullable List<Seed4JDeclaredSource> declared) {
+    private static EngineSources of(@Nullable List<Seed4JDeclaredSource> declared, Seed4JSourcesResolution resolution) {
       Seed4JModuleSources sources =
         declared == null
           ? Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader())
-          : Seed4JModuleSources.loaded(declared, Seed4JModule.class.getClassLoader());
+          : Seed4JModuleSources.loaded(located(declared, resolution), Seed4JModule.class.getClassLoader());
 
       return new EngineSources(sources, new Seed4JSourcesVersions(sources));
+    }
+
+    private static List<LocatedSource> located(List<Seed4JDeclaredSource> declared, Seed4JSourcesResolution resolution) {
+      Iterator<ResolvedSource> resolved = resolved(declared, resolution).iterator();
+
+      return declared
+        .stream()
+        .map(
+          source ->
+            switch (source) {
+              case LocalSource local -> LocatedSource.local(local.location(), local.dependencies());
+              case MavenSource _ -> located(resolved.next());
+            }
+        )
+        .toList();
+    }
+
+    private static List<ResolvedSource> resolved(List<Seed4JDeclaredSource> declared, Seed4JSourcesResolution resolution) {
+      List<MavenSource> coordinates = declared.stream().filter(MavenSource.class::isInstance).map(MavenSource.class::cast).toList();
+
+      if (coordinates.isEmpty()) {
+        return List.of();
+      }
+
+      return SourcesResolvers.resolver(resolution).resolve(coordinates);
+    }
+
+    private static LocatedSource located(ResolvedSource resolved) {
+      return LocatedSource.resolved(resolved.source().toString(), resolved.jar(), resolved.dependencies());
     }
   }
 
@@ -211,6 +246,7 @@ public final class Seed4JEngine implements AutoCloseable {
     private String presetFolder = "presets";
     private @Nullable Collection<Seed4JModuleResource> modules;
     private @Nullable List<Seed4JDeclaredSource> sources;
+    private Seed4JSourcesResolution sourcesResolution = Seed4JSourcesResolution.defaults();
     private @Nullable Seed4JPresetRepository presets;
 
     private Seed4JEngineBuilder() {}
@@ -257,6 +293,18 @@ public final class Seed4JEngine implements AutoCloseable {
       Assert.notEmpty("sources", sources);
 
       this.sources = List.copyOf(sources);
+
+      return this;
+    }
+
+    /**
+     * Where and how the sources declared by Maven coordinate are resolved: {@link Seed4JSourcesResolution#defaults()} by
+     * default.
+     */
+    public Seed4JEngineBuilder sourcesResolution(Seed4JSourcesResolution sourcesResolution) {
+      Assert.notNull("sourcesResolution", sourcesResolution);
+
+      this.sourcesResolution = sourcesResolution;
 
       return this;
     }

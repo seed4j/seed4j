@@ -7,7 +7,6 @@ import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
 import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
 import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.api.resource.Seed4JModuleResourceProvider;
-import com.seed4j.engine.Seed4JDeclaredSource;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
 import com.seed4j.engine.catalog.Seed4JModulesResources;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
@@ -22,6 +21,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
@@ -68,7 +68,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
    * The declared sources, in declaration order, each loaded in its own class loader: a source provides only the modules
    * and dependencies versions whose providers come from its own jar or folder.
    */
-  public static Seed4JModuleSources loaded(List<Seed4JDeclaredSource> sources, ClassLoader host) {
+  public static Seed4JModuleSources loaded(List<LocatedSource> sources, ClassLoader host) {
     Assert.notNull("sources", sources);
     Assert.notNull("host", host);
 
@@ -76,14 +76,15 @@ public final class Seed4JModuleSources implements AutoCloseable {
     List<SourceContent> contents = new ArrayList<>();
     List<SourceClassLoader> loaders = new ArrayList<>();
     try {
-      for (Seed4JDeclaredSource source : sources) {
+      for (LocatedSource source : sources) {
         assertExists(source.location());
         Path location = realPath(source.location());
+        String name = Optional.ofNullable(source.name()).orElseGet(location::toString);
         if (!locations.add(location)) {
-          throw new DuplicatedSourceException(location);
+          throw new DuplicatedSourceException(name);
         }
 
-        contents.add(loaded(source, location, host, loaders));
+        contents.add(loaded(source, name, location, host, loaders));
       }
     } catch (RuntimeException e) {
       close(loaders);
@@ -93,20 +94,26 @@ public final class Seed4JModuleSources implements AutoCloseable {
     return new Seed4JModuleSources(contents, loaders);
   }
 
-  private static SourceContent loaded(Seed4JDeclaredSource declared, Path location, ClassLoader host, List<SourceClassLoader> loaders) {
+  private static SourceContent loaded(
+    LocatedSource declared,
+    String name,
+    Path location,
+    ClassLoader host,
+    List<SourceClassLoader> loaders
+  ) {
     declared.dependencies().forEach(Seed4JModuleSources::assertExists);
 
     List<Path> paths = Stream.concat(Stream.of(location), declared.dependencies().stream()).toList();
-    SourceClassLoader loader = new SourceClassLoader(location.toString(), paths, host);
+    SourceClassLoader loader = new SourceClassLoader(name, paths, host);
     loaders.add(loader);
-    List<Seed4JModuleResourceProvider> modules = ownProviders(Seed4JModuleResourceProvider.class, loader, location);
-    List<Seed4JDependenciesVersionsProvider> versions = ownProviders(Seed4JDependenciesVersionsProvider.class, loader, location);
+    List<Seed4JModuleResourceProvider> modules = ownProviders(Seed4JModuleResourceProvider.class, loader, name, location);
+    List<Seed4JDependenciesVersionsProvider> versions = ownProviders(Seed4JDependenciesVersionsProvider.class, loader, name, location);
 
     if (modules.isEmpty() && versions.isEmpty()) {
-      throw new EmptySourceException(location);
+      throw new EmptySourceException(name);
     }
 
-    return new SourceContent(Seed4JModuleSource.rooted(url(location)), modules, versions);
+    return new SourceContent(Seed4JModuleSource.rooted(url(location), name), modules, versions);
   }
 
   private static void assertExists(Path path) {
@@ -116,7 +123,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
   }
 
   // the providers of the host and of other loaders are rejected before reading their location, which may not be a file
-  private static <T> List<T> ownProviders(Class<T> service, SourceClassLoader loader, Path location) {
+  private static <T> List<T> ownProviders(Class<T> service, SourceClassLoader loader, String name, Path location) {
     try {
       return ServiceLoader.load(service, loader)
         .stream()
@@ -124,7 +131,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
         .map(ServiceLoader.Provider::get)
         .toList();
     } catch (ServiceConfigurationError e) {
-      throw new UnreadableSourceException(location, e);
+      throw new UnreadableSourceException(name, e);
     }
   }
 

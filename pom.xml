@@ -55,6 +55,9 @@
   </modules>
 
   <properties>
+    <!-- own semver version of seed4j-api, changed only when seed4j-api changes, see CONTRIBUTING.md -->
+    <seed4j-api.version>3.0.0-SNAPSHOT</seed4j-api.version>
+
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
@@ -128,7 +131,7 @@
       <dependency>
         <groupId>com.seed4j</groupId>
         <artifactId>seed4j-api</artifactId>
-        <version>${project.version}</version>
+        <version>${seed4j-api.version}</version>
       </dependency>
       <dependency>
         <groupId>com.seed4j</groupId>

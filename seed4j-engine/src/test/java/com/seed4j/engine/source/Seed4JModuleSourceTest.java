@@ -9,7 +9,6 @@ import com.seed4j.api.error.MissingMandatoryValueException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.JarURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
@@ -64,11 +63,7 @@ class Seed4JModuleSourceTest {
 
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jar.toUri().toURL());
 
-    try {
-      assertThat(source.read("/" + UNSAFE_PATH)).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
-    } finally {
-      releaseCachedJar(jar);
-    }
+    assertThat(source.read("/" + UNSAFE_PATH)).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
   }
 
   @Test
@@ -77,13 +72,21 @@ class Seed4JModuleSourceTest {
 
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jar.toUri().toURL());
 
-    try {
-      assertThat(source.id().value()).isEqualTo(jar.toString());
-      assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
-      assertThat(source.read("/generator/missing.txt")).isEmpty();
-    } finally {
-      releaseCachedJar(jar);
-    }
+    assertThat(source.id().value()).isEqualTo(jar.toString());
+    assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("jar"));
+    assertThat(source.read("/generator/missing.txt")).isEmpty();
+  }
+
+  @Test
+  void shouldNotKeepJarOpenAfterReading(@TempDir Path folder) throws IOException {
+    Path jar = jarWith(folder, "generator/a.txt", "first");
+    Seed4JModuleSource source = Seed4JModuleSource.rooted(jar.toUri().toURL());
+    assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("first"));
+
+    Files.delete(jar);
+    jarWith(folder, "generator/a.txt", "second");
+
+    assertThat(source.read("/generator/a.txt")).hasValueSatisfying(content -> assertThat(new String(content, UTF_8)).isEqualTo("second"));
   }
 
   @Test
@@ -93,12 +96,8 @@ class Seed4JModuleSourceTest {
 
     Seed4JModuleSource source = Seed4JModuleSource.rooted(jarUrl);
 
-    try {
-      assertThat(source.id().value()).isEqualTo(jar.toString());
-      assertThat(source.read("/generator/a.txt")).isPresent();
-    } finally {
-      releaseCachedJar(jar);
-    }
+    assertThat(source.id().value()).isEqualTo(jar.toString());
+    assertThat(source.read("/generator/a.txt")).isPresent();
   }
 
   @Test
@@ -124,7 +123,8 @@ class Seed4JModuleSourceTest {
   void shouldIdentifyJarSourceByJarRoot() {
     Seed4JModuleSource source = Seed4JModuleSource.of(Test.class);
 
-    assertThat(source.id().value()).startsWith("/").contains("junit-jupiter-api").endsWith(".jar");
+    assertThat(Path.of(source.id().value())).isAbsolute();
+    assertThat(source.id().value()).contains("junit-jupiter-api").endsWith(".jar");
     assertThat(source).hasToString(source.id().value());
   }
 
@@ -227,12 +227,6 @@ class Seed4JModuleSourceTest {
 
   // The JDK keeps the jar files read through jar: URLs open in a cache: Windows can't delete the temporary folder until
   // the cached jar is closed
-  private static void releaseCachedJar(Path jar) throws IOException {
-    URL jarUrl = URI.create("jar:" + jar.toUri() + "!/").toURL();
-
-    ((JarURLConnection) jarUrl.openConnection()).getJarFile().close();
-  }
-
   private static Path jarWith(Path folder, String entry, String content) throws IOException {
     Path jar = folder.resolve("sample.jar");
     try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar))) {

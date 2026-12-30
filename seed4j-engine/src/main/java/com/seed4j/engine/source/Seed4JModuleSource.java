@@ -12,6 +12,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.net.URLConnection;
 import java.nio.file.Path;
 import java.security.CodeSource;
 import java.util.Collection;
@@ -133,8 +134,16 @@ public final class Seed4JModuleSource {
     URI normalized = normalize(root);
     String location = readableLocation(normalized);
     return new Seed4JModuleSource(new Seed4JModuleSourceId(location), location, relativePath ->
-      toUrl(normalized, relativePath).openStream()
+      openUncached(toUrl(normalized, relativePath))
     );
+  }
+
+  // the JVM cache of jar files would keep the jar open (and locked on Windows) as long as the JVM runs
+  private static InputStream openUncached(URL resource) throws IOException {
+    URLConnection connection = resource.openConnection();
+    connection.setUseCaches(false);
+
+    return connection.getInputStream();
   }
 
   // the path of the jar (a source is the root of a jar) or of the folder, instead of its percent-encoded URI

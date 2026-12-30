@@ -2,17 +2,29 @@ package com.seed4j.engine.source;
 
 import com.seed4j.api.ProjectFiles;
 import com.seed4j.api.error.Assert;
+import com.seed4j.api.error.GeneratorException;
 import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
 import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
 import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+import com.seed4j.engine.Seed4JDeclaredSource;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
 import com.seed4j.engine.catalog.Seed4JModulesResources;
+import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
@@ -44,6 +56,95 @@ public final class Seed4JModuleSources {
     Seed4JModuleSource source = Seed4JModuleSource.of(providerType);
 
     return builders.computeIfAbsent(source.id(), id -> new SourceContentBuilder(source));
+  }
+
+  /**
+   * The declared sources, in declaration order, each loaded in its own class loader: a source provides only the modules
+   * and dependencies versions whose providers come from its own jar or folder.
+   */
+  public static Seed4JModuleSources loaded(List<Seed4JDeclaredSource> sources, ClassLoader host) {
+    Assert.notNull("sources", sources);
+    Assert.notNull("host", host);
+
+    Set<Path> locations = new HashSet<>();
+    List<SourceContent> contents = new ArrayList<>();
+    for (Seed4JDeclaredSource source : sources) {
+      assertExists(source.location());
+      Path location = realPath(source.location());
+      if (!locations.add(location)) {
+        throw new DuplicatedSourceException(location);
+      }
+
+      contents.add(loaded(source, location, host));
+    }
+
+    return new Seed4JModuleSources(contents);
+  }
+
+  private static SourceContent loaded(Seed4JDeclaredSource declared, Path location, ClassLoader host) {
+    declared.dependencies().forEach(Seed4JModuleSources::assertExists);
+
+    List<Path> paths = Stream.concat(Stream.of(location), declared.dependencies().stream()).toList();
+    SourceClassLoader loader = new SourceClassLoader(location.toString(), paths, host);
+    List<Seed4JModuleResourceProvider> modules = ownProviders(Seed4JModuleResourceProvider.class, loader, location);
+    List<Seed4JDependenciesVersionsProvider> versions = ownProviders(Seed4JDependenciesVersionsProvider.class, loader, location);
+
+    if (modules.isEmpty() && versions.isEmpty()) {
+      throw new EmptySourceException(location);
+    }
+
+    return new SourceContent(Seed4JModuleSource.rooted(url(location)), modules, versions);
+  }
+
+  private static void assertExists(Path path) {
+    if (Files.notExists(path)) {
+      throw new UnknownSourcePathException(path);
+    }
+  }
+
+  // the providers of the host and of other loaders are rejected before reading their location, which may not be a file
+  private static <T> List<T> ownProviders(Class<T> service, SourceClassLoader loader, Path location) {
+    try {
+      return ServiceLoader.load(service, loader)
+        .stream()
+        .filter(provider -> provider.type().getClassLoader() == loader && location.equals(codeLocation(provider.type())))
+        .map(ServiceLoader.Provider::get)
+        .toList();
+    } catch (ServiceConfigurationError e) {
+      throw new UnreadableSourceException(location, e);
+    }
+  }
+
+  // compared as real paths: the URL of a code source and the declared path may encode spaces or accents differently
+  private static Path codeLocation(Class<?> type) {
+    return realPath(toPath(type.getProtectionDomain().getCodeSource().getLocation()));
+  }
+
+  @ExcludeFromGeneratedCodeCoverage(reason = "A code source location is always a valid URI")
+  private static Path toPath(URL location) {
+    try {
+      return Path.of(location.toURI());
+    } catch (URISyntaxException e) {
+      throw GeneratorException.technicalError("Can't read the code source " + location + ": " + e.getMessage(), e);
+    }
+  }
+
+  @ExcludeFromGeneratedCodeCoverage(reason = "The path exists, the error handling is an hard to test implementation detail")
+  private static Path realPath(Path path) {
+    try {
+      return path.toRealPath();
+    } catch (IOException e) {
+      throw GeneratorException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
+    }
+  }
+
+  @ExcludeFromGeneratedCodeCoverage(reason = "A path always has a file URL")
+  private static URL url(Path path) {
+    try {
+      return path.toUri().toURL();
+    } catch (MalformedURLException e) {
+      throw GeneratorException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
+    }
   }
 
   public static Seed4JModuleSources of(List<SourceContent> sources) {

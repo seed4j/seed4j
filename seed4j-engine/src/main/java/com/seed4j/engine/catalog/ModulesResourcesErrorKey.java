@@ -4,6 +4,7 @@ import com.seed4j.api.error.ErrorKey;
 
 enum ModulesResourcesErrorKey implements ErrorKey {
   DUPLICATED_SLUG("duplicated-slug"),
+  UNKNOWN_DEPENDENCY("unknown-dependency"),
   UNKNOWN_SLUG("unknown-slug");
 
   private final String key;

@@ -1,5 +1,6 @@
 package com.seed4j.engine;
 
+import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.api.resource.Seed4JModuleResource;
@@ -40,8 +41,9 @@ import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * The Seed4J engine: lists the modules of the module sources found on the classpath (seed4j-core-modules, extensions),
- * applies them to projects and reads the history of the applied modules.
+ * The Seed4J engine: lists the modules of the module sources (seed4j-core-modules, extensions), applies them to projects
+ * and reads the history of the applied modules. The module sources are the ones found on the classpath, or the ones given
+ * to {@link Seed4JEngineBuilder#sources(List)}.
  *
  * <p>
  * {@link #create()} gives an engine ready to use; {@link #builder()} replaces some of its parts. The module sources are
@@ -59,7 +61,7 @@ public final class Seed4JEngine {
   private Seed4JEngine(Seed4JEngineBuilder builder) {
     ObjectMapper json = EngineJson.mapper();
     FileSystemProjectFiles projectFiles = new FileSystemProjectFiles();
-    ClasspathSources sources = ClasspathSources.load();
+    EngineSources sources = EngineSources.of(builder.sources);
     FileSystemProjectJavaBuildToolRepository javaBuildTools = new FileSystemProjectJavaBuildToolRepository();
 
     events = builder.events;
@@ -79,7 +81,7 @@ public final class Seed4JEngine {
     );
   }
 
-  private static Seed4JModulesResources resources(ClasspathSources sources, Seed4JEngineBuilder builder) {
+  private static Seed4JModulesResources resources(EngineSources sources, Seed4JEngineBuilder builder) {
     if (builder.modules == null) {
       return sources.sources().resources(sources.versions(), builder.hiddenModules, new LazyNodePackagesInstaller());
     }
@@ -88,7 +90,7 @@ public final class Seed4JEngine {
   }
 
   private FileSystemSeed4JModulesRepository modules(
-    ClasspathSources sources,
+    EngineSources sources,
     FileSystemProjectFiles projectFiles,
     FileSystemProjectJavaBuildToolRepository javaBuildTools,
     Seed4JModulesResources resources
@@ -171,13 +173,17 @@ public final class Seed4JEngine {
   }
 
   /**
-   * The module sources of the thread class loader and the versions of their dependencies, read once.
+   * The module sources (the declared ones, else the ones of the thread class loader) and the versions of their
+   * dependencies, read once.
    */
-  private record ClasspathSources(Seed4JModuleSources sources, Seed4JSourcesVersions versions) {
-    private static ClasspathSources load() {
-      Seed4JModuleSources sources = Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader());
+  private record EngineSources(Seed4JModuleSources sources, Seed4JSourcesVersions versions) {
+    private static EngineSources of(@Nullable List<Seed4JDeclaredSource> declared) {
+      Seed4JModuleSources sources =
+        declared == null
+          ? Seed4JModuleSources.load(Thread.currentThread().getContextClassLoader())
+          : Seed4JModuleSources.loaded(declared, Seed4JModule.class.getClassLoader());
 
-      return new ClasspathSources(sources, new Seed4JSourcesVersions(sources));
+      return new EngineSources(sources, new Seed4JSourcesVersions(sources));
     }
   }
 
@@ -187,6 +193,7 @@ public final class Seed4JEngine {
     private Seed4JModuleEvents events = moduleApplied -> {};
     private String presetFolder = "presets";
     private @Nullable Collection<Seed4JModuleResource> modules;
+    private @Nullable List<Seed4JDeclaredSource> sources;
     private @Nullable Seed4JPresetRepository presets;
 
     private Seed4JEngineBuilder() {}
@@ -225,9 +232,22 @@ public final class Seed4JEngine {
     }
 
     /**
-     * The modules to provide and apply, instead of the modules of the classpath sources (the hidden modules are not used).
-     * They are read as modules of the first classpath source (the project under test): its files and the versions of its
-     * dependencies come first, then the ones of the other classpath sources.
+     * The module sources, in this order, instead of the sources of the classpath: each one is loaded on its own, with
+     * seed4j-api shared with the engine. A module reads its templates and the versions of its dependencies from its own
+     * source first, then from the other sources in this order.
+     */
+    public Seed4JEngineBuilder sources(List<Seed4JDeclaredSource> sources) {
+      Assert.notEmpty("sources", sources);
+
+      this.sources = List.copyOf(sources);
+
+      return this;
+    }
+
+    /**
+     * The modules to provide and apply, instead of the modules of the sources (the hidden modules are not used). They are
+     * read as modules of the first source (the first given to {@link #sources(List)}, else the first classpath source: the
+     * project under test): its files and the versions of its dependencies come first, then the ones of the other sources.
      */
     public Seed4JEngineBuilder modules(Collection<Seed4JModuleResource> modules) {
       Assert.notNull("modules", modules);
@@ -248,10 +268,10 @@ public final class Seed4JEngine {
     }
 
     /**
-     * The engine with the given parts, reading the module sources of the thread class loader.
+     * The engine with the given parts, reading the given module sources, or else the ones of the thread class loader.
      *
-     * @throws com.seed4j.api.error.GeneratorException when the modules can't make a graph (no module, duplicated slug,
-     *     unknown dependency)
+     * @throws com.seed4j.api.error.GeneratorException when a given source can't be read (path not found, no module nor
+     *     dependencies versions) or when the modules can't make a graph (no module, duplicated slug, unknown dependency)
      */
     public Seed4JEngine build() {
       return new Seed4JEngine(this);

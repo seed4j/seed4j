@@ -12,6 +12,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.file.Path;
 import java.security.CodeSource;
 import java.util.Collection;
 import java.util.Collections;
@@ -130,9 +131,24 @@ public final class Seed4JModuleSource {
     Assert.notNull("root", root);
 
     URI normalized = normalize(root);
-    return new Seed4JModuleSource(new Seed4JModuleSourceId(normalized.toString()), normalized.toString(), relativePath ->
+    String location = readableLocation(normalized);
+    return new Seed4JModuleSource(new Seed4JModuleSourceId(location), location, relativePath ->
       toUrl(normalized, relativePath).openStream()
     );
+  }
+
+  // the path of the jar (a source is the root of a jar) or of the folder, instead of its percent-encoded URI
+  private static String readableLocation(URI location) {
+    String value = location.toString();
+    if (value.startsWith("jar:file:")) {
+      return Path.of(URI.create(value.substring("jar:".length(), value.indexOf("!/")))).toString();
+    }
+
+    if ("file".equals(location.getScheme())) {
+      return Path.of(location).toString();
+    }
+
+    return value;
   }
 
   private static URI normalize(URL root) {

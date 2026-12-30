@@ -20,6 +20,7 @@
 
   <properties>
     <apache-commons-io.version>2.22.0</apache-commons-io.version>
+    <japicmp-maven-plugin.version>1.1.0</japicmp-maven-plugin.version>
     <!-- covered by the aggregated report of seed4j-server, where all the tests run -->
     <sonar.coverage.jacoco.xmlReportPaths>${seed4j.coverage-report}</sonar.coverage.jacoco.xmlReportPaths>
   </properties>

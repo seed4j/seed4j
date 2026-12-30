@@ -88,7 +88,6 @@
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
-    <japicmp-maven-plugin.version>1.1.0</japicmp-maven-plugin.version>
 
     <!-- all the tests run in seed4j-server, which aggregates the coverage of all the modules -->
     <seed4j.coverage-report>${maven.multiModuleProjectDirectory}/seed4j-server/target/jacoco-aggregate/jacoco.xml</seed4j.coverage-report>

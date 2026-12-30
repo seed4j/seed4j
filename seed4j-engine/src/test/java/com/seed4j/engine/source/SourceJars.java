@@ -69,6 +69,55 @@ public final class SourceJars {
     return folder;
   }
 
+  /**
+   * The source code of a module provider class: a module {@code slug} without properties, building an empty module.
+   */
+  public static String moduleProvider(String className, String slug) {
+    int lastDot = className.lastIndexOf('.');
+
+    return """
+    package %s;
+
+    import com.seed4j.api.Seed4JModule;
+    import com.seed4j.api.resource.Seed4JModuleRank;
+    import com.seed4j.api.resource.Seed4JModuleResource;
+    import com.seed4j.api.resource.Seed4JModuleResourceProvider;
+    import com.seed4j.api.resource.Seed4JModuleServices;
+    import com.seed4j.api.resource.Seed4JModuleSlugFactory;
+
+    public class %s implements Seed4JModuleResourceProvider {
+
+      @Override
+      public Seed4JModuleResource get(Seed4JModuleServices services) {
+        return Seed4JModuleResource.builder()
+          .slug(new Seed4JModuleSlugFactory() {
+            @Override
+            public String get() {
+              return "%s";
+            }
+
+            @Override
+            public Seed4JModuleRank rank() {
+              return Seed4JModuleRank.RANK_D;
+            }
+          })
+          .withoutProperties()
+          .apiDoc("Loaded", "Loaded module %s")
+          .standalone()
+          .tags("loaded")
+          .factory(properties -> Seed4JModule.moduleBuilder(properties).build());
+      }
+    }
+    """.formatted(className.substring(0, lastDot), className.substring(lastDot + 1), slug, slug);
+  }
+
+  /**
+   * The {@code META-INF/services} file declaring the given implementations of a service.
+   */
+  public static Map.Entry<String, String> services(Class<?> service, String... implementations) {
+    return Map.entry("META-INF/services/" + service.getName(), String.join("\n", implementations) + "\n");
+  }
+
   private static void compile(Path output, Map<String, String> javaSources) throws IOException {
     if (javaSources.isEmpty()) {
       return;

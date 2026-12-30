@@ -76,7 +76,11 @@ public final class TestRepository {
   }
 
   public Seed4JSourcesResolution resolution() {
-    return new Seed4JSourcesResolution(settings("<settings/>"), localRepository(), true, folder.resolve("cache"));
+    return Seed4JSourcesResolution.defaults()
+      .settings(settings("<settings/>"))
+      .localRepository(localRepository())
+      .offline(true)
+      .cacheFolder(folder.resolve("cache"));
   }
 
   public Seed4JSourcesResolution resolutionWithMirror(String id, String url) {

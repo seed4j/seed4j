@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
 import java.nio.file.Path;
+import java.time.Duration;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -19,6 +20,7 @@ class Seed4JSourcesResolutionTest {
     assertThat(resolution.localRepository()).isEqualTo(home.resolve(".m2/repository"));
     assertThat(resolution.offline()).isFalse();
     assertThat(resolution.cacheFolder()).isEqualTo(home.resolve(".cache/seed4j"));
+    assertThat(resolution.snapshotsRefresh()).isEqualTo(Duration.ofDays(1));
   }
 
   @Test
@@ -27,8 +29,11 @@ class Seed4JSourcesResolutionTest {
       .settings(Path.of("settings.xml"))
       .localRepository(Path.of("repository"))
       .offline(true)
-      .cacheFolder(Path.of("cache"));
+      .cacheFolder(Path.of("cache"))
+      .snapshotsRefresh(Duration.ofHours(2));
 
-    assertThat(resolution).isEqualTo(new Seed4JSourcesResolution(Path.of("settings.xml"), Path.of("repository"), true, Path.of("cache")));
+    assertThat(resolution).isEqualTo(
+      new Seed4JSourcesResolution(Path.of("settings.xml"), Path.of("repository"), true, Path.of("cache"), Duration.ofHours(2))
+    );
   }
 }

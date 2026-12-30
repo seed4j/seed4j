@@ -597,8 +597,9 @@ public final class Seed4JModule {
     }
 
     /**
-     * Add a reusable part of a module, typically a shortcut from a shared kernel, for example
-     * {@code .with(springTestLogger("org.hibernate", LogLevel.WARN))}.
+     * Add a reusable part of a module, typically a shortcut shared by several modules, for example
+     * {@code .with(MyShortcuts.hibernateLogger(LogLevel.WARN))} where {@code hibernateLogger} returns a
+     * {@code Consumer<Seed4JModuleBuilder>}.
      *
      * @param builderCustomizer
      *          customization of this module builder

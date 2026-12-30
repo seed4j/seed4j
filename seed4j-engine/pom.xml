@@ -22,6 +22,7 @@
     <maven-model-helper.version>43</maven-model-helper.version>
     <night-config.version>3.9.0</night-config.version>
     <mustache.java.version>0.9.14</mustache.java.version>
+    <equalsverifier.version>4.5.2</equalsverifier.version>
     <!-- covered by the aggregated report of seed4j-server, where all the tests run -->
     <sonar.coverage.jacoco.xmlReportPaths>${seed4j.coverage-report}</sonar.coverage.jacoco.xmlReportPaths>
   </properties>
@@ -109,6 +110,7 @@
     <dependency>
       <groupId>nl.jqno.equalsverifier</groupId>
       <artifactId>equalsverifier</artifactId>
+      <version>${equalsverifier.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

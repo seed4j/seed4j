@@ -18,9 +18,9 @@ import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.replacement.ReplacementCondition.always;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.REACT;
-import static com.seed4j.modules.typescript.common.domain.EslintShortcuts.eslintTypescriptRule;
-import static com.seed4j.modules.typescript.common.domain.TsConfigShortcuts.tsConfigCompilerOption;
-import static com.seed4j.modules.typescript.common.domain.VitestShortcuts.vitestCoverageExclusion;
+import static com.seed4j.modules.typescript.common.EslintShortcuts.eslintTypescriptRule;
+import static com.seed4j.modules.typescript.common.TsConfigShortcuts.tsConfigCompilerOption;
+import static com.seed4j.modules.typescript.common.VitestShortcuts.vitestCoverageExclusion;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;

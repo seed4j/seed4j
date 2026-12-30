@@ -1,9 +1,9 @@
 package com.seed4j.modules.server.micronaut.sample.feature;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_JWT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_OPENAPI;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_SAMPLE_FEATURE;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_JWT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_OPENAPI;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_SAMPLE_FEATURE;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModuleOrganization;

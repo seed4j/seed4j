@@ -3,7 +3,7 @@ package com.seed4j.modules.client.svelte.core;
 import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.SVELTE;
-import static com.seed4j.modules.typescript.common.domain.VitestShortcuts.vitestCoverageExclusion;
+import static com.seed4j.modules.typescript.common.VitestShortcuts.vitestCoverageExclusion;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;

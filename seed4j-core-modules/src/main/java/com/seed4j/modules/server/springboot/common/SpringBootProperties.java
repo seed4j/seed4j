@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.common.domain;
+package com.seed4j.modules.server.springboot.common;
 
 import com.seed4j.api.javaproperties.ApplicationPropertiesFile;
 

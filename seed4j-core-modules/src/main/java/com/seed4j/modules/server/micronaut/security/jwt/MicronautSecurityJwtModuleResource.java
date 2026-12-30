@@ -1,7 +1,7 @@
 package com.seed4j.modules.server.micronaut.security.jwt;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_JWT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_JWT;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModuleOrganization;

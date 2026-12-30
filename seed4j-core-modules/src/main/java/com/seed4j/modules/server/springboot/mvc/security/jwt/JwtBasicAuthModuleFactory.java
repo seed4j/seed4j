@@ -8,7 +8,7 @@ import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;

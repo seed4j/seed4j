@@ -221,22 +221,22 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.javatool.protobuf.ProtobufModuleResources
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.logback.domain.LogbackShortcuts
-      newFullyQualifiedTypeName: com.seed4j.modules.server.logback.domain.LogbackShortcuts
+      newFullyQualifiedTypeName: com.seed4j.modules.server.logback.LogbackShortcuts
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.micronaut.cache.MicronautCacheModuleResources
       newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.cache.MicronautCacheModuleResources
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.micronaut.common.domain.MicronautFeatureSlug
-      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.domain.MicronautFeatureSlug
+      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.MicronautFeatureSlug
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.micronaut.common.domain.MicronautLoggers
-      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.domain.MicronautLoggers
+      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.MicronautLoggers
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.micronaut.common.domain.MicronautModuleSlug
-      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug
+      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.MicronautModuleSlug
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.micronaut.common.domain.MicronautProperties
-      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.domain.MicronautProperties
+      newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.common.MicronautProperties
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.micronaut.core.MicronautCoreModuleResource
       newFullyQualifiedTypeName: com.seed4j.modules.server.micronaut.core.MicronautCoreModuleResource
@@ -272,7 +272,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.pagination.rest.RestPaginationModuleResource
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.sample.common.domain.BeersDomainShortcuts
-      newFullyQualifiedTypeName: com.seed4j.modules.server.sample.common.domain.BeersDomainShortcuts
+      newFullyQualifiedTypeName: com.seed4j.modules.server.sample.common.BeersDomainShortcuts
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.apidocumentation.openapicontract.OpenApiContractModuleResources
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.apidocumentation.openapicontract.OpenApiContractModuleResources
@@ -311,10 +311,10 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.cache.simple.SimpleCacheModuleResource
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.common.domain.SpringBootLoggers
-      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers
+      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.common.SpringBootLoggers
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.common.domain.SpringBootProperties
-      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.common.domain.SpringBootProperties
+      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.common.SpringBootProperties
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.core.SpringBootCoreModuleResource
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.core.SpringBootCoreModuleResource
@@ -326,7 +326,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.cucumberauthentication.CucumberAuthenticationModuleResources
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.cucumbercommon.domain.CucumbersModules
-      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.cucumbercommon.domain.CucumbersModules
+      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.cucumbercommon.CucumbersModules
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.database.cassandra.CassandraModuleResource
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.database.cassandra.CassandraModuleResource
@@ -413,7 +413,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.mvc.sample.mongopersistence.SampleMongoDBPersistenceModuleResource
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.mvc.security.common.domain.AuthenticationModuleFactory
-      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.mvc.security.common.domain.AuthenticationModuleFactory
+      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.mvc.security.common.AuthenticationModuleFactory
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.mvc.security.jwt.JwtAuthenticationModuleResources
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.mvc.security.jwt.JwtAuthenticationModuleResources
@@ -443,7 +443,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.seed4jextension.Seed4JExtensionModuleResource
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.springcloud.common.domain.SpringCloudModuleDependencies
-      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.springcloud.common.domain.SpringCloudModuleDependencies
+      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.springcloud.common.SpringCloudModuleDependencies
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.springcloud.configclient.SpringCloudConfigModuleResource
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.springcloud.configclient.SpringCloudConfigModuleResource
@@ -494,13 +494,13 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.setup.license.LicenseModuleResources
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.typescript.common.domain.EslintShortcuts
-      newFullyQualifiedTypeName: com.seed4j.modules.typescript.common.domain.EslintShortcuts
+      newFullyQualifiedTypeName: com.seed4j.modules.typescript.common.EslintShortcuts
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.typescript.common.domain.TsConfigShortcuts
-      newFullyQualifiedTypeName: com.seed4j.modules.typescript.common.domain.TsConfigShortcuts
+      newFullyQualifiedTypeName: com.seed4j.modules.typescript.common.TsConfigShortcuts
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.typescript.common.domain.VitestShortcuts
-      newFullyQualifiedTypeName: com.seed4j.modules.typescript.common.domain.VitestShortcuts
+      newFullyQualifiedTypeName: com.seed4j.modules.typescript.common.VitestShortcuts
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.typescript.core.TypescriptModuleResource
       newFullyQualifiedTypeName: com.seed4j.modules.typescript.core.TypescriptModuleResource

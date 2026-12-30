@@ -10,10 +10,10 @@ import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springMainLogger;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootLoggers.springTestLogger;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN_BOOTSTRAP;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST_BOOTSTRAP;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springMainLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN_BOOTSTRAP;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST_BOOTSTRAP;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;

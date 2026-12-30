@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.springcloud.common.domain;
+package com.seed4j.modules.server.springboot.springcloud.common;
 
 import static com.seed4j.api.Seed4JModule.groupId;
 

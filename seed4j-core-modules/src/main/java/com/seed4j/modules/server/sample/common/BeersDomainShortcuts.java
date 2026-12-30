@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.sample.common.domain;
+package com.seed4j.modules.server.sample.common;
 
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;

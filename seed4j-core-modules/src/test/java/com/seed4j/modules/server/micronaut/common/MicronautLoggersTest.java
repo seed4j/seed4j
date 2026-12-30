@@ -1,8 +1,8 @@
-package com.seed4j.modules.server.micronaut.common.domain;
+package com.seed4j.modules.server.micronaut.common;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautLoggers.micronautMainLogger;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautLoggers.micronautTestLogger;
+import static com.seed4j.modules.server.micronaut.common.MicronautLoggers.micronautMainLogger;
+import static com.seed4j.modules.server.micronaut.common.MicronautLoggers.micronautTestLogger;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.test.Seed4JModulesAssertions.fileFromClasspath;
 

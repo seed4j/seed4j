@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.mvc.security.common.domain;
+package com.seed4j.modules.server.springboot.mvc.security.common;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import static com.seed4j.api.Seed4JModule.artifactId;

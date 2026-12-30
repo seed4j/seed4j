@@ -1,4 +1,4 @@
-package com.seed4j.modules.typescript.common.domain;
+package com.seed4j.modules.typescript.common;
 
 import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.api.Seed4JModule.text;

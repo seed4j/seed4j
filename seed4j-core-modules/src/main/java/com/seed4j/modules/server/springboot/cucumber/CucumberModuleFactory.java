@@ -6,7 +6,7 @@ import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
-import static com.seed4j.modules.server.springboot.cucumbercommon.domain.CucumbersModules.cucumberModuleBuilder;
+import static com.seed4j.modules.server.springboot.cucumbercommon.CucumbersModules.cucumberModuleBuilder;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;

@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.micronaut.common.domain;
+package com.seed4j.modules.server.micronaut.common;
 
 import com.seed4j.api.resource.Seed4JFeatureSlugFactory;
 

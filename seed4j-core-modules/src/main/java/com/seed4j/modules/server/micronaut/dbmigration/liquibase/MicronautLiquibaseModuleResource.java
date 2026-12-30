@@ -1,8 +1,8 @@
 package com.seed4j.modules.server.micronaut.dbmigration.liquibase;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautFeatureSlug.MICRONAUT_DATABASE_MIGRATION;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_LIQUIBASE;
+import static com.seed4j.modules.server.micronaut.common.MicronautFeatureSlug.MICRONAUT_DATABASE_MIGRATION;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_LIQUIBASE;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModuleOrganization;

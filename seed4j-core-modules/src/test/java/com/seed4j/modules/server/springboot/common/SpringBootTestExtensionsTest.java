@@ -1,7 +1,7 @@
-package com.seed4j.modules.server.springboot.common.domain;
+package com.seed4j.modules.server.springboot.common;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootTestExtensions.integrationTestExtension;
+import static com.seed4j.modules.server.springboot.common.SpringBootTestExtensions.integrationTestExtension;
 import static com.seed4j.test.Seed4JModulesAssertions.ModuleFile;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.test.TestFileUtils.tmpDirForTest;

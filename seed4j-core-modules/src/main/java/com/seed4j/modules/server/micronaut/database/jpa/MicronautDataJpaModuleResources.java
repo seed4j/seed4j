@@ -1,11 +1,11 @@
 package com.seed4j.modules.server.micronaut.database.jpa;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautFeatureSlug.MICRONAUT_JPA_PERSISTENCE;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_JPA_MARIADB;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_JPA_MSSQL;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_JPA_MYSQL;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_JPA_POSTGRESQL;
+import static com.seed4j.modules.server.micronaut.common.MicronautFeatureSlug.MICRONAUT_JPA_PERSISTENCE;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_JPA_MARIADB;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_JPA_MSSQL;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_JPA_MYSQL;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_JPA_POSTGRESQL;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModuleOrganization;

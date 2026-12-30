@@ -8,9 +8,9 @@ import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautLoggers.micronautMainLogger;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautLoggers.micronautTestLogger;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
+import static com.seed4j.modules.server.micronaut.common.MicronautLoggers.micronautMainLogger;
+import static com.seed4j.modules.server.micronaut.common.MicronautLoggers.micronautTestLogger;
+import static com.seed4j.modules.server.micronaut.common.MicronautProperties.MICRONAUT_MAIN;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;

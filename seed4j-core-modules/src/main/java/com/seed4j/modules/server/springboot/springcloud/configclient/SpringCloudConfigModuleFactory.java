@@ -7,10 +7,10 @@ import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN_BOOTSTRAP;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST_BOOTSTRAP;
-import static com.seed4j.modules.server.springboot.springcloud.common.domain.SpringCloudModuleDependencies.SPRING_CLOUD_GROUP;
-import static com.seed4j.modules.server.springboot.springcloud.common.domain.SpringCloudModuleDependencies.springCloudDependenciesManagement;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN_BOOTSTRAP;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST_BOOTSTRAP;
+import static com.seed4j.modules.server.springboot.springcloud.common.SpringCloudModuleDependencies.SPRING_CLOUD_GROUP;
+import static com.seed4j.modules.server.springboot.springcloud.common.SpringCloudModuleDependencies.springCloudDependenciesManagement;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;

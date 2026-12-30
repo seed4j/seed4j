@@ -12,9 +12,9 @@ import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_MAIN;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootProperties.SPRING_TEST;
-import static com.seed4j.modules.server.springboot.common.domain.SpringBootTestExtensions.integrationTestExtension;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.common.SpringBootTestExtensions.integrationTestExtension;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;

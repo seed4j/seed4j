@@ -1,9 +1,9 @@
 package com.seed4j.modules.server.micronaut.cache;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautFeatureSlug.MICRONAUT_CACHE;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_CACHE_CAFFEINE;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_CACHE_REDIS;
+import static com.seed4j.modules.server.micronaut.common.MicronautFeatureSlug.MICRONAUT_CACHE;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_CACHE_CAFFEINE;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_CACHE_REDIS;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModuleOrganization;

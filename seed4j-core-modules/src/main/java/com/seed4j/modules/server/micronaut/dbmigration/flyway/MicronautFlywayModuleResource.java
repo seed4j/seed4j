@@ -1,8 +1,8 @@
 package com.seed4j.modules.server.micronaut.dbmigration.flyway;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautFeatureSlug.MICRONAUT_DATABASE_MIGRATION;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT_FLYWAY;
+import static com.seed4j.modules.server.micronaut.common.MicronautFeatureSlug.MICRONAUT_DATABASE_MIGRATION;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT_FLYWAY;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModuleOrganization;

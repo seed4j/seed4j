@@ -6,7 +6,7 @@ import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
-import static com.seed4j.modules.server.sample.common.domain.BeersDomainShortcuts.beersDomain;
+import static com.seed4j.modules.server.sample.common.BeersDomainShortcuts.beersDomain;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;

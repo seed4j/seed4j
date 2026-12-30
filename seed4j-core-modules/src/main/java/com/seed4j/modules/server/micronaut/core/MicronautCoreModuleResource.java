@@ -1,6 +1,6 @@
 package com.seed4j.modules.server.micronaut.core;
 
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautModuleSlug.MICRONAUT;
+import static com.seed4j.modules.server.micronaut.common.MicronautModuleSlug.MICRONAUT;
 import static com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug.JAVA_BASE;
 import static com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug.MAVEN_JAVA;
 

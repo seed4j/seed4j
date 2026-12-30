@@ -1,10 +1,10 @@
-package com.seed4j.modules.server.micronaut.common.domain;
+package com.seed4j.modules.server.micronaut.common;
 
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautProperties.MICRONAUT_MAIN;
-import static com.seed4j.modules.server.micronaut.common.domain.MicronautProperties.MICRONAUT_TEST;
+import static com.seed4j.modules.server.micronaut.common.MicronautProperties.MICRONAUT_MAIN;
+import static com.seed4j.modules.server.micronaut.common.MicronautProperties.MICRONAUT_TEST;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModule;
 
 import com.seed4j.api.Seed4JModule;

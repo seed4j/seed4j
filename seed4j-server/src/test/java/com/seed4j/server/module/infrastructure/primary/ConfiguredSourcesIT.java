@@ -65,21 +65,31 @@ class ConfiguredSourcesIT {
 
   @Test
   void shouldCloseEngineWithContext() {
-    ConfigurableApplicationContext context = new SpringApplicationBuilder(Seed4JApp.class)
-      .web(WebApplicationType.NONE)
-      .properties(
-        "seed4j.sources-from-classpath=false",
-        "seed4j.sources[0].path=" + CoreModulesSource.path(),
-        "seed4j.sources[0].dependencies[0]=" + CoreModulesSource.dependencies().get(0),
-        "seed4j.sources[0].dependencies[1]=" + CoreModulesSource.dependencies().get(1)
-      )
-      .run();
-    URLClassLoader loader = (URLClassLoader) context.getBean(Seed4JEngine.class).modules().get(INIT).factory().getClass().getClassLoader();
-    assertThat(loader.findResource(PROVIDERS)).isNotNull();
+    // command line arguments: they have precedence over the configuration files, unlike the default properties
+    try (
+      ConfigurableApplicationContext context = new SpringApplicationBuilder(Seed4JApp.class)
+        .web(WebApplicationType.NONE)
+        .run(
+          "--seed4j.sources-from-classpath=false",
+          "--seed4j.sources[0].path=" + CoreModulesSource.path(),
+          "--seed4j.sources[0].dependencies[0]=" + CoreModulesSource.dependencies().get(0),
+          "--seed4j.sources[0].dependencies[1]=" + CoreModulesSource.dependencies().get(1),
+          "--seed4j.sources-resolution.cache-folder=" + cache
+        )
+    ) {
+      URLClassLoader loader = (URLClassLoader) context
+        .getBean(Seed4JEngine.class)
+        .modules()
+        .get(INIT)
+        .factory()
+        .getClass()
+        .getClassLoader();
+      assertThat(loader.findResource(PROVIDERS)).isNotNull();
 
-    context.close();
+      context.close();
 
-    assertThat(loader.findResource(PROVIDERS)).isNull();
+      assertThat(loader.findResource(PROVIDERS)).isNull();
+    }
   }
 
   private static String realPath(Path path) {

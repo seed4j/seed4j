@@ -50,10 +50,14 @@ record Seed4JEngineProperties(
       }
 
       if (path != null && coordinate == null) {
-        return Seed4JDeclaredSource.path(Path.of(path), dependencies.stream().map(Path::of).toList());
+        return Seed4JDeclaredSource.path(absolute(path), dependencies.stream().map(SourceProperties::absolute).toList());
       }
 
       throw new InvalidSourcePropertiesException(index);
+    }
+
+    private static Path absolute(String path) {
+      return Path.of(path).toAbsolutePath();
     }
   }
 

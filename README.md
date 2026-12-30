@@ -330,7 +330,7 @@ default list, so declare `seed4j-core-modules` too:
 ```yaml
 services:
   seed4j:
-    image: seed4j/seed4j:latest
+    image: seed4j/seed4j:3.0.0
     ports:
       - 1339:1339
     environment:
@@ -350,6 +350,10 @@ repositories of a `settings.xml` mounted in the container and set with `SEED4J_S
 `seed4j-repository` volume, it is downloaded once; with the `seed4j-cache` volume, the following starts reuse the
 resolution without any Maven work. The other options of `seed4j.sources-resolution` are set the same way, for example
 `SEED4J_SOURCESRESOLUTION_OFFLINE: 'true'`.
+
+Docker fills a named volume with the content of the image only when the volume is empty: when you change the image
+version, change the `seed4j-core-modules` coordinate to the same version and recreate the `seed4j-repository` volume
+(`docker compose down --volumes`), or the new version is downloaded at the first start.
 
 ## e2e tests
 

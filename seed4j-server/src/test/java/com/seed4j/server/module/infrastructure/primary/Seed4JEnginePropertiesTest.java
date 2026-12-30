@@ -28,9 +28,20 @@ class Seed4JEnginePropertiesTest {
 
   @Test
   void shouldDeclarePathSourceWithDependencies() {
+    Path extension = Path.of("ext.jar").toAbsolutePath();
+    Path library = Path.of("lib.jar").toAbsolutePath();
+    Seed4JEngineProperties properties = properties(List.of(new SourceProperties(null, extension.toString(), List.of(library.toString()))));
+
+    assertThat(properties.declaredSources()).containsExactly(Seed4JDeclaredSource.path(extension, List.of(library)));
+  }
+
+  @Test
+  void shouldResolveRelativePathsAgainstWorkingDirectory() {
     Seed4JEngineProperties properties = properties(List.of(new SourceProperties(null, "ext.jar", List.of("lib.jar"))));
 
-    assertThat(properties.declaredSources()).containsExactly(Seed4JDeclaredSource.path(Path.of("ext.jar"), List.of(Path.of("lib.jar"))));
+    assertThat(properties.declaredSources()).containsExactly(
+      Seed4JDeclaredSource.path(Path.of("ext.jar").toAbsolutePath(), List.of(Path.of("lib.jar").toAbsolutePath()))
+    );
   }
 
   @Test
@@ -40,7 +51,7 @@ class Seed4JEnginePropertiesTest {
     );
 
     assertThat(properties.declaredSources()).containsExactly(
-      Seed4JDeclaredSource.path(Path.of("ext.jar"), List.of()),
+      Seed4JDeclaredSource.path(Path.of("ext.jar").toAbsolutePath(), List.of()),
       Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0")
     );
   }

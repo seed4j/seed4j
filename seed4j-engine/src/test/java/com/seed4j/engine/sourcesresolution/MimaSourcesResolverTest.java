@@ -55,6 +55,26 @@ class MimaSourcesResolverTest {
   }
 
   @Test
+  void shouldFindSeed4JApiAmongOtherDependencies() {
+    TestRepository repository = TestRepository.in(folder);
+    Path util = repository.installLibrary("org.other:util:1.0.0", "");
+    Path coreModules = repository.installLibrary("com.seed4j:seed4j-core-modules:3.0.0", "");
+    repository.installLibrary(
+      "com.example:ext:1.0.0",
+      dependencies(
+        dependency("org.other:util:1.0.0", "compile"),
+        dependency("com.seed4j:seed4j-core-modules:3.0.0", "compile"),
+        dependency("com.seed4j:seed4j-api:3.2.0", "provided")
+      )
+    );
+
+    ResolvedSource resolved = resolve(repository, EXT).getFirst();
+
+    assertThat(resolved.dependencies()).containsExactlyInAnyOrder(util, coreModules);
+    assertThat(resolved.apiVersion()).isEqualTo(new Seed4JApiVersion(3, 2));
+  }
+
+  @Test
   void shouldReadSeed4JApiVersionFromProperty() {
     TestRepository repository = TestRepository.in(folder);
     repository.installLibrary(

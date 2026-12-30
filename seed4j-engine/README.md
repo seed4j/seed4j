@@ -63,6 +63,42 @@ given order. A path that does not exist, a source declared twice, a provider tha
 declaring no module nor dependencies versions stops the engine. The engine keeps the jars of these sources open: close it
 (`Seed4JEngine` is `AutoCloseable`) when it is not used anymore.
 
+A source can also be declared by its Maven coordinate: the engine resolves its jar and its runtime dependencies (without
+seed4j-api) from the Maven repositories, and keeps the declared order between path and coordinate sources:
+
+```java
+Seed4JEngine engine = Seed4JEngine.builder()
+  .sources(
+    List.of(
+      Seed4JDeclaredSource.coordinate("com.seed4j:seed4j-core-modules:3.0.0"),
+      Seed4JDeclaredSource.coordinate("com.example:my-extension:1.2.0")
+    )
+  )
+  .build();
+```
+
+By default, the resolution uses the Maven settings and local repository of the user (`~/.m2/settings.xml`,
+`~/.m2/repository`), online: the repositories, mirrors, proxies and credentials of the settings apply. Change them with
+`sourcesResolution(...)`:
+
+```java
+Seed4JEngine engine = Seed4JEngine.builder()
+  .sources(List.of(Seed4JDeclaredSource.coordinate("com.example:my-extension:1.2.0")))
+  .sourcesResolution(Seed4JSourcesResolution.defaults().offline(true).cacheFolder(Path.of("/var/cache/seed4j")))
+  .build();
+```
+
+The resolution is kept in `sources-resolution.json` of the cache folder (`~/.cache/seed4j` by default): a start with the
+same coordinates and options reads it and does no Maven work, until a jar of the cache disappears. A resolution with a
+snapshot coordinate (`-SNAPSHOT`) is done again after the snapshots refresh delay (one day by default, as Maven does,
+`snapshotsRefresh(...)` to change it): delete the cache folder to get a just published snapshot.
+
+A source is built with a version of seed4j-api: the engine runs it if the application provides seed4j-api with the same
+major version and the same or a later minor version (the patch version doesn't matter): an extension built with
+seed4j-api 3.1 runs with seed4j-api 3.1 or 3.4, not 3.0 nor 4.0. A coordinate that can't be resolved (its error names
+the repositories used), a source not depending on seed4j-api or depending on a seed4j-api the application can't run
+stops the engine.
+
 ## Apply modules
 
 ```java

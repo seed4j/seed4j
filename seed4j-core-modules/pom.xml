@@ -77,6 +77,35 @@
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- generic helpers and slugs for the extensions, which embed it: no provider, no seed4j-core-modules version -->
+            <id>toolkit</id>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+            <configuration>
+              <classifier>toolkit</classifier>
+              <includes>
+                <include>com/seed4j/modules/shared/slug/**</include>
+                <include>com/seed4j/modules/typescript/common/**</include>
+                <include>com/seed4j/modules/server/springboot/common/**</include>
+                <include>com/seed4j/modules/server/micronaut/common/**</include>
+                <include>com/seed4j/modules/server/logback/LogbackShortcuts*.class</include>
+                <include>com/seed4j/modules/server/sample/common/**</include>
+                <include>com/seed4j/modules/server/springboot/mvc/security/common/**</include>
+                <include>com/seed4j/modules/server/springboot/database/common/**</include>
+                <include>generator/server/sample/feature/**</include>
+                <include>generator/server/springboot/mvc/security/common/**</include>
+                <include>generator/server/springboot/database/datasource/databaseType.md.mustache</include>
+              </includes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
       </plugin>
       <plugin>

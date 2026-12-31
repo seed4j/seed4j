@@ -1,6 +1,5 @@
 package com.seed4j.modules.server.springboot.database.datasource;
 
-import static com.seed4j.api.Seed4JModule.artifactId;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.lineBeforeText;

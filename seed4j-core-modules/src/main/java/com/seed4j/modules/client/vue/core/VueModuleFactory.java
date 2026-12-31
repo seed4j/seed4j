@@ -3,6 +3,11 @@ package com.seed4j.modules.client.vue.core;
 import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.VUE;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitCommands;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 import static com.seed4j.modules.typescript.common.EslintShortcuts.eslintTypescriptRule;
 import static com.seed4j.modules.typescript.common.TsConfigShortcuts.tsConfigCompilerOption;
 import static com.seed4j.modules.typescript.common.VitestShortcuts.vitestCoverageExclusion;
@@ -35,8 +40,8 @@ class VueModuleFactory {
   Seed4JModule buildModule(Seed4JModuleProperties properties) {
     // @formatter:off
     return moduleBuilder(properties)
-      .preCommitActions(stagedFilesFilter("{src/**/,}*.{ts,vue}"), preCommitCommands("eslint --fix", "prettier --write"))
-      .documentation(documentationTitle("Vue"), DOCUMENTATION_SOURCE.file("vue.md"))
+      .with(preCommitActions(stagedFilesFilter("{src/**/,}*.{ts,vue}"), preCommitCommands("eslint --fix", "prettier --write")))
+      .with(documentation(documentationTitle("Vue"), DOCUMENTATION_SOURCE.file("vue.md")))
       .packageJson()
         .removeDevDependency(packageName("@tsconfig/recommended"))
         .addDependency(packageName("vue"), VUE)

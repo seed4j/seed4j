@@ -7,12 +7,13 @@ import static com.seed4j.api.Seed4JModule.lineBeforeText;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.packageName;
 import static com.seed4j.api.Seed4JModule.path;
-import static com.seed4j.api.Seed4JModule.preCommitCommands;
 import static com.seed4j.api.Seed4JModule.scriptCommand;
 import static com.seed4j.api.Seed4JModule.scriptKey;
-import static com.seed4j.api.Seed4JModule.stagedFilesFilter;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitCommands;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.file.Seed4JDestination;
@@ -60,8 +61,8 @@ class TikuiModuleFactory {
   Seed4JModule buildModule(Seed4JModuleProperties properties) {
     // @formatter:off
     return moduleBuilder(properties)
-      .preCommitActions(stagedFilesFilter("*.pug"), preCommitCommands("prettier --write"))
-      .preCommitActions(stagedFilesFilter("*.{css,scss}"), preCommitCommands("stylelint --fix --allow-empty-input", "prettier --write"))
+      .with(preCommitActions(stagedFilesFilter("*.pug"), preCommitCommands("prettier --write")))
+      .with(preCommitActions(stagedFilesFilter("*.{css,scss}"), preCommitCommands("stylelint --fix --allow-empty-input", "prettier --write")))
       .packageJson()
         .addDependency(packageName("@tikui/core"), COMMON)
         .addDevDependency(packageName("@prettier/plugin-pug"), COMMON)

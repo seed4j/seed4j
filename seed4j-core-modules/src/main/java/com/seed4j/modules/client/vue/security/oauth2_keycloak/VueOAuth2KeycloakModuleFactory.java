@@ -1,6 +1,5 @@
 package com.seed4j.modules.client.vue.security.oauth2_keycloak;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.lineBeforeText;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -8,6 +7,8 @@ import static com.seed4j.api.Seed4JModule.packageName;
 import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Indentation;
 import com.seed4j.api.Seed4JModule;
@@ -59,8 +60,8 @@ class VueOAuth2KeycloakModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Vue OAuth2 Keycloak Authentication Components"),
-                      DOCUMENTATION_SOURCE.template("vue-oauth2-keycloak-authentication-components.md"))
+      .with(documentation(documentationTitle("Vue OAuth2 Keycloak Authentication Components"),
+                      DOCUMENTATION_SOURCE.template("vue-oauth2-keycloak-authentication-components.md")))
       .packageJson()
         .addDependency(packageName("keycloak-js"), COMMON)
         .and()

@@ -34,6 +34,10 @@ class RecipeTest implements RewriteTest {
         return new Seed4JModuleBuilder();
       }
 
+      public static DocumentationTitle documentationTitle(String title) {
+        return new DocumentationTitle(title);
+      }
+
       public static class Seed4JModuleBuilder {
 
         public Seed4JModuleBuilder apply(java.util.function.Consumer<Seed4JModuleBuilder> customizer) {
@@ -45,6 +49,11 @@ class RecipeTest implements RewriteTest {
         }
       }
     }
+    """,
+    """
+    package com.seed4j.module.domain;
+
+    public record DocumentationTitle(String title) {}
     """,
     """
     package com.seed4j.module.domain.landscape;
@@ -407,6 +416,42 @@ class RecipeTest implements RewriteTest {
         class MyModuleExtension {
 
           void extend(Seed4JModule.Seed4JModuleBuilder builder) {}
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldMoveReadmeShortcutsToToolkit() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.module.domain.Seed4JModule.documentationTitle;
+
+        import com.seed4j.module.domain.DocumentationTitle;
+
+        class MyDocumentation {
+
+          DocumentationTitle title() {
+            return documentationTitle("My doc");
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import com.seed4j.modules.shared.readme.DocumentationTitle;
+
+        import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
+
+        class MyDocumentation {
+
+          DocumentationTitle title() {
+            return documentationTitle("My doc");
+          }
         }
         """
       )

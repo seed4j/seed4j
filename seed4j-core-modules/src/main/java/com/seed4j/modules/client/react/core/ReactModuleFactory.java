@@ -8,16 +8,17 @@ import static com.seed4j.api.Seed4JModule.lineBeforeText;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.packageName;
 import static com.seed4j.api.Seed4JModule.path;
-import static com.seed4j.api.Seed4JModule.preCommitCommands;
 import static com.seed4j.api.Seed4JModule.regex;
 import static com.seed4j.api.Seed4JModule.scriptCommand;
 import static com.seed4j.api.Seed4JModule.scriptKey;
-import static com.seed4j.api.Seed4JModule.stagedFilesFilter;
 import static com.seed4j.api.Seed4JModule.text;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.replacement.ReplacementCondition.always;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.REACT;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitCommands;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
 import static com.seed4j.modules.typescript.common.EslintShortcuts.eslintTypescriptRule;
 import static com.seed4j.modules.typescript.common.TsConfigShortcuts.tsConfigCompilerOption;
 import static com.seed4j.modules.typescript.common.VitestShortcuts.vitestCoverageExclusion;
@@ -63,7 +64,7 @@ class ReactModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .preCommitActions(stagedFilesFilter("{src/**/,}*.{ts,tsx}"), preCommitCommands("eslint --fix", "prettier --write"))
+      .with(preCommitActions(stagedFilesFilter("{src/**/,}*.{ts,tsx}"), preCommitCommands("eslint --fix", "prettier --write")))
       .packageJson()
         .removeDevDependency(packageName("@tsconfig/recommended"))
         .addDevDependency(packageName("@testing-library/dom"), REACT)

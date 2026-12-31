@@ -1,7 +1,6 @@
 package com.seed4j.modules.ci.sonarqube;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.packageName;
@@ -10,6 +9,8 @@ import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
 import static com.seed4j.api.mavenplugin.MavenBuildPhase.INITIALIZE;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;
@@ -60,7 +61,7 @@ class SonarQubeModuleFactory {
 
     // @formatter:off
     return commonModuleFiles(properties)
-      .documentation(documentationTitle("sonar"), SOURCE.template("typescript/sonar.md"))
+      .with(documentation(documentationTitle("sonar"), SOURCE.template("typescript/sonar.md")))
       .packageJson()
         .addDevDependency(packageName("@sonar/scan"), COMMON)
         .and()
@@ -96,7 +97,7 @@ class SonarQubeModuleFactory {
 
     // @formatter:off
     return commonModuleFiles(properties)
-      .documentation(documentationTitle("sonar"), SOURCE.template("sonar.md"))
+      .with(documentation(documentationTitle("sonar"), SOURCE.template("sonar.md")))
       .mavenPlugins()
         .pluginManagement(propertiesPlugin())
         .plugin(propertiesPluginBuilder().build())

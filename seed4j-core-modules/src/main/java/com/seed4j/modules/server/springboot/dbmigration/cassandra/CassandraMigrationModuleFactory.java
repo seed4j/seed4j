@@ -1,7 +1,6 @@
 package com.seed4j.modules.server.springboot.dbmigration.cassandra;
 
 import static com.seed4j.api.Seed4JModule.dockerComposeFile;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -10,6 +9,8 @@ import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
 import static com.seed4j.api.Seed4JModule.toSrcMainResources;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;
@@ -45,7 +46,7 @@ class CassandraMigrationModuleFactory {
       .context()
         .put("cassandraDockerImage", dockerImages.get(CASSANDRA).fullName())
         .and()
-      .documentation(documentationTitle("Cassandra Migration"), SOURCE.file("cassandra-migration.md"))
+      .with(documentation(documentationTitle("Cassandra Migration"), SOURCE.file("cassandra-migration.md")))
       .startupCommands()
         .dockerCompose("src/main/docker/cassandra-migration.yml")
         .and()

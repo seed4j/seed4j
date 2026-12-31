@@ -1,10 +1,11 @@
 package com.seed4j.modules.server.pagination.rest;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -33,7 +34,7 @@ class RestPaginationModuleFactory {
       .context()
         .put("baseName", baseName)
         .and()
-      .documentation(documentationTitle("Rest pagination"), SOURCE.template("rest-pagination.md"))
+      .with(documentation(documentationTitle("Rest pagination"), SOURCE.template("rest-pagination.md")))
       .files()
         .add(MAIN_SOURCE.template("RestAppPage.java"), mainDestination.append("Rest" + baseName + "Page.java"))
         .add(MAIN_SOURCE.template("RestAppPageable.java"), mainDestination.append("Rest" + baseName + "Pageable.java"))

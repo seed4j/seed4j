@@ -1,12 +1,13 @@
 package com.seed4j.modules.server.springboot.cucumber;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.modules.server.springboot.cucumbercommon.CucumbersModules.cucumberModuleBuilder;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -29,7 +30,7 @@ class CucumberModuleFactory {
     .context()
       .put("baseName", baseName)
       .and()
-    .documentation(documentationTitle("Cucumber"), SOURCE.template("cucumber.md"))
+    .with(documentation(documentationTitle("Cucumber"), SOURCE.template("cucumber.md")))
     .files()
       .nullMarkedJavaPackage(destination)
       .nullMarkedJavaPackage(destination.append("rest"))

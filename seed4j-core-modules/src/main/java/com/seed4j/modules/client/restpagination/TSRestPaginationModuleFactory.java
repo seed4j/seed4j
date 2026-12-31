@@ -1,9 +1,10 @@
 package com.seed4j.modules.client.restpagination;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -22,7 +23,7 @@ class TSRestPaginationModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("rest-page"), SOURCE.file("rest-page.md"))
+      .with(documentation(documentationTitle("rest-page"), SOURCE.file("rest-page.md")))
       .files()
         .add(SOURCE.template("RestPage.ts"), MAIN_DESTINATION.append("RestPage.ts"))
         .add(SOURCE.template("RestPage.spec.ts"), TEST_DESTINATION.append("RestPage.spec.ts"))

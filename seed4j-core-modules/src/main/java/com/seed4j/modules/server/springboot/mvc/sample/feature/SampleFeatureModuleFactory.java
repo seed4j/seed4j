@@ -1,12 +1,13 @@
 package com.seed4j.modules.server.springboot.mvc.sample.feature;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.modules.server.sample.common.BeersDomainShortcuts.beersDomain;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -42,7 +43,7 @@ class SampleFeatureModuleFactory {
       .context()
         .put("baseName", properties.projectBaseName().capitalized())
         .and()
-      .documentation(documentationTitle("Sample"), SOURCE.file("sample.md"))
+      .with(documentation(documentationTitle("Sample"), SOURCE.file("sample.md")))
       .with(beersDomain(properties))
       .files()
       .nullMarkedJavaPackage(mainDestination.append(APPLICATION))

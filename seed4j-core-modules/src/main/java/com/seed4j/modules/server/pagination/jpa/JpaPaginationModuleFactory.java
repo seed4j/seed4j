@@ -1,10 +1,11 @@
 package com.seed4j.modules.server.pagination.jpa;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -35,7 +36,7 @@ class JpaPaginationModuleFactory {
       .context()
         .put("baseName", baseName)
         .and()
-      .documentation(documentationTitle("Jpa pages"), SOURCE.template("jpa-pages.md"))
+      .with(documentation(documentationTitle("Jpa pages"), SOURCE.template("jpa-pages.md")))
       .files()
         .add(MAIN_SOURCE.template("AppPages.java"), mainDestination.append(baseName + "Pages.java"))
         .nullMarkedJavaPackage(mainDestination)

@@ -1,4 +1,4 @@
-package com.seed4j.api;
+package com.seed4j.modules.shared.lintstaged;
 
 import static java.util.stream.Collectors.joining;
 

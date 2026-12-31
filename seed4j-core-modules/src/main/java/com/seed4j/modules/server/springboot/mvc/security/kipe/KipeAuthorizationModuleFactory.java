@@ -1,10 +1,11 @@
 package com.seed4j.modules.server.springboot.mvc.security.kipe;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -34,7 +35,7 @@ class KipeAuthorizationModuleFactory {
       .context()
         .put("baseName", baseName)
         .and()
-      .documentation(documentationTitle("Kipe authorization"), SOURCE.template("kipe-authorization.md"))
+      .with(documentation(documentationTitle("Kipe authorization"), SOURCE.template("kipe-authorization.md")))
       .files()
         .add(MAIN_SOURCE.template("package-info.java"), mainDestination.append("package-info.java"))
         .nullMarkedJavaPackage(mainDestination.append(APPLICATION))

@@ -4,6 +4,18 @@ displayName: Migrate to the seed4j-api 3.0 packages
 description: Moves the seed4j-api types from com.seed4j.module.domain and com.seed4j.shared.error.domain to com.seed4j.api.
 recipeList:
   - com.seed4j.api.StaticStarImport_Seed4JModule
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: 'com.seed4j.module.domain.Seed4JModule documentationTitle(String)'
+      fullyQualifiedTargetTypeName: com.seed4j.modules.shared.readme.ReadmeShortcuts
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: 'com.seed4j.module.domain.Seed4JModule localEnvironment(String)'
+      fullyQualifiedTargetTypeName: com.seed4j.modules.shared.readme.ReadmeShortcuts
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: 'com.seed4j.module.domain.Seed4JModule stagedFilesFilter(String)'
+      fullyQualifiedTargetTypeName: com.seed4j.modules.shared.lintstaged.LintStagedShortcuts
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: 'com.seed4j.module.domain.Seed4JModule preCommitCommands(..)'
+      fullyQualifiedTargetTypeName: com.seed4j.modules.shared.lintstaged.LintStagedShortcuts
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: com.seed4j.shared.error.domain.ErrorStatus.INTERNAL_SERVER_ERROR
       fullyQualifiedConstantName: com.seed4j.api.error.ErrorCause.TECHNICAL
@@ -34,7 +46,7 @@ recipeList:
       fullyQualifiedConstantName: com.seed4j.module.domain.nodejs.NodePackagesVersionSource.COMMON
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.DocumentationTitle
-      newFullyQualifiedTypeName: com.seed4j.api.DocumentationTitle
+      newFullyQualifiedTypeName: com.seed4j.modules.shared.readme.DocumentationTitle
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.GeneratedProjectRepository
       newFullyQualifiedTypeName: com.seed4j.api.GeneratedProjectRepository
@@ -46,7 +58,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.api.InvalidSeed4JSlugException
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.LocalEnvironment
-      newFullyQualifiedTypeName: com.seed4j.api.LocalEnvironment
+      newFullyQualifiedTypeName: com.seed4j.modules.shared.readme.LocalEnvironment
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.LogLevel
       newFullyQualifiedTypeName: com.seed4j.api.LogLevel
@@ -55,7 +67,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.api.ModuleErrorKey
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.PreCommitCommands
-      newFullyQualifiedTypeName: com.seed4j.api.PreCommitCommands
+      newFullyQualifiedTypeName: com.seed4j.modules.shared.lintstaged.PreCommitCommands
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.ProjectFiles
       newFullyQualifiedTypeName: com.seed4j.api.ProjectFiles
@@ -78,9 +90,6 @@ recipeList:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.Seed4JModulePreActions
       newFullyQualifiedTypeName: com.seed4j.api.Seed4JModulePreActions
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: com.seed4j.module.domain.Seed4JModuleShortcuts
-      newFullyQualifiedTypeName: com.seed4j.api.Seed4JModuleShortcuts
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.Seed4JModuleSlug
       newFullyQualifiedTypeName: com.seed4j.api.Seed4JModuleSlug
   - org.openrewrite.java.ChangeType:
@@ -97,7 +106,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.api.Seed4JSlug
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.StagedFilesFilter
-      newFullyQualifiedTypeName: com.seed4j.api.StagedFilesFilter
+      newFullyQualifiedTypeName: com.seed4j.modules.shared.lintstaged.StagedFilesFilter
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.module.domain.buildproperties.BuildProperty
       newFullyQualifiedTypeName: com.seed4j.api.buildproperties.BuildProperty

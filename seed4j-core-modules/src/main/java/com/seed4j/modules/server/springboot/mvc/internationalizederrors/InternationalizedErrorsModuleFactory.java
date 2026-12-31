@@ -1,12 +1,13 @@
 package com.seed4j.modules.server.springboot.mvc.internationalizederrors;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -56,7 +57,7 @@ class InternationalizedErrorsModuleFactory {
       .javaDependencies()
         .addDependency(reflectionsDependency())
         .and()
-      .documentation(documentationTitle("Application errors"), SOURCE.template("documentation/application-errors.md.mustache"))
+      .with(documentation(documentationTitle("Application errors"), SOURCE.template("documentation/application-errors.md.mustache")))
       .files()
         .add(MAIN_SOURCE.template("ApplicationException.java"), mainDomainDestination.append(baseName + "Exception.java"))
         .batch(MAIN_SOURCE, mainDomainDestination)

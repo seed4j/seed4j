@@ -1,7 +1,6 @@
 package com.seed4j.modules.server.springboot.apidocumentation.springdoccore;
 
 import static com.seed4j.api.Seed4JModule.from;
-import static com.seed4j.api.Seed4JModule.localEnvironment;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
@@ -9,6 +8,7 @@ import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springMainLogger;
 import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.localEnvironment;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;
@@ -44,7 +44,7 @@ class SpringdocModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .localEnvironment(localEnvironment("- [Local API doc](http://localhost:" + properties.serverPort().get() + "/swagger-ui.html)"))
+      .with(localEnvironment(localEnvironment("- [Local API doc](http://localhost:" + properties.serverPort().get() + "/swagger-ui.html)")))
       .context()
         .put("baseNameLowercase", properties.projectBaseName().uncapitalized())
         .put("apiTitle", "Project API")

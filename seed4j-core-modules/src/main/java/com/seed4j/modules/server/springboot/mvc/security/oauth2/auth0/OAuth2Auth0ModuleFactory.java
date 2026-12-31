@@ -1,12 +1,13 @@
 package com.seed4j.modules.server.springboot.mvc.security.oauth2.auth0;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -30,7 +31,7 @@ class OAuth2Auth0ModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Auth0"), SOURCE.template("documentation/auth0.md.mustache"))
+      .with(documentation(documentationTitle("Auth0"), SOURCE.template("documentation/auth0.md.mustache")))
       .gitIgnore()
         .comment("OAuth 2.0")
         .pattern(AUTH0_SHELL_SCRIPT)

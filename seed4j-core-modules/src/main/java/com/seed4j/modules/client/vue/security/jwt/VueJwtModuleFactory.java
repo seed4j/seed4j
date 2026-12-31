@@ -1,6 +1,8 @@
 package com.seed4j.modules.client.vue.security.jwt;
 
 import static com.seed4j.api.Seed4JModule.*;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -41,8 +43,8 @@ class VueJwtModuleFactory {
       .context()
         .put("springBootJwtBasicAuthModule", Seed4JCoreModuleSlug.SPRING_BOOT_JWT_BASIC_AUTH.get())
         .and()
-      .documentation(documentationTitle("Vue JWT Authentication Components"),
-        DOCUMENTATION_SOURCE.template("vue-jwt-authentication-components.md"))
+      .with(documentation(documentationTitle("Vue JWT Authentication Components"),
+        DOCUMENTATION_SOURCE.template("vue-jwt-authentication-components.md")))
       .files()
         .batch(APP_SOURCE.append("auth"), MAIN_DESTINATION.append("auth"))
           .addTemplate("application/AuthProvider.ts")

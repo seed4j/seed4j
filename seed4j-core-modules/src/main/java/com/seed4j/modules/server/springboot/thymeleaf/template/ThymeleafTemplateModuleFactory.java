@@ -1,6 +1,5 @@
 package com.seed4j.modules.server.springboot.thymeleaf.template;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.fileStart;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.lineBeforeText;
@@ -15,6 +14,8 @@ import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainResources;
 import static com.seed4j.api.replacement.ReplacementCondition.notMatchingRegex;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JProjectFilePath;
@@ -93,7 +94,7 @@ class ThymeleafTemplateModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Thymeleaf"), DOCUMENTATION_SOURCE.template("thymeleaf.md"))
+      .with(documentation(documentationTitle("Thymeleaf"), DOCUMENTATION_SOURCE.template("thymeleaf.md")))
       .packageJson()
         .addDevDependency(packageName("@babel/cli"), COMMON)
         .addDevDependency(packageName("autoprefixer"), COMMON)

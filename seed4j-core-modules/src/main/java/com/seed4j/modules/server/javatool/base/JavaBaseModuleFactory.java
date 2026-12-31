@@ -1,13 +1,14 @@
 package com.seed4j.modules.server.javatool.base;
 
 import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -61,8 +62,8 @@ class JavaBaseModuleFactory {
       .context()
         .put("baseName", baseName)
         .and()
-      .documentation(documentationTitle("Package types"), MAIN_SOURCE.template("package-types.md"))
-      .documentation(documentationTitle("Assertions"), MAIN_SOURCE.template("assertions.md"))
+      .with(documentation(documentationTitle("Package types"), MAIN_SOURCE.template("package-types.md")))
+      .with(documentation(documentationTitle("Assertions"), MAIN_SOURCE.template("assertions.md")))
       .javaDependencies()
         .addDependency(groupId("org.jspecify"), artifactId("jspecify"), versionSlug("jspecify"))
         .addDependency(groupId("com.uber.nullaway"), artifactId("nullaway-annotations"), versionSlug("nullaway"))

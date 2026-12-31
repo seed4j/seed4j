@@ -1,8 +1,8 @@
-package com.seed4j.api;
+package com.seed4j.modules.shared.readme;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import com.seed4j.UnitTest;
+import com.seed4j.modules.UnitTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

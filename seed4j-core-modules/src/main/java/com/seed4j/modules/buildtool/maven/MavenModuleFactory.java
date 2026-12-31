@@ -8,6 +8,7 @@ import static com.seed4j.api.Seed4JModule.mavenPlugin;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.pluginExecution;
 import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.prerequisites;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -44,7 +45,7 @@ class MavenModuleFactory {
       .context()
         .put("dasherizedBaseName", properties.projectBaseName().kebabCase())
         .and()
-      .prerequisites(JAVA_PREREQUISITES)
+      .with(prerequisites(JAVA_PREREQUISITES))
       .files()
         .add(SOURCE.template("pom.xml"), to("pom.xml"))
         .and()

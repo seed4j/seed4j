@@ -64,8 +64,9 @@
     "@tikui/core": "9.1.0",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.2",
-    "@vitest/coverage-istanbul": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "2.6.0",
+    "ast-v8-to-istanbul": "1.1.1",
     "cpy-cli": "7.0.0",
     "eslint-plugin-playwright": "2.12.3",
     "fontello-cli": "0.6.2",
@@ -83,7 +84,6 @@
     "tikuidoc-tikui": "10.2.0",
     "typescript": "6.0.3",
     "vite": "8.4.6",
-    "vite-plugin-istanbul": "9.0.1",
     "vitest": "5.1.2",
     "vitest-sonar-reporter": "3.0.0",
     "vue-tsc": "3.4.4"

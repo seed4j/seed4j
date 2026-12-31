@@ -31,6 +31,11 @@ Seed4JEngine engine = Seed4JEngine.create();
 
 The application needs at least one module: the official modules, or an extension.
 
+Starting the engine with `seed4j-core-modules` and listing its modules takes about 360 ms in a new JVM (classes loading
+included, without AOT cache) and under 100 ms for the next starts in the same JVM (target: 500 ms).
+`EngineStartupTest`, in `seed4j-server`, measures it and logs the durations. The resolution of the module sources
+declared by Maven coordinates is not included: it is cached in `sources-resolution.json` (see [Module sources](#module-sources)).
+
 ## Module sources
 
 The engine finds the modules with `ServiceLoader`: each jar of the classpath declaring a `Seed4JModuleResourceProvider`

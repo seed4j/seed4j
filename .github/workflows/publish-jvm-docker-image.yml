@@ -39,8 +39,13 @@ jobs:
         with:
           context: .
           push: false
+          load: true
           tags: ${{ env.DOCKER_IMAGE_NAME }}:pr
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Start the Docker image without network
+        if: github.event_name == 'pull_request'
+        run: bash tests-ci/start_docker_container_offline.sh ${{ env.DOCKER_IMAGE_NAME }}:pr
 
       - name: Build and push Docker image for main
         if: github.ref == 'refs/heads/main'

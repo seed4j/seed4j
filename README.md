@@ -143,6 +143,9 @@ To launch tests and integration tests:
 ## GraalVM Native Support
 
 This project has been configured to let you generate either a lightweight container or a native executable. It is also possible to run your tests in a native image.
+
+A native image can't load classes at runtime: it contains the modules of `seed4j-core-modules` and ignores the
+`seed4j.sources` property, so it can't use extensions. Use the JVM jar or Docker image to add extensions.
 Lightweight Container with Cloud Native Buildpacks
 
 If you're already familiar with Spring Boot container images support, this is the easiest way to get started.
@@ -247,16 +250,39 @@ You can run the project using Maven, as `spring-boot:run` is the default target:
 ./mvnw
 ```
 
-Or, first, you can package as jar:
+It uses the modules of `seed4j-core-modules` compiled in the project (`seed4j-core-modules/target/classes`), with the
+`dev` Spring profile (the modules of the classpath instead of the configured module sources).
+
+To run `Seed4JApp` from your IDE, activate the `dev` Maven profile: it puts `seed4j-core-modules` on the classpath and
+includes the `dev` Spring profile (in `application.yml`, filtered by Maven).
+
+To run a jar of your local build with its modules:
 
 ```bash
-./mvnw package
+./mvnw package -Pdev
+java -jar seed4j-server/target/*-exec.jar
 ```
 
-Then, run:
+The jar of a build without the `dev` profile (`./mvnw install`, or a released jar) doesn't contain the modules: it
+resolves their sources from the Maven repositories at startup, by default
+`com.seed4j:seed4j-core-modules` at the version of Seed4J (installed in `~/.m2` by `./mvnw install`, from Maven Central for a
+released version). The resolution is cached: the following starts do no Maven work. The sources are set in the
+`seed4j.sources` property, in this order, each one by its Maven coordinate or by a local path:
 
-```bash
-java -jar seed4j-server/target/*.jar
+```yaml
+seed4j:
+  sources:
+    - coordinate: com.seed4j:seed4j-core-modules:3.0.0
+    - coordinate: com.example:my-extension:1.2.0
+    - path: /opt/seed4j/other-extension.jar
+      dependencies:
+        - /opt/seed4j/other-extension-library.jar
+  sources-resolution: # all optional, absolute paths
+    settings: /home/me/.m2/settings.xml # repositories, mirrors, proxies, credentials; default ~/.m2/settings.xml
+    local-repository: /home/me/.m2/repository # default: the one of the settings, else ~/.m2/repository
+    offline: false
+    cache-folder: /home/me/.cache/seed4j # default ~/.cache/seed4j
+    snapshots-refresh: 1d # how long a resolved -SNAPSHOT is kept before looking for a newer one
 ```
 
 So you can navigate to http://localhost:1339 in your browser.
@@ -294,6 +320,40 @@ podman run --rm --pull=always -p 1339:1339 -v $(pwd):/tmp/seed4j/:Z -u root -it 
 ```
 
 Then, go to [http://localhost:1339](http://localhost:1339)
+
+The image contains `seed4j-core-modules` in its local Maven repository (`/code/repository`): with the default module
+sources, it starts without network.
+
+To add extensions, set the module sources with environment variables. A list given by the environment replaces the whole
+default list, so declare `seed4j-core-modules` too:
+
+```yaml
+services:
+  seed4j:
+    image: seed4j/seed4j:3.0.0
+    ports:
+      - 1339:1339
+    environment:
+      SEED4J_SOURCES_0_COORDINATE: com.seed4j:seed4j-core-modules:3.0.0
+      SEED4J_SOURCES_1_COORDINATE: com.example:my-extension:1.2.0
+    volumes:
+      - .:/tmp/seed4j
+      - seed4j-repository:/code/repository
+      - seed4j-cache:/home/seed4j/.cache/seed4j
+volumes:
+  seed4j-repository:
+  seed4j-cache:
+```
+
+A source missing from the repository of the image is downloaded at the first start, from Maven Central (or from the
+repositories of a `settings.xml` mounted in the container and set with `SEED4J_SOURCESRESOLUTION_SETTINGS`). With the
+`seed4j-repository` volume, it is downloaded once; with the `seed4j-cache` volume, the following starts reuse the
+resolution without any Maven work. The other options of `seed4j.sources-resolution` are set the same way, for example
+`SEED4J_SOURCESRESOLUTION_OFFLINE: 'true'`.
+
+Docker fills a named volume with the content of the image only when the volume is empty: when you change the image
+version, change the `seed4j-core-modules` coordinate to the same version and recreate the `seed4j-repository` volume
+(`docker compose down --volumes`), or the new version is downloaded at the first start.
 
 ## e2e tests
 

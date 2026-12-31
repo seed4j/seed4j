@@ -5,6 +5,7 @@
   <include resource="org/springframework/boot/logging/logback/base.xml" />
 
   <logger name="com.seed4j" level="OFF" />
+  <logger name="com.seed4j.server.EngineStartupTest" level="INFO" />
   <logger name="org.springframework" level="WARN" />
   <logger name="org.springframework.web" level="WARN" />
   <logger name="org.springframework.security" level="WARN" />

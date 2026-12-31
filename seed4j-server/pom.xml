@@ -20,6 +20,8 @@
   <properties>
     <spring-boot.run.skip>false</spring-boot.run.skip>
     <seed4j.coverage.check>false</seed4j.coverage.check>
+    <!-- Spring profiles included by application.yml: dev with the dev Maven profile -->
+    <seed4j.spring.profiles.include />
     <node.version>v24.12.0</node.version>
     <npm.version>11.7.0</npm.version>
 
@@ -66,8 +68,10 @@
       <artifactId>seed4j-engine</artifactId>
     </dependency>
     <dependency>
+      <!-- resolved from seed4j.sources at runtime, on the classpath for the tests and the development run -->
       <groupId>com.seed4j</groupId>
       <artifactId>seed4j-core-modules</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -582,6 +586,15 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <!-- development run (./mvnw): seed4j-core-modules from its compiled classes, with the dev Spring profile -->
+          <arguments>
+            <argument>--spring.profiles.include=dev</argument>
+          </arguments>
+          <additionalClasspathElements>
+            <additionalClasspathElement>${project.basedir}/../seed4j-core-modules/target/classes</additionalClasspathElement>
+          </additionalClasspathElements>
+        </configuration>
         <executions>
           <execution>
             <id>repackage</id>
@@ -676,6 +689,33 @@
   </build>
 
   <profiles>
+    <profile>
+      <!-- development (IDE run, java -jar of a local build, CI): seed4j-core-modules on the classpath, used with the dev
+      Spring profile. Not for a published jar, which resolves its module sources -->
+      <id>dev</id>
+      <properties>
+        <seed4j.spring.profiles.include>dev</seed4j.spring.profiles.include>
+      </properties>
+      <dependencies>
+        <dependency>
+          <groupId>com.seed4j</groupId>
+          <artifactId>seed4j-core-modules</artifactId>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <!-- merged with the native profile of spring-boot-starter-parent: a native image can't load the module sources at
+      runtime, it uses the modules of its classpath -->
+      <id>native</id>
+      <dependencies>
+        <dependency>
+          <groupId>com.seed4j</groupId>
+          <artifactId>seed4j-core-modules</artifactId>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
     <profile>
       <id>jacoco-check</id>
       <activation>

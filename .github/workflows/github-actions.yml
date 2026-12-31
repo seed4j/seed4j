@@ -140,7 +140,7 @@ jobs:
       - name: 'Test: run backend tests'
         run: |
           chmod +x mvnw
-          ./mvnw clean verify -Dsonar.qualitygate.wait=true
+          ./mvnw clean verify -Pdev -Dsonar.qualitygate.wait=true
       - name: 'Analysis: local Sonar'
         run: |
           docker logs sonar
@@ -200,7 +200,7 @@ jobs:
       - name: 'Build application JAR'
         run: |
           chmod +x mvnw
-          ./mvnw clean package -DskipTests
+          ./mvnw clean package -DskipTests -P?dev
       - name: 'Artifact: upload JAR'
         uses: actions/upload-artifact@v7
         with:

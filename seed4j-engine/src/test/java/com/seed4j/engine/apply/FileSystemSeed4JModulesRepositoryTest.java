@@ -76,7 +76,10 @@ class FileSystemSeed4JModulesRepositoryTest {
         "documentation/cucumber-integration.md",
         ".gitignore"
       )
-      .hasExecutableFiles(".husky/pre-commit")
+      .hasExecutableFiles(".husky/pre-commit", "scripts/pre-commit", "scripts/start.sh")
+      .hasFile("scripts/start.sh")
+        .containing("com.test.myapp")
+        .and()
       .hasFile("src/main/java/com/company/myapp/MyApp.java")
         .containing("com.test.myapp")
         .and()

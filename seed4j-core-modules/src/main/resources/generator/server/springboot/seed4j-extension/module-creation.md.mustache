@@ -179,13 +179,6 @@ public enum MyAppModuleSlug implements Seed4JModuleSlugFactory {
 
 In your `Seed4JModuleResource` you can define additional properties and an organization to display your module in the landscape (replacing `.standalone()`). Here again, you have a lot of examples to rely on.
 
-## Hide modules
-
-You can hide modules from your custom instance in project configuration with:
-
-- `seed4j.hidden-resources.slugs`: To disable including its dependencies by slugs
-- `seed4j.hidden-resources.tags`: To disable by tags
-
 ## Dependencies versions
 
 The versions used by the modules of this extension are read from files declared by
@@ -200,3 +193,40 @@ The versions used by the modules of this extension are read from files declared 
 Those files are managed by Renovate or Dependabot like any other build file. For a module of this extension, a version
 declared by this extension is used first, then the versions of seed4j-core-modules: you only declare the versions
 you add or want to override. The same files are used by your tests (`assertThatModule(...)`) and by the application.
+
+## Toolkit
+
+seed4j-core-modules publishes a `toolkit` jar with helpers you can reuse in your modules: the slugs of its modules and
+features (to depend on them in your organization), and generic shortcuts (Spring Boot and Micronaut properties and
+loggers, ESLint, TypeScript and Vitest configuration, datasource, authentication, beers sample domain):
+
+```xml
+<dependency>
+  <groupId>com.seed4j</groupId>
+  <artifactId>seed4j-core-modules</artifactId>
+  <version>${seed4j.version}</version>
+  <classifier>toolkit</classifier>
+</dependency>
+```
+
+The toolkit is embedded in your extension and follows the version of seed4j-core-modules, without compatibility promise
+between two versions. It holds behaviour, not data: the Docker images or the dependencies versions of seed4j-core-modules
+are not in it. Declare the versions your modules use in your own versions files, or, in your tests only, add
+`seed4j-core-modules` in `test` scope to read its versions.
+
+## Use your extension
+
+Your extension is a library: test it with unit tests (`assertThatModule(...)`) and Cucumber scenarios, then publish it
+(`./mvnw install` for a local use, or deploy it to a Maven repository).
+
+To use it, declare it as a module source of seed4j-server (or seed4j-cli), next to seed4j-core-modules, with its Maven
+coordinate:
+
+```yaml
+seed4j:
+  sources:
+    - coordinate: com.seed4j:seed4j-core-modules:<seed4j version>
+    - coordinate: {{packageName}}:{{dasherizedBaseName}}:<your extension version>
+```
+
+Its modules are then listed and applied like the modules of seed4j-core-modules.

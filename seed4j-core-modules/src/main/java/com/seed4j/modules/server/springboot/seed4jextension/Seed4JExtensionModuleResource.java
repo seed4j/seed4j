@@ -18,18 +18,12 @@ public class Seed4JExtensionModuleResource implements Seed4JModuleResourceProvid
       .slug(SEED4J_EXTENSION)
       .propertiesDefinition(propertiesDefinition())
       .apiDoc("Seed4J", "Create a Seed4J extension to build custom modules")
-      .organization(Seed4JModuleOrganization.builder().addDependency(SPRING_BOOT).build())
+      .organization(Seed4JModuleOrganization.builder().addDependency(JAVA_BASE).build())
       .tags("server")
       .factory(new Seed4JExtensionModuleFactory()::buildModule);
   }
 
   private static Seed4JModulePropertiesDefinition propertiesDefinition() {
-    return Seed4JModulePropertiesDefinition.builder()
-      .addBasePackage()
-      .addProjectBaseName()
-      .addIndentation()
-      .addServerPort()
-      .addSpringConfigurationFormat()
-      .build();
+    return Seed4JModulePropertiesDefinition.builder().addBasePackage().addProjectBaseName().addIndentation().build();
   }
 }

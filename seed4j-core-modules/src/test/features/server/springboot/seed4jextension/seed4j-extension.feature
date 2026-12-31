@@ -3,6 +3,5 @@ Feature: Seed4J Extension
   Scenario: Should apply seed4j-extension module
     When I apply modules to default project
       | maven-java       |
-      | spring-boot      |
       | seed4j-extension |
-    Then I should have "@SpringBootApplication(scanBasePackageClasses = { Seed4JApp.class, GrowthApp.class })" in "src/main/java/com/seed4j/growth/GrowthApp.java"
+    Then I should have "<artifactId>seed4j-api</artifactId>" in "pom.xml"

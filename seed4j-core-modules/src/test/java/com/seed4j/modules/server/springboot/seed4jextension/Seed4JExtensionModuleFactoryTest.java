@@ -4,12 +4,19 @@ import static com.seed4j.test.Seed4JModulesAssertions.ModuleFile;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;
 import static com.seed4j.test.Seed4JModulesAssertions.file;
 import static com.seed4j.test.Seed4JModulesAssertions.pomFile;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.modules.UnitTest;
 import com.seed4j.test.Seed4JModulesFixture;
 import com.seed4j.test.TestFileUtils;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -19,43 +26,12 @@ class Seed4JExtensionModuleFactoryTest {
 
   @Test
   void shouldBuildModule() {
-    Seed4JModuleProperties properties = Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest())
-      .basePackage("com.seed4j.growth")
-      .projectBaseName("myApp")
-      .put("serverPort", 9000)
-      .build();
-
-    Seed4JModule module = factory.buildModule(properties);
+    Seed4JModule module = factory.buildModule(properties());
 
     // @formatter:off
     assertThatModuleWithFiles(module, pomFile(), mainAppFile())
-      .hasExecutableFiles("tests-ci/generate.sh", "tests-ci/start.sh", "tests-ci/stop.sh")
-      .hasFile("tests-ci/generate.sh")
-        .containing("http://localhost:9000")
-        .and()
-      .hasFile("tests-ci/start.sh")
-        .containing("9000")
-        .and()
-      .hasFile("tests-ci/modulePayload.json")
-        .containing("""
-          "packageName": "com.seed4j.growth.APP_NAME",
-        """)
-        .and()
       .hasFile("pom.xml")
-        .notContaining("<artifactId>cucumber-spring</artifactId>")
-        .notContaining("<artifactId>spring-boot-resttestclient</artifactId>")
-        .notContaining("<type>test-jar</type>")
-        .notContaining("<artifactId>seed4j</artifactId>")
         .containing(
-          """
-              <dependency>
-                <groupId>com.seed4j</groupId>
-                <artifactId>seed4j-server</artifactId>
-                <version>${seed4j.version}</version>
-              </dependency>
-          """
-        )
-      .containing(
           """
               <dependency>
                 <groupId>com.approvaltests</groupId>
@@ -78,44 +54,7 @@ class Seed4JExtensionModuleFactoryTest {
           """
         )
         .and()
-      .hasFile("src/main/resources/config/application.yml")
-        .containing(
-          """
-          seed4j:
-            hidden-resources:
-              # Disable the modules and its dependencies by slugs
-              slugs: seed4j-extension
-          server:
-            port: 9000
-          spring:
-            jackson:
-              default-property-inclusion: non_null
-          """
-        )
-        .and()
-      .hasFile("src/test/resources/config/application-test.yml")
-        .containing(
-          """
-          server:
-            port: 0
-          spring:
-            main:
-              allow-bean-definition-overriding: true
-          """)
-        .and()
-      .hasFile("src/main/java/com/seed4j/growth/MyAppApp.java")
-        .containing("import com.seed4j.server.Seed4JApp;")
-        .containing("@SpringBootApplication(scanBasePackageClasses = { Seed4JApp.class, MyAppApp.class })")
-        .and()
       .hasPrefixedFiles("documentation", "module-creation.md")
-      .doNotHaveFiles(
-        "src/main/java/com/seed4j/growth/security/infrastructure/primary/CorsFilterConfiguration.java",
-        "src/main/java/com/seed4j/growth/security/infrastructure/primary/CorsProperties.java",
-        "src/test/java/com/seed4j/growth/security/infrastructure/primary/CorsFilterConfigurationIT.java",
-        "documentation/cucumber.md",
-        "src/test/java/com/seed4j/growth/cucumber/CucumberConfiguration.java",
-        "src/test/java/com/seed4j/growth/cucumber/rest/CucumberRestClient.java"
-      )
       .hasFile("src/test/java/com/seed4j/growth/cucumber/CucumberTest.java")
         .containing("key = GLUE_PROPERTY_NAME, value = \"com.seed4j.growth, com.seed4j.test.cucumber\"")
         .and()
@@ -125,10 +64,6 @@ class Seed4JExtensionModuleFactoryTest {
         "package-info.java",
         "domain/MyAppNodePackagesVersionSource.java",
         "infrastructure/secondary/MyAppDependenciesVersions.java"
-      )
-      .doNotHaveFiles(
-        "src/main/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppNodePackagesVersionsReader.java",
-        "src/main/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppMavenDependenciesReader.java"
       )
       .hasFile("src/main/java/com/seed4j/growth/shared/dependencies/infrastructure/secondary/MyAppDependenciesVersions.java")
         .containing("@AutoService(Seed4JDependenciesVersionsProvider.class)")
@@ -151,6 +86,63 @@ class Seed4JExtensionModuleFactoryTest {
       )
       .hasFiles("src/test/features/.gitkeep");
     // @formatter:on
+  }
+
+  @Test
+  void shouldDependOnSeed4JApi() {
+    Seed4JModule module = factory.buildModule(properties());
+
+    // @formatter:off
+    assertThatModuleWithFiles(module, pomFile(), mainAppFile())
+      .hasFile("pom.xml")
+        .containing("<seed4j-api.version>" + seed4jApiVersion() + "</seed4j-api.version>")
+        .containing(
+          """
+              <dependency>
+                <groupId>com.seed4j</groupId>
+                <artifactId>seed4j-api</artifactId>
+                <version>${seed4j-api.version}</version>
+                <scope>provided</scope>
+              </dependency>
+          """
+        );
+    // @formatter:on
+  }
+
+  @Test
+  void shouldNotDependOnSeed4JServer() {
+    Seed4JModule module = factory.buildModule(properties());
+
+    // @formatter:off
+    assertThatModuleWithFiles(module, pomFile(), mainAppFile())
+      .hasFile("pom.xml")
+        .notContaining("seed4j-server")
+        .and()
+      .hasFile("src/main/java/com/seed4j/growth/MyAppApp.java")
+        .notContaining("Seed4JApp")
+        .and()
+      .doNotHaveFiles("tests-ci/start.sh", "tests-ci/generate.sh", "src/main/resources/config/application.yml");
+    // @formatter:on
+  }
+
+  private static Seed4JModuleProperties properties() {
+    return Seed4JModulesFixture.propertiesBuilder(TestFileUtils.tmpDirForTest())
+      .basePackage("com.seed4j.growth")
+      .projectBaseName("myApp")
+      .build();
+  }
+
+  private static String seed4jApiVersion() {
+    try {
+      Matcher version = Pattern.compile("<seed4j-api.version>([^<]++)</seed4j-api.version>").matcher(
+        Files.readString(Path.of("../pom.xml"))
+      );
+      assertThat(version.find()).as("seed4j-api.version in the parent pom").isTrue();
+
+      return version.group(1);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
   }
 
   private ModuleFile mainAppFile() {

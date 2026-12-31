@@ -43,7 +43,6 @@
         "java-base",
         "checkstyle",
         "jacoco-with-min-coverage-check",
-        "spring-boot",
         "seed4j-extension"
       ]
     }

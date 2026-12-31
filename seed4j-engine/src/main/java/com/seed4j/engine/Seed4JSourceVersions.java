@@ -45,7 +45,8 @@ public record Seed4JSourceVersions(MavenSource source, String latest, String lat
   }
 
   /**
-   * A newer version needs a more recent seed4j-api than the one of the application: it is never proposed.
+   * A newer version is published that the application can't use (needing a more recent seed4j-api, or with an unreadable
+   * pom): it is never proposed.
    */
   public boolean newerIncompatible() {
     return !latest.equals(latestCompatible);

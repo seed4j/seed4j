@@ -6,10 +6,13 @@ import com.seed4j.engine.Seed4JSourcesResolution;
 import eu.maveniverse.maven.mima.context.Context;
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import org.eclipse.aether.RepositoryException;
 import org.eclipse.aether.artifact.Artifact;
 import org.eclipse.aether.artifact.DefaultArtifact;
 import org.eclipse.aether.resolution.VersionRangeRequest;
+import org.eclipse.aether.resolution.VersionRangeResult;
+import org.eclipse.aether.transfer.MetadataNotFoundException;
 import org.eclipse.aether.version.Version;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +20,8 @@ import org.slf4j.LoggerFactory;
 final class MimaSourcesVersionsReader implements SourcesVersionsReader {
 
   private static final Logger log = LoggerFactory.getLogger(MimaSourcesVersionsReader.class);
+  private static final Pattern RELEASE = Pattern.compile("\\d+(\\.\\d+)*");
+  private static final String SNAPSHOT = "-SNAPSHOT";
 
   private final Seed4JSourcesResolution options;
   private final Seed4JApiVersion host;
@@ -52,19 +57,47 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
   private List<String> newerReleases(Context context, MavenSource source) {
     Artifact artifact = new DefaultArtifact(source.groupId(), source.artifactId(), "pom", "(" + source.version() + ",)");
 
+    VersionRangeResult range;
     try {
-      return context
+      range = context
         .repositorySystem()
-        .resolveVersionRange(context.repositorySystemSession(), new VersionRangeRequest(artifact, context.remoteRepositories(), null))
-        .getVersions()
-        .reversed()
-        .stream()
-        .map(Version::toString)
-        .filter(version -> !version.endsWith("-SNAPSHOT"))
-        .toList();
+        .resolveVersionRange(context.repositorySystemSession(), new VersionRangeRequest(artifact, context.remoteRepositories(), null));
     } catch (RepositoryException e) {
       throw new UnresolvableSourceException(source, options.offline(), MimaContexts.repositories(context), e);
     }
+
+    unreachableRepository(range).ifPresent(e -> {
+      throw new UnresolvableSourceException(source, options.offline(), MimaContexts.repositories(context), e);
+    });
+
+    boolean releasesOnly = isRelease(source.version().replace(SNAPSHOT, ""));
+    return range
+      .getVersions()
+      .reversed()
+      .stream()
+      .map(Version::toString)
+      .filter(version -> !version.endsWith(SNAPSHOT))
+      .filter(version -> !releasesOnly || isRelease(version))
+      .toList();
+  }
+
+  /**
+   * A repository that couldn't be read (not one without metadata for the source), when nothing was found online.
+   */
+  private Optional<Exception> unreachableRepository(VersionRangeResult range) {
+    if (options.offline() || !range.getVersions().isEmpty()) {
+      return Optional.empty();
+    }
+
+    return range
+      .getExceptions()
+      .stream()
+      .filter(exception -> !(exception instanceof MetadataNotFoundException))
+      .findFirst();
+  }
+
+  private static boolean isRelease(String version) {
+    return RELEASE.matcher(version).matches();
   }
 
   private boolean compatible(Context context, MavenSource source, String version) {
@@ -77,7 +110,7 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
       }
 
       return apiVersion.map(host::accepts).orElse(false);
-    } catch (RepositoryException e) {
+    } catch (RepositoryException | InvalidSeed4JApiVersionException e) {
       log.warn("Can't read the pom of {}:{}:{}, skipped: {}", source.groupId(), source.artifactId(), version, e.getMessage());
 
       return false;

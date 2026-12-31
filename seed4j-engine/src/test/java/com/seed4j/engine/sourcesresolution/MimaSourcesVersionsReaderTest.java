@@ -137,6 +137,60 @@ class MimaSourcesVersionsReaderTest {
       .hasMessageContaining("com.example:ext:1.0.0)");
   }
 
+  @Test
+  void shouldSkipCandidateWithInvalidSeed4JApiVersion() {
+    TestRepository repository = TestRepository.in(folder);
+    publish(repository, "1.1.0", "3.1.0");
+    publish(repository, "1.2.0", "[3.0,4.0)");
+
+    assertThat(versions(repository, "1.0.0").latestCompatible()).isEqualTo("1.1.0");
+  }
+
+  @Test
+  void shouldNotReadVersionsFromUnreachableRepository() {
+    TestRepository repository = TestRepository.in(folder);
+    MimaSourcesVersionsReader reader = new MimaSourcesVersionsReader(
+      repository.resolutionWithMirror("unreachable", "http://127.0.0.1:9/repository").offline(false),
+      HOST
+    );
+
+    assertThatThrownBy(() -> reader.versions(List.of(source("1.0.0"))))
+      .isExactlyInstanceOf(UnresolvableSourceException.class)
+      .hasMessageContaining("http://127.0.0.1:9/repository");
+  }
+
+  @Test
+  void shouldKeepDeclaredVersionWhenRepositoryDoesNotKnowSource() {
+    TestRepository repository = TestRepository.in(folder);
+    repository.publish("com.example:other:1.0.0", "");
+
+    Seed4JSourceVersions versions = versions(repository, "1.0.0");
+
+    assertThat(versions.latest()).isEqualTo("1.0.0");
+    assertThat(versions.latestCompatible()).isEqualTo("1.0.0");
+  }
+
+  @Test
+  void shouldNotProposePreReleaseForRelease() {
+    TestRepository repository = TestRepository.in(folder);
+    publish(repository, "1.1.0", "3.1.0");
+    publish(repository, "1.2.0-RC1", "3.1.0");
+    publish(repository, "2.0.0.M1", "3.1.0");
+
+    Seed4JSourceVersions versions = versions(repository, "1.0.0");
+
+    assertThat(versions.latest()).isEqualTo("1.1.0");
+    assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
+  }
+
+  @Test
+  void shouldProposePreReleaseForPreRelease() {
+    TestRepository repository = TestRepository.in(folder);
+    publish(repository, "2.0.0-M2", "3.1.0");
+
+    assertThat(versions(repository, "2.0.0-M1").latestCompatible()).isEqualTo("2.0.0-M2");
+  }
+
   private static void publish(TestRepository repository, String version, String apiVersion) {
     repository.publish("com.example:ext:" + version, dependencies(dependency("com.seed4j:seed4j-api:" + apiVersion, "provided")));
   }

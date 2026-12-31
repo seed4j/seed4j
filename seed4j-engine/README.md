@@ -113,11 +113,13 @@ for (Seed4JSourceVersions versions : Seed4JSourceVersions.read(sources, Seed4JSo
 }
 ```
 
-It reads the repositories of the given resolution at each call, their versions just published included (no cache): it
-fails when the declared version can't be read, gives the declared version when nothing newer can be found (offline for
-example) and nothing for the local sources. Snapshots are never proposed. A newer version needing a later seed4j-api is
-never proposed: `newerIncompatible()` tells it exists. It changes nothing: the application updates its own sources
-configuration.
+It reads the repositories of the given resolution at each call, their versions just published included (no cache). It
+fails when a repository can't be reached (its error names the repositories used) or the declared version isn't a valid
+version; it gives the declared version when nothing newer is published, and offline. It gives nothing for the local
+sources. Snapshots are never proposed, nor pre-releases (a version with a qualifier, like `1.2.0-RC1`) for a declared
+release. A newer version the application can't use (needing a later seed4j-api, or with an unreadable pom, skipped and
+logged) is never proposed: `newerIncompatible()` tells it exists. It changes nothing: the application updates its own
+sources configuration.
 
 ## Apply modules
 

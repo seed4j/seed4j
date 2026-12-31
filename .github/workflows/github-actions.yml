@@ -500,7 +500,6 @@ jobs:
             docker ps -a
           fi
       - name: 'Install seed4j snapshot in local maven repository'
-        # the generated extension depends on com.seed4j:seed4j-server, which needs the other seed4j modules with their poms
         if: steps.tests-requirement-check.outputs.execute_tests == 'true' && matrix.app == 'seed4jextension'
         working-directory: ./current-branch/
         run: ./mvnw install -DskipTests -Dskip.npm
@@ -518,6 +517,12 @@ jobs:
             ${{ matrix.node-package-manager }} run test:coverage
             npx @sonar/scan -Dsonar.token=$SONAR_TOKEN
           fi
+      - name: 'Test: load the extension in seed4j-server'
+        if: steps.tests-requirement-check.outputs.execute_tests == 'true' && matrix.app == 'seed4jextension'
+        working-directory: ./current-branch/
+        run: |
+          SEED4J_VERSION=$(./mvnw help:evaluate -Dexpression=project.version -q -DforceStdout)
+          ./tests-ci/check_extension_source.sh seed4j-server/target/seed4j-server-$SEED4J_VERSION-exec.jar /tmp/seed4j/${{ matrix.app }} $SEED4J_VERSION
       - name: 'Test: run linter for ${{ matrix.app }}'
         if: steps.tests-requirement-check.outputs.execute_tests == 'true'
         working-directory: /tmp/seed4j/${{ matrix.app }}/
@@ -575,7 +580,7 @@ jobs:
         run: |
           ./start_docker_compose.sh /tmp/seed4j/${{ matrix.app }}/
       - name: 'Test: start the application'
-        if: steps.tests-requirement-check.outputs.execute_tests == 'true'
+        if: steps.tests-requirement-check.outputs.execute_tests == 'true' && matrix.app != 'seed4jextension'
         working-directory: /tmp/seed4j/${{ matrix.app }}/
         run: |
           if [ -f 'mvnw' ] || [ -f 'gradlew' ]; then

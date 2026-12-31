@@ -1,7 +1,6 @@
 package com.seed4j.modules.server.springboot.mvc.security.jwt;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
@@ -9,6 +8,8 @@ import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -38,7 +39,7 @@ class JwtBasicAuthModuleFactory {
 
     // @formatter:off
     Seed4JModuleBuilder builder = moduleBuilder(properties)
-      .documentation(documentationTitle("JWT basic auth"), SOURCE.template("jwt-basic-auth.md"))
+      .with(documentation(documentationTitle("JWT basic auth"), SOURCE.template("jwt-basic-auth.md")))
       .files()
         .add(MAIN_SOURCE.template("package-info.java"), mainDestination.append("package-info.java"))
         .nullMarkedJavaPackage(mainDestination.append("application"))

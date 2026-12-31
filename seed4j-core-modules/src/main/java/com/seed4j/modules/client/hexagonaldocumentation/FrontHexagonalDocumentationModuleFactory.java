@@ -1,8 +1,9 @@
 package com.seed4j.modules.client.hexagonaldocumentation;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -17,7 +18,7 @@ class FrontHexagonalDocumentationModuleFactory {
     Assert.notNull("properties", properties);
 
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Front hexagonal architecture"), SOURCE.template("front-hexagonal-architecture.md"))
+      .with(documentation(documentationTitle("Front hexagonal architecture"), SOURCE.template("front-hexagonal-architecture.md")))
       .build();
   }
 }

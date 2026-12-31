@@ -1,8 +1,8 @@
-package com.seed4j.api;
+package com.seed4j.modules.shared.lintstaged;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
-import com.seed4j.UnitTest;
+import com.seed4j.modules.UnitTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest

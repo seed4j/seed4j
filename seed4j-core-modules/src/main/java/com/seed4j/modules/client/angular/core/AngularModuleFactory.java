@@ -3,14 +3,15 @@ package com.seed4j.modules.client.angular.core;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.packageName;
-import static com.seed4j.api.Seed4JModule.preCommitCommands;
 import static com.seed4j.api.Seed4JModule.runScriptCommandWith;
 import static com.seed4j.api.Seed4JModule.scriptCommand;
 import static com.seed4j.api.Seed4JModule.scriptKey;
-import static com.seed4j.api.Seed4JModule.stagedFilesFilter;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.ANGULAR;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitCommands;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -36,7 +37,7 @@ class AngularModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .preCommitActions(stagedFilesFilter("{src/**/,}*.ts"), preCommitCommands("eslint --fix", "prettier --write"))
+      .with(preCommitActions(stagedFilesFilter("{src/**/,}*.ts"), preCommitCommands("eslint --fix", "prettier --write")))
       .gitIgnore()
         .comment("Angular")
         .pattern(".angular/")

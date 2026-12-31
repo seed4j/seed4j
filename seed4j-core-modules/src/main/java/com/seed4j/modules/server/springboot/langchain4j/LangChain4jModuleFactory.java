@@ -2,7 +2,6 @@ package com.seed4j.modules.server.springboot.langchain4j;
 
 import static com.seed4j.api.Seed4JModule.artifactId;
 import static com.seed4j.api.Seed4JModule.comment;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -11,6 +10,8 @@ import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.versionSlug;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -37,7 +38,7 @@ class LangChain4jModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("LangChain4j"), SOURCE.template("langchain4j.md"))
+      .with(documentation(documentationTitle("LangChain4j"), SOURCE.template("langchain4j.md")))
       .javaDependencies()
         .addDependency(LANGCHAIN4J_GROUP_ID, artifactId("langchain4j-spring-boot4-starter"), VERSION_SLUG)
         .addDependency(LANGCHAIN4J_GROUP_ID, artifactId("langchain4j-open-ai-spring-boot4-starter"), VERSION_SLUG)

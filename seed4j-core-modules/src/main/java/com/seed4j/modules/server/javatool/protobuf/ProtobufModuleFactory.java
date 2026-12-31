@@ -7,13 +7,13 @@ import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.mavenPlugin;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.pluginExecution;
-import static com.seed4j.api.Seed4JModule.stagedFilesFilter;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
 
-import com.seed4j.api.PreCommitCommands;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.file.Seed4JDestination;
@@ -24,6 +24,7 @@ import com.seed4j.api.javabuild.VersionSlug;
 import com.seed4j.api.mavenplugin.MavenPlugin;
 import com.seed4j.api.mavenplugin.MavenPlugin.MavenPluginOptionalBuilder;
 import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.modules.shared.lintstaged.PreCommitCommands;
 
 class ProtobufModuleFactory {
 
@@ -125,7 +126,7 @@ class ProtobufModuleFactory {
         .pluginManagement(protoBackwardsCompatibilityMavenPluginManagement())
         .plugin(protoBackwardsCompatibilityMavenPluginBuilder().build())
         .and()
-      .preCommitActions(stagedFilesFilter("*.proto"), new PreCommitCommands("() => ['mvn proto-backwards-compatibility:backwards-compatibility-check', 'git add *proto.lock']"))
+      .with(preCommitActions(stagedFilesFilter("*.proto"), new PreCommitCommands("() => ['mvn proto-backwards-compatibility:backwards-compatibility-check', 'git add *proto.lock']")))
       .build();
     // @formatter:on
   }

@@ -89,6 +89,8 @@
               <classifier>toolkit</classifier>
               <includes>
                 <include>com/seed4j/modules/shared/slug/**</include>
+                <include>com/seed4j/modules/shared/readme/**</include>
+                <include>com/seed4j/modules/shared/lintstaged/**</include>
                 <include>com/seed4j/modules/typescript/common/**</include>
                 <include>com/seed4j/modules/server/springboot/common/**</include>
                 <include>com/seed4j/modules/server/micronaut/common/**</include>

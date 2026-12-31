@@ -1,9 +1,10 @@
 package com.seed4j.modules.server.hexagonaldocumentation;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.to;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -19,7 +20,7 @@ class HexagonalDocumentationModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Hexagonal architecture"), SOURCE.file("hexagonal-application-service-architecture.md"))
+      .with(documentation(documentationTitle("Hexagonal architecture"), SOURCE.file("hexagonal-application-service-architecture.md")))
       .files()
         .batch(SOURCE, to("documentation"))
           .addFile("hexagonal-flow.png")

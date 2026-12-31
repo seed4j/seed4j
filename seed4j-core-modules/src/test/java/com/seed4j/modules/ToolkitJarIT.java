@@ -33,6 +33,8 @@ class ToolkitJarIT {
     assertThat(entries()).contains(
       "com/seed4j/modules/shared/slug/Seed4JCoreModuleSlug.class",
       "com/seed4j/modules/shared/slug/Seed4JCoreFeatureSlug.class",
+      "com/seed4j/modules/shared/readme/ReadmeShortcuts.class",
+      "com/seed4j/modules/shared/lintstaged/LintStagedShortcuts.class",
       "com/seed4j/modules/server/springboot/database/common/DatasourceModuleFactory.class",
       "com/seed4j/modules/server/springboot/database/common/DatasourceProperties.class",
       "com/seed4j/modules/server/logback/LogbackShortcuts.class",

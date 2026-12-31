@@ -1,12 +1,13 @@
 package com.seed4j.modules.server.springboot.mvc.security.oauth2.okta;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -30,7 +31,7 @@ class OAuth2OktaModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Okta"), SOURCE.template("documentation/okta.md"))
+      .with(documentation(documentationTitle("Okta"), SOURCE.template("documentation/okta.md")))
       .gitIgnore()
         .comment("OAuth 2.0")
         .pattern(OKTA_SHELL_SCRIPT)

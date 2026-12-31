@@ -2,7 +2,6 @@ package com.seed4j.modules.server.springboot.seed4jextension;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaAnnotationProcessor;
@@ -13,6 +12,8 @@ import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcMainResources;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -54,7 +55,7 @@ class Seed4JExtensionModuleFactory {
       .context()
         .put("baseName", properties.projectBaseName().capitalized())
         .and()
-      .documentation(documentationTitle("Module creation"), SOURCE.template("module-creation.md"))
+      .with(documentation(documentationTitle("Module creation"), SOURCE.template("module-creation.md")))
       .javaDependencies()
         .addDependency(seed4jApiDependency())
         .addDependency(seed4jTestToolsDependency())

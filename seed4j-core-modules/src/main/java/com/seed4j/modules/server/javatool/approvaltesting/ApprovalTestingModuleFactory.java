@@ -1,12 +1,13 @@
 package com.seed4j.modules.server.javatool.approvaltesting;
 
 import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -26,7 +27,7 @@ class ApprovalTestingModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Approval Testing"), SOURCE.append("approval-testing.md"))
+      .with(documentation(documentationTitle("Approval Testing"), SOURCE.append("approval-testing.md")))
       .javaDependencies()
         .addTestDependency(groupId("com.approvaltests"), artifactId("approvaltests"), versionSlug("approvaltests"))
         .and()

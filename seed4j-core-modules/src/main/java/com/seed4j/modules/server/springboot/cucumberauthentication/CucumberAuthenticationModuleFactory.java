@@ -1,6 +1,5 @@
 package com.seed4j.modules.server.springboot.cucumberauthentication;
 
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaDependency;
@@ -10,6 +9,8 @@ import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.api.Seed4JModule.text;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.Seed4JModule.versionSlug;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -41,7 +42,7 @@ class CucumberAuthenticationModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Cucumber authentication"), SOURCE.file("cucumber-authentication.md"))
+      .with(documentation(documentationTitle("Cucumber authentication"), SOURCE.file("cucumber-authentication.md")))
       .javaDependencies()
         .addDependency(jsonWebTokenDependency("jjwt-api"))
         .addDependency(jsonWebTokenDependency("jjwt-impl"))
@@ -89,7 +90,7 @@ class CucumberAuthenticationModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Cucumber authentication"), SOURCE.file("cucumber-authentication.md"))
+      .with(documentation(documentationTitle("Cucumber authentication"), SOURCE.file("cucumber-authentication.md")))
       .files()
         .add(
           JWT_SOURCE.template("AuthenticationSteps.java"),

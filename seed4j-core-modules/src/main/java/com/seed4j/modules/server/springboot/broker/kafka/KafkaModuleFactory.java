@@ -2,7 +2,6 @@ package com.seed4j.modules.server.springboot.broker.kafka;
 
 import static com.seed4j.api.Seed4JModule.artifactId;
 import static com.seed4j.api.Seed4JModule.dockerComposeFile;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -15,6 +14,8 @@ import static com.seed4j.api.Seed4JModule.versionSlug;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
 import static com.seed4j.modules.server.springboot.common.SpringBootTestExtensions.integrationTestExtension;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.docker.DockerImages;
@@ -48,7 +49,7 @@ class KafkaModuleFactory {
         .put("kafkaDockerImage", dockerImages.get("apache/kafka-native").fullName())
         .put("kafkaClusterId", kafkaClusterId)
         .and()
-      .documentation(documentationTitle("Apache Kafka"), SOURCE.template("apache-kafka.md"))
+      .with(documentation(documentationTitle("Apache Kafka"), SOURCE.template("apache-kafka.md")))
       .startupCommands()
         .dockerCompose("src/main/docker/kafka.yml")
         .and()

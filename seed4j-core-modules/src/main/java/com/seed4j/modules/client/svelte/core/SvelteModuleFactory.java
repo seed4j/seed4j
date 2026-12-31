@@ -3,6 +3,11 @@ package com.seed4j.modules.client.svelte.core;
 import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.SVELTE;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitCommands;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 import static com.seed4j.modules.typescript.common.VitestShortcuts.vitestCoverageExclusion;
 
 import com.seed4j.api.Seed4JModule;
@@ -33,8 +38,8 @@ class SvelteModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .preCommitActions(stagedFilesFilter("{src/**/,}*.{ts,svelte}"), preCommitCommands("eslint --fix", "prettier --write"))
-      .documentation(documentationTitle("Svelte"), SOURCE.file("documentation/svelte.md"))
+      .with(preCommitActions(stagedFilesFilter("{src/**/,}*.{ts,svelte}"), preCommitCommands("eslint --fix", "prettier --write")))
+      .with(documentation(documentationTitle("Svelte"), SOURCE.file("documentation/svelte.md")))
       .gitIgnore()
         .comment("Svelte")
         .pattern(".svelte-kit/")

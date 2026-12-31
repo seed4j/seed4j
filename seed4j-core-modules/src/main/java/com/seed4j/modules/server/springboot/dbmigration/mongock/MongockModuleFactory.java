@@ -1,7 +1,6 @@
 package com.seed4j.modules.server.springboot.dbmigration.mongock;
 
 import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaDependency;
@@ -10,6 +9,8 @@ import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -40,7 +41,7 @@ class MongockModuleFactory {
         .addDependency(MONGOCK_GROUP, artifactId("mongock-springboot"))
         .addDependency(MONGOCK_GROUP, artifactId("mongodb-springdata-v4-driver"))
         .and()
-      .documentation(documentationTitle("Mongock"), SOURCE.append("mongock.md"))
+      .with(documentation(documentationTitle("Mongock"), SOURCE.append("mongock.md")))
       .files()
         .add(
           SOURCE.template("MongockDatabaseConfiguration.java"),

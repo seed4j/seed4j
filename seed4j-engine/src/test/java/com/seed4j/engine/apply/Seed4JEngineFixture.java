@@ -8,7 +8,6 @@ import static com.seed4j.api.Seed4JModule.buildPropertyKey;
 import static com.seed4j.api.Seed4JModule.buildPropertyValue;
 import static com.seed4j.api.Seed4JModule.comment;
 import static com.seed4j.api.Seed4JModule.dependencyId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.fileStart;
 import static com.seed4j.api.Seed4JModule.filesWithExtension;
 import static com.seed4j.api.Seed4JModule.from;
@@ -73,6 +72,7 @@ import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.engine.Seed4JModulesToApply;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -134,8 +134,8 @@ public final class Seed4JEngineFixture {
       .add(from("init/README.md.mustache"), to("README.md"))
       .move(path("dummy.txt"), to("dummy.json"))
       .and()
-    .documentation(documentationTitle("Cucumber integration"), from("server/springboot/cucumber/cucumber.md.mustache"))
-    .documentation(documentationTitle("Another cucumber integration"), from("server/springboot/cucumber/cucumber.md.mustache"))
+    .with(documentation("Cucumber integration", "cucumber-integration"))
+    .with(documentation("Another cucumber integration", "another-cucumber-integration"))
     .startupCommands()
       .dockerCompose("src/main/docker/sonar.yml")
       .maven("clean verify sonar:sonar")
@@ -683,5 +683,19 @@ public final class Seed4JEngineFixture {
       .delete(path("documentation/cucumber-integration.md"))
       .replace(filesWithExtension("java"), fileStart(), "// This is an updated file\n\n")
       .build();
+  }
+
+  // the documentation shortcut of seed4j-core-modules, written with the API: a file linked from the README
+  private static Consumer<Seed4JModuleBuilder> documentation(String title, String filename) {
+    String target = "documentation/" + filename + ".md";
+
+    return builder ->
+      builder
+        .files()
+        .add(from("server/springboot/cucumber/cucumber.md.mustache"), to(target))
+        .and()
+        .optionalReplacements()
+        .in(path("README.md"))
+        .add(lineBeforeText("\n<!-- seed4j-needle-documentation -->"), "- [" + title + "](" + target + ")");
   }
 }

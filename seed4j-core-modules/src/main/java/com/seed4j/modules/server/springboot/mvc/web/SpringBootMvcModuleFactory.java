@@ -2,11 +2,9 @@ package com.seed4j.modules.server.springboot.mvc.web;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaDependency;
-import static com.seed4j.api.Seed4JModule.localEnvironment;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
@@ -17,6 +15,9 @@ import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.spri
 import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.localEnvironment;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;
@@ -73,8 +74,8 @@ class SpringBootMvcModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("CORS configuration"), SOURCE.file("cors-configuration.md"))
-      .localEnvironment(localEnvironment("- [Local server](http://localhost:"+properties.serverPort().get()+")"))
+      .with(documentation(documentationTitle("CORS configuration"), SOURCE.file("cors-configuration.md")))
+      .with(localEnvironment(localEnvironment("- [Local server](http://localhost:"+properties.serverPort().get()+")")))
       .javaDependencies()
         .addDependency(SPRING_BOOT_GROUP, artifactId("spring-boot-starter-validation"))
         .addDependency(reflectionsDependency())

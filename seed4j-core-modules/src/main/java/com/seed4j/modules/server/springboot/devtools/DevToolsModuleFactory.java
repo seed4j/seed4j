@@ -1,7 +1,6 @@
 package com.seed4j.modules.server.springboot.devtools;
 
 import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -9,6 +8,8 @@ import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_LOCAL;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
+import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -29,7 +30,7 @@ class DevToolsModuleFactory {
 
     // @formatter:off
     return moduleBuilder(properties)
-      .documentation(documentationTitle("Dev tools"), SOURCE.template("devtools.md"))
+      .with(documentation(documentationTitle("Dev tools"), SOURCE.template("devtools.md")))
       .javaDependencies()
         .addDependency(springBootDevtoolsDependency())
         .and()

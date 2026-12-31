@@ -401,14 +401,6 @@ public final class Seed4JModule {
     return new Comment(value);
   }
 
-  public static DocumentationTitle documentationTitle(String title) {
-    return new DocumentationTitle(title);
-  }
-
-  public static LocalEnvironment localEnvironment(String localEnvironment) {
-    return new LocalEnvironment(localEnvironment);
-  }
-
   public static ScriptKey scriptKey(String key) {
     return new ScriptKey(key);
   }
@@ -423,14 +415,6 @@ public final class Seed4JModule {
 
   public static PackageName packageName(String packageName) {
     return new PackageName(packageName);
-  }
-
-  public static StagedFilesFilter stagedFilesFilter(String filesFilter) {
-    return new StagedFilesFilter(filesFilter);
-  }
-
-  public static PreCommitCommands preCommitCommands(String... commands) {
-    return PreCommitCommands.of(commands);
   }
 
   public static GradleCorePluginIdBuilder gradleCorePlugin() {
@@ -612,32 +596,8 @@ public final class Seed4JModule {
       return this;
     }
 
-    public Seed4JModuleBuilder documentation(DocumentationTitle title, Seed4JSource source) {
-      with(Seed4JModuleShortcuts.documentation(title, source));
-
-      return this;
-    }
-
-    public Seed4JModuleBuilder localEnvironment(LocalEnvironment localEnvironment) {
-      with(Seed4JModuleShortcuts.localEnvironment(localEnvironment));
-
-      return this;
-    }
-
-    public Seed4JModuleBuilder preCommitActions(StagedFilesFilter stagedFilesFilter, PreCommitCommands preCommitCommands) {
-      with(Seed4JModuleShortcuts.preCommitActions(stagedFilesFilter, preCommitCommands));
-
-      return this;
-    }
-
     public Seed4JModuleStartupCommandsBuilder startupCommands() {
       return startupCommands;
-    }
-
-    public Seed4JModuleBuilder prerequisites(String prerequisites) {
-      with(Seed4JModuleShortcuts.prerequisites(prerequisites));
-
-      return this;
     }
 
     public Seed4JModuleContextBuilder context() {

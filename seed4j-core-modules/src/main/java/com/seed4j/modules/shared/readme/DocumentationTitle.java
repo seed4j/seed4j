@@ -1,4 +1,4 @@
-package com.seed4j.api;
+package com.seed4j.modules.shared.readme;
 
 import com.seed4j.api.error.Assert;
 import java.util.Locale;

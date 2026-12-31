@@ -3,12 +3,13 @@ package com.seed4j.modules.prettier;
 import static com.seed4j.api.Seed4JModule.from;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
 import static com.seed4j.api.Seed4JModule.packageName;
-import static com.seed4j.api.Seed4JModule.preCommitCommands;
 import static com.seed4j.api.Seed4JModule.scriptCommand;
 import static com.seed4j.api.Seed4JModule.scriptKey;
-import static com.seed4j.api.Seed4JModule.stagedFilesFilter;
 import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.modules.shared.dependencies.Seed4JNodePackagesVersionSource.COMMON;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitActions;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.preCommitCommands;
+import static com.seed4j.modules.shared.lintstaged.LintStagedShortcuts.stagedFilesFilter;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.error.Assert;
@@ -58,7 +59,7 @@ class PrettierModuleFactory {
       .postActions()
         .add(context -> nodeLazyPackagesInstaller.runInstallIn(context.projectFolder(), properties.nodePackageManager()))
         .and()
-      .preCommitActions(stagedFilesFilter("*.{md,json*,yml,html,css,scss,java,xml,feature,toml}"), preCommitCommands("['prettier --write']"))
+      .with(preCommitActions(stagedFilesFilter("*.{md,json*,yml,html,css,scss,java,xml,feature,toml}"), preCommitCommands("['prettier --write']")))
       .build();
     // @formatter:on
   }

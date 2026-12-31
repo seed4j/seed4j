@@ -7,7 +7,7 @@ exclude-contributors:
   - 'dependabot'
   - 'dependabot[bot]'
   - 'github-actions[bot]'
-change-template: '- $TITLE - [#$NUMBER]($URL) by @$AUTHOR'
+change-template: '- $CHANGE_TITLE - [$CHANGE_REFERENCE]($CHANGE_URL) by @$CHANGE_AUTHOR'
 categories:
   # Exclude PRs labelled only with 'area: dependencies' (minor/patch updates)
   - type: pre-exclude
@@ -15,48 +15,62 @@ categories:
       labels: ['area: dependencies']
       labels-mode: only
   - title: ⭐ Important fixes and improvements
-    labels:
-      - 'theme: important'
+    when:
+      labels:
+        - 'theme: important'
   - title: 💎 Features
-    labels:
-      - 'area: feature request :bulb:'
+    when:
+      labels:
+        - 'area: feature request :bulb:'
   - title: 🔧 Enhancements
-    labels:
-      - 'area: enhancement :wrench:'
+    when:
+      labels:
+        - 'area: enhancement :wrench:'
   - title: 🔨 Refactoring
-    labels:
-      - 'area: refactoring'
+    when:
+      labels:
+        - 'area: refactoring'
   - title: 🐞 Bug Fixes
-    labels:
-      - 'area: bug :bug:'
+    when:
+      labels:
+        - 'area: bug :bug:'
   - title: 🚨 Breaking changes
-    labels:
-      - 'area: breaking change'
+    when:
+      labels:
+        - 'area: breaking change'
   - title: 🖥️ Frontend
-    labels:
-      - 'client: angular'
-      - 'client: react'
-      - 'client: vue'
+    when:
+      labels:
+        - 'client: angular'
+        - 'client: react'
+        - 'client: vue'
   - title: 🍃 Spring Boot
-    labels:
-      - 'server: spring boot'
+    when:
+      labels:
+        - 'server: spring boot'
   - title: 🔒 Security
-    labels:
-      - 'theme: security'
+    when:
+      labels:
+        - 'theme: security'
   - title: 🪶 Maven
-    labels:
-      - 'theme: maven'
+    when:
+      labels:
+        - 'theme: maven'
   - title: 🐘 Gradle
-    labels:
-      - 'theme: gradle'
+    when:
+      labels:
+        - 'theme: gradle'
   - title: 📝 Documentation
-    label: 'area: documentation :books:'
+    when:
+      label: 'area: documentation :books:'
   - title: 🗑 Remove modules
-    label: 'area: remove'
+    when:
+      label: 'area: remove'
   - title: 💩 Invalid
-    labels:
-      - 'area: invalid'
-      - 'area: spam'
+    when:
+      labels:
+        - 'area: invalid'
+        - 'area: spam'
   - title: 📦 Major dependency updates
     when:
       labels: ['area: major dependencies']

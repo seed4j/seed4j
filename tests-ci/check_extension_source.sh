@@ -62,7 +62,9 @@ for attempt in $(seq 1 60); do
   sleep 2
 done
 
-if ! curl -sf "$url/api/modules" | grep -q "\"slug\":\"$sample_slug\""; then
+# not piped into grep -q: with pipefail, curl fails writing the rest of the response once grep has matched
+curl -sf "$url/api/modules" -o "$work_folder/modules.json"
+if ! grep -q "\"slug\":\"$sample_slug\"" "$work_folder/modules.json"; then
   echo "*** $sample_slug is not listed by seed4j-server" >&2
   exit 1
 fi

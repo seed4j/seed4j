@@ -131,10 +131,33 @@ public final class TestRepository {
   }
 
   /**
-   * Online, with the remote repository of {@link #publish(String, String)} (a folder) as the only repository.
+   * Online, with the remote repository of {@link #publish(String, String)} (a folder, releases and snapshots) as the only
+   * repository.
    */
   public Seed4JSourcesResolution resolutionWithRemote() {
-    return resolutionWithMirror("remote", remote().toUri().toString()).offline(false);
+    return resolution()
+      .offline(false)
+      .settings(
+        settings(
+          """
+          <settings>
+            <profiles>
+              <profile>
+                <id>remote</id>
+                <repositories>
+                  <repository>
+                    <id>central</id>
+                    <url>%s</url>
+                    <snapshots><enabled>true</enabled></snapshots>
+                  </repository>
+                </repositories>
+              </profile>
+            </profiles>
+            <activeProfiles><activeProfile>remote</activeProfile></activeProfiles>
+          </settings>
+          """.formatted(remote().toUri())
+        )
+      );
   }
 
   public Seed4JSourcesResolution resolution() {

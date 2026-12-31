@@ -99,6 +99,26 @@ seed4j-api 3.1 runs with seed4j-api 3.1 or 3.4, not 3.0 nor 4.0. A coordinate th
 the repositories used), a source not depending on seed4j-api or depending on a seed4j-api the application can't run
 stops the engine.
 
+### Outdated sources
+
+`Seed4JSourceVersions.read(sources, resolution)` gives, for each source declared by coordinate (in their declaration
+order), its declared version, the latest published version and the latest version the application can run (same
+seed4j-api rule as above). It needs no engine: the sources aren't loaded.
+
+```java
+for (Seed4JSourceVersions versions : Seed4JSourceVersions.read(sources, Seed4JSourcesResolution.defaults())) {
+  if (versions.outdated()) {
+    System.out.println(versions.source() + " can be updated to " + versions.latestCompatible());
+  }
+}
+```
+
+It reads the repositories of the given resolution at each call, their versions just published included (no cache): it
+fails when the declared version can't be read, gives the declared version when nothing newer can be found (offline for
+example) and nothing for the local sources. Snapshots are never proposed. A newer version needing a later seed4j-api is
+never proposed: `newerIncompatible()` tells it exists. It changes nothing: the application updates its own sources
+configuration.
+
 ## Apply modules
 
 ```java

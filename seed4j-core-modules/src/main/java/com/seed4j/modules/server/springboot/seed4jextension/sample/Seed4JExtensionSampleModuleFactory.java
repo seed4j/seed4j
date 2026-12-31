@@ -15,6 +15,7 @@ import com.seed4j.api.error.Assert;
 import com.seed4j.api.file.Seed4JDestination;
 import com.seed4j.api.file.Seed4JSource;
 import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 
 class Seed4JExtensionSampleModuleFactory {
@@ -49,6 +50,7 @@ class Seed4JExtensionSampleModuleFactory {
         .and()
       .javaDependencies()
         .addDependency(toolkitDependency())
+        .addDependency(coreModulesTestDependency())
         .and()
       .files()
         .add(SOURCE.template("package-info.java"), mainDestination.append("package-info.java"))
@@ -72,6 +74,16 @@ class Seed4JExtensionSampleModuleFactory {
         .and()
       .build();
     // @formatter:on
+  }
+
+  // the tests of the extension apply the modules of seed4j-core-modules its modules depend on, with their versions
+  private static JavaDependency coreModulesTestDependency() {
+    return javaDependency()
+      .groupId("com.seed4j")
+      .artifactId("seed4j-core-modules")
+      .versionSlug("seed4j")
+      .scope(JavaDependencyScope.TEST)
+      .build();
   }
 
   private static JavaDependency toolkitDependency() {

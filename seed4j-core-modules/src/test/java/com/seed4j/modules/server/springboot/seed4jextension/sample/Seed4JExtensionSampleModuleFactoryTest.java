@@ -82,6 +82,16 @@ class Seed4JExtensionSampleModuleFactoryTest {
                 <classifier>toolkit</classifier>
               </dependency>
           """
+        )
+        .containing(
+          """
+              <dependency>
+                <groupId>com.seed4j</groupId>
+                <artifactId>seed4j-core-modules</artifactId>
+                <version>${seed4j.version}</version>
+                <scope>test</scope>
+              </dependency>
+          """
         );
     // @formatter:on
   }

@@ -31,7 +31,7 @@ public final class DatasourceModuleResources {
         .apiDoc(API_DOC_GROUP, "Add PostgreSQL datasource to Spring project")
         .organization(organization())
         .tags(tags())
-        .factory(new DatasourceModuleFactory(services)::buildPostgreSQL);
+        .factory(new DatabaseModuleFactory(services)::buildPostgreSQL);
     }
   }
 
@@ -46,7 +46,7 @@ public final class DatasourceModuleResources {
         .apiDoc(API_DOC_GROUP, "Add MariaDB datasource to Spring project")
         .organization(organization())
         .tags(tags())
-        .factory(new DatasourceModuleFactory(services)::buildMariaDB);
+        .factory(new DatabaseModuleFactory(services)::buildMariaDB);
     }
   }
 
@@ -61,7 +61,7 @@ public final class DatasourceModuleResources {
         .apiDoc(API_DOC_GROUP, "Add MySQL datasource to Spring project")
         .organization(organization())
         .tags(tags())
-        .factory(new DatasourceModuleFactory(services)::buildMySQL);
+        .factory(new DatabaseModuleFactory(services)::buildMySQL);
     }
   }
 
@@ -76,7 +76,7 @@ public final class DatasourceModuleResources {
         .apiDoc(API_DOC_GROUP, "Add MsSQL datasource to Spring project")
         .organization(organization())
         .tags(tags())
-        .factory(new DatasourceModuleFactory(services)::buildMsSQL);
+        .factory(new DatabaseModuleFactory(services)::buildMsSQL);
     }
   }
 

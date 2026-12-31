@@ -14,10 +14,10 @@ import com.seed4j.test.TestFileUtils;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class DatasourceModuleFactoryTest {
+class DatabaseModuleFactoryTest {
 
   private final FakeSeed4JModuleServices seed4JModuleServices = new FakeSeed4JModuleServices();
-  private final DatasourceModuleFactory factory = new DatasourceModuleFactory(seed4JModuleServices);
+  private final DatabaseModuleFactory factory = new DatabaseModuleFactory(seed4JModuleServices);
 
   @Test
   void shouldBuildPostgreSQLModule() {

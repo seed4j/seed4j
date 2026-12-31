@@ -250,21 +250,21 @@ You can run the project using Maven, as `spring-boot:run` is the default target:
 ./mvnw
 ```
 
-It uses the modules of `seed4j-core-modules` compiled in the project (`seed4j-core-modules/target/classes`).
+It uses the modules of `seed4j-core-modules` compiled in the project (`seed4j-core-modules/target/classes`), with the
+`dev` Spring profile (the modules of the classpath instead of the configured module sources).
 
-Or, first, you can package as jar:
+To run `Seed4JApp` from your IDE, activate the `dev` Maven profile: it puts `seed4j-core-modules` on the classpath and
+includes the `dev` Spring profile (in `application.yml`, filtered by Maven).
 
-```bash
-./mvnw install
-```
-
-Then, run:
+To run a jar of your local build with its modules:
 
 ```bash
+./mvnw package -Pdev
 java -jar seed4j-server/target/*-exec.jar
 ```
 
-The jar doesn't contain the modules: it resolves their sources from the Maven repositories at startup, by default
+The jar of a build without the `dev` profile (`./mvnw install`, or a released jar) doesn't contain the modules: it
+resolves their sources from the Maven repositories at startup, by default
 `com.seed4j:seed4j-core-modules` at the version of Seed4J (installed in `~/.m2` by `./mvnw install`, from Maven Central for a
 released version). The resolution is cached: the following starts do no Maven work. The sources are set in the
 `seed4j.sources` property, in this order, each one by its Maven coordinate or by a local path:

@@ -100,6 +100,14 @@ jobs:
       - name: 'Test: run backend tests'
         run: |
           ./mvnw clean verify
+      - name: 'Artifact: upload component tests results'
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: component-tests-windows
+          path: '${{ github.workspace }}/seed4j-server/target/playwright/'
+          if-no-files-found: ignore
+          retention-days: 7
       - name: 'Save local Maven repository'
         if: github.ref == 'refs/heads/main' && steps.restore-maven-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
@@ -141,6 +149,14 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw clean verify -Pdev -Dsonar.qualitygate.wait=true
+      - name: 'Artifact: upload component tests results'
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: component-tests-linux
+          path: '${{ github.workspace }}/seed4j-server/target/playwright/'
+          if-no-files-found: ignore
+          retention-days: 7
       - name: 'Analysis: local Sonar'
         run: |
           docker logs sonar

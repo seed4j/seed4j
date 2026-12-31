@@ -54,6 +54,7 @@ class Seed4JExtensionModuleFactory {
     return moduleBuilder(properties)
       .context()
         .put("baseName", properties.projectBaseName().capitalized())
+        .put("dasherizedBaseName", properties.projectBaseName().kebabCase())
         .and()
       .with(documentation(documentationTitle("Module creation"), SOURCE.template("module-creation.md")))
       .javaDependencies()

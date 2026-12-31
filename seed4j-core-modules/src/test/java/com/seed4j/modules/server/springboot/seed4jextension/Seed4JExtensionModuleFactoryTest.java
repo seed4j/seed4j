@@ -54,7 +54,9 @@ class Seed4JExtensionModuleFactoryTest {
           """
         )
         .and()
-      .hasPrefixedFiles("documentation", "module-creation.md")
+      .hasFile("documentation/module-creation.md")
+        .containing("- coordinate: com.seed4j.growth:my-app:<your extension version>")
+        .and()
       .hasFile("src/test/java/com/seed4j/growth/cucumber/CucumberTest.java")
         .containing("key = GLUE_PROPERTY_NAME, value = \"com.seed4j.growth, com.seed4j.test.cucumber\"")
         .and()

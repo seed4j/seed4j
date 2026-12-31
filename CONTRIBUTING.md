@@ -4,10 +4,10 @@ Are you ready to contribute to Seed4J? We'd love to have you on board, and we wi
 
 - [Questions and help](#question)
 - [Issues and Bugs](#issue)
-- [Bug bounties](#bounties)
 - [Feature Requests](#feature)
 - [Generator development setup](#setup)
 - [Submission Guidelines](#submit)
+- [Running integration tests locally](#local-build)
 - [Coding Rules](#rules)
 - [Git Commit Guidelines](#commit)
 - [Module creation guideline](documentation/module-creation.md)

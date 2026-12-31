@@ -1,0 +1,39 @@
+package {{packageName}}.sample;
+
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.toSrcMainResources;
+
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+
+class {{baseName}}SampleModuleFactory {
+
+  private static final Seed4JSource SOURCE = from("{{baseNameKebabCased}}/sample");
+
+  Seed4JModule buildModule(Seed4JModuleProperties properties) {
+    // @formatter:off
+    return moduleBuilder(properties)
+      .files()
+        .add(SOURCE.file("banner.txt"), toSrcMainResources().append("banner.txt"))
+        .and()
+      .javaDependencies()
+        .addDependency(startupReportDependency())
+        .and()
+      .build();
+    // @formatter:on
+  }
+
+  // its version is declared in the versions file of this extension: src/main/resources/generator/{{baseNameKebabCased}}-dependencies/pom.xml
+  private static JavaDependency startupReportDependency() {
+    return javaDependency()
+      .groupId("com.maciejwalkowiak.spring")
+      .artifactId("spring-boot-startup-report")
+      .versionSlug("spring-boot-startup-report")
+      .optional()
+      .build();
+  }
+}

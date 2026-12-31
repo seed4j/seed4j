@@ -1,0 +1,3 @@
+
+ ${AnsiColor.GREEN}Seed4J extension sample${AnsiColor.DEFAULT}
+ :: Running Spring Boot ${spring-boot.version} ::

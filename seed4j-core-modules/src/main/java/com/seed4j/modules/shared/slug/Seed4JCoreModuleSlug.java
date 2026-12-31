@@ -128,6 +128,7 @@ public enum Seed4JCoreModuleSlug implements Seed4JModuleSlugFactory {
   SAMPLE_NOT_POSTGRESQL_FLYWAY_CHANGELOG("sample-not-postgresql-flyway-changelog", RANK_D),
   SAMPLE_POSTGRESQL_FLYWAY_CHANGELOG("sample-postgresql-flyway-changelog", RANK_D),
   SEED4J_EXTENSION("seed4j-extension", RANK_A),
+  SEED4J_EXTENSION_SAMPLE("seed4j-extension-sample", RANK_D),
   SONARQUBE_JAVA_BACKEND("sonarqube-java-backend", RANK_A),
   SONARQUBE_JAVA_BACKEND_AND_FRONTEND("sonarqube-java-backend-and-frontend", RANK_A),
   SONARQUBE_TYPESCRIPT("sonarqube-typescript", RANK_B),

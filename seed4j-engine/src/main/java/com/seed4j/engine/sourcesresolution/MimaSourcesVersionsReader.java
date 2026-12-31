@@ -20,7 +20,7 @@ import org.slf4j.LoggerFactory;
 final class MimaSourcesVersionsReader implements SourcesVersionsReader {
 
   private static final Logger log = LoggerFactory.getLogger(MimaSourcesVersionsReader.class);
-  private static final Pattern RELEASE = Pattern.compile("\\d+(\\.\\d+)*");
+  private static final Pattern RELEASE = Pattern.compile("\\d++(?:\\.\\d++)*+");
   private static final String SNAPSHOT = "-SNAPSHOT";
 
   private final Seed4JSourcesResolution options;

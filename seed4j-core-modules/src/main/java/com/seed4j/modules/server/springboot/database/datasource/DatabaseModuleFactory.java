@@ -1,10 +1,6 @@
 package com.seed4j.modules.server.springboot.database.datasource;
 
-import static com.seed4j.api.Seed4JModule.artifactId;
-import static com.seed4j.api.Seed4JModule.dockerComposeFile;
-import static com.seed4j.api.Seed4JModule.documentationTitle;
 import static com.seed4j.api.Seed4JModule.from;
-import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.lineBeforeText;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -12,13 +8,16 @@ import static com.seed4j.api.Seed4JModule.path;
 import static com.seed4j.api.Seed4JModule.propertyKey;
 import static com.seed4j.api.Seed4JModule.propertyValue;
 import static com.seed4j.api.Seed4JModule.to;
-import static com.seed4j.api.Seed4JModule.toSrcMainDocker;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
 import static com.seed4j.api.javadependency.JavaDependencyScope.RUNTIME;
 import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springMainLogger;
 import static com.seed4j.modules.server.springboot.common.SpringBootLoggers.springTestLogger;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_MAIN;
 import static com.seed4j.modules.server.springboot.common.SpringBootProperties.SPRING_TEST;
+import static com.seed4j.modules.server.springboot.database.common.DatasourceModuleFactory.connectionPool;
+import static com.seed4j.modules.server.springboot.database.common.DatasourceModuleFactory.declareDockerComposeService;
+import static com.seed4j.modules.server.springboot.database.common.DatasourceModuleFactory.dockerContainer;
+import static com.seed4j.modules.server.springboot.database.common.DatasourceModuleFactory.testcontainers;
 
 import com.seed4j.api.LogLevel;
 import com.seed4j.api.Seed4JModule;
@@ -27,11 +26,13 @@ import com.seed4j.api.docker.DockerImageVersion;
 import com.seed4j.api.docker.DockerImages;
 import com.seed4j.api.error.Assert;
 import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.javadependency.JavaDependencyScope;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.api.resource.Seed4JModuleServices;
-import java.util.function.Consumer;
+import com.seed4j.modules.server.springboot.database.common.DatasourceProperties;
 
-class DatasourceModuleFactory {
+class DatabaseModuleFactory {
 
   private static final String PROPERTIES = "properties";
   private static final String ORG_POSTGRESQL = "org.postgresql";
@@ -47,13 +48,12 @@ class DatasourceModuleFactory {
   private static final String SPRING_DATASOURCE_URL = "spring.datasource.url";
   private static final String SPRING_DATASOURCE_USERNAME = "spring.datasource.username";
   private static final String SPRING_DATASOURCE_PASSWORD = "spring.datasource.password";
-  private static final String SPRING_DATASOURCE_DRIVER_CLASS_NAME = "spring.datasource.driver-class-name";
 
   private static final Seed4JSource SOURCE = from("server/springboot/database/datasource");
 
   private final DockerImages dockerImages;
 
-  DatasourceModuleFactory(Seed4JModuleServices services) {
+  DatabaseModuleFactory(Seed4JModuleServices services) {
     this.dockerImages = services.dockerImages();
   }
 
@@ -66,13 +66,13 @@ class DatasourceModuleFactory {
       .driverDependency(javaDependency().groupId(ORG_POSTGRESQL).artifactId(POSTGRESQL).scope(RUNTIME).build())
       .driverClassName("org.postgresql.Driver")
       .dockerImageName(new DockerImageName("postgres"))
-      .testContainerArtifactId(artifactId(TESTCONTAINERS_POSTGRESQL));
+      .testContainerDependency(testContainerDependency(TESTCONTAINERS_POSTGRESQL));
 
     DockerImageVersion dockerImage = dockerImages.get(datasourceProperties.dockerImageName());
 
     // @formatter:off
     return moduleBuilder(properties)
-      .with(dockerContainer(dockerImages, datasourceProperties))
+      .with(dockerContainer(dockerImages, datasourceProperties, dockerComposeTemplate(datasourceProperties)))
       .with(declareDockerComposeService(datasourceProperties))
       .with(connectionPool(datasourceProperties))
       .with(testcontainers(dockerImages, properties, datasourceProperties))
@@ -104,11 +104,11 @@ class DatasourceModuleFactory {
       .driverDependency(javaDependency().groupId("org.mariadb.jdbc").artifactId("mariadb-java-client").scope(RUNTIME).build())
       .driverClassName("org.mariadb.jdbc.Driver")
       .dockerImageName(new DockerImageName(MARIADB))
-      .testContainerArtifactId(artifactId(TESTCONTAINERS_MARIADB));
+      .testContainerDependency(testContainerDependency(TESTCONTAINERS_MARIADB));
 
     // @formatter:off
     return moduleBuilder(properties)
-      .with(dockerContainer(dockerImages, datasourceProperties))
+      .with(dockerContainer(dockerImages, datasourceProperties, dockerComposeTemplate(datasourceProperties)))
       .with(declareDockerComposeService(datasourceProperties))
       .with(connectionPool( datasourceProperties))
       .with(testcontainers(dockerImages,  properties, datasourceProperties))
@@ -129,11 +129,11 @@ class DatasourceModuleFactory {
       .driverDependency(javaDependency().groupId("com.mysql").artifactId("mysql-connector-j").scope(RUNTIME).build())
       .driverClassName("com.mysql.cj.jdbc.Driver")
       .dockerImageName(new DockerImageName(MYSQL))
-      .testContainerArtifactId(artifactId(TESTCONTAINERS_MYSQL));
+      .testContainerDependency(testContainerDependency(TESTCONTAINERS_MYSQL));
 
     // @formatter:off
     return moduleBuilder(properties)
-      .with(dockerContainer(dockerImages, datasourceProperties))
+      .with(dockerContainer(dockerImages, datasourceProperties, dockerComposeTemplate(datasourceProperties)))
       .with(declareDockerComposeService(datasourceProperties))
       .with(connectionPool( datasourceProperties))
       .with(testcontainers(dockerImages,  properties, datasourceProperties))
@@ -154,11 +154,11 @@ class DatasourceModuleFactory {
       .driverDependency(javaDependency().groupId("com.microsoft.sqlserver").artifactId("mssql-jdbc").scope(RUNTIME).build())
       .driverClassName("com.microsoft.sqlserver.jdbc.SQLServerDriver")
       .dockerImageName(new DockerImageName("mcr.microsoft.com/mssql/server"))
-      .testContainerArtifactId(artifactId(TESTCONTAINERS_MSSQLSERVER));
+      .testContainerDependency(testContainerDependency(TESTCONTAINERS_MSSQLSERVER));
 
     // @formatter:off
     return moduleBuilder(properties)
-      .with(dockerContainer(dockerImages, datasourceProperties))
+      .with(dockerContainer(dockerImages, datasourceProperties, dockerComposeTemplate(datasourceProperties)))
       .with(declareDockerComposeService(datasourceProperties))
       .with(connectionPool(datasourceProperties))
       .with(testcontainers(dockerImages,  properties, datasourceProperties))
@@ -202,71 +202,17 @@ class DatasourceModuleFactory {
     // @formatter:on
   }
 
-  public static Consumer<Seed4JModule.Seed4JModuleBuilder> declareDockerComposeService(DatasourceProperties datasourceProperties) {
-    return moduleBuilder ->
-      moduleBuilder.dockerComposeFile().append(dockerComposeFile("src/main/docker/%s.yml".formatted(datasourceProperties.id())));
+  private static JavaDependency testContainerDependency(String artifactId) {
+    return javaDependency()
+      .groupId("org.testcontainers")
+      .artifactId(artifactId)
+      .dependencySlug("testcontainers-" + artifactId)
+      .versionSlug("testcontainers")
+      .scope(JavaDependencyScope.TEST)
+      .build();
   }
 
-  public static Consumer<Seed4JModule.Seed4JModuleBuilder> dockerContainer(
-    DockerImages dockerImages,
-    DatasourceProperties datasourceProperties
-  ) {
-    DockerImageVersion dockerImage = dockerImages.get(datasourceProperties.dockerImageName());
-
-    // @formatter:off
-    return moduleBuilder ->
-      moduleBuilder
-        .context()
-          .put("srcMainDocker", "src/main/docker")
-          .put("databaseType", datasourceProperties.id())
-          .put(datasourceProperties.id() + "DockerImageWithVersion", dockerImage.fullName())
-          .and()
-        .documentation(documentationTitle(datasourceProperties.databaseName()), SOURCE.template("databaseType.md"))
-        .startupCommands()
-          .dockerCompose("src/main/docker/" + datasourceProperties.id() + ".yml")
-          .and()
-        .files()
-          .add(SOURCE.append("docker").template(datasourceProperties.id() + ".yml"), toSrcMainDocker().append(datasourceProperties.id() + ".yml"));
-  }
-
-  public static Consumer<Seed4JModule.Seed4JModuleBuilder> testcontainers(DockerImages dockerImages, Seed4JModuleProperties moduleProperties, DatasourceProperties datasourceProperties) {
-    DockerImageVersion dockerImage = dockerImages.get(datasourceProperties.dockerImageName());
-
-    // @formatter:off
-    return moduleBuilder ->
-      moduleBuilder
-        .javaDependencies()
-          .addDependency(datasourceProperties.testContainerDependency())
-          .and()
-        .applicationProperties(SPRING_TEST)
-          .set(
-            propertyKey(SPRING_DATASOURCE_URL),
-            propertyValue("jdbc:tc:" + dockerImage.fullName() + ":///" + moduleProperties.projectBaseName().name())
-          )
-          .set(propertyKey(SPRING_DATASOURCE_USERNAME), propertyValue(moduleProperties.projectBaseName().name()))
-          .set(propertyKey(SPRING_DATASOURCE_PASSWORD), propertyValue(""))
-          .set(propertyKey(SPRING_DATASOURCE_DRIVER_CLASS_NAME), propertyValue("org.testcontainers.jdbc.ContainerDatabaseDriver"))
-          .and()
-        .with(springTestLogger("com.github.dockerjava", LogLevel.WARN))
-        .with(springTestLogger("org.testcontainers", LogLevel.WARN));
-  }
-
-  public static Consumer<Seed4JModule.Seed4JModuleBuilder> connectionPool(DatasourceProperties datasourceProperties) {
-    // @formatter:off
-    return moduleBuilder ->
-      moduleBuilder
-        .javaDependencies()
-          .addDependency(datasourceProperties.driverDependency())
-          .addDependency(groupId("com.zaxxer"), artifactId("HikariCP"))
-          .and()
-        .applicationProperties(SPRING_MAIN)
-          .set(propertyKey(SPRING_DATASOURCE_PASSWORD), propertyValue(""))
-          .set(propertyKey("spring.datasource.type"), propertyValue("com.zaxxer.hikari.HikariDataSource"))
-          .set(propertyKey("spring.datasource.hikari.poolName"), propertyValue("Hikari"))
-          .set(propertyKey("spring.datasource.hikari.auto-commit"), propertyValue(false))
-          .set(propertyKey(SPRING_DATASOURCE_DRIVER_CLASS_NAME), propertyValue(datasourceProperties.driverClassName()))
-          .and()
-        .applicationProperties(SPRING_TEST)
-          .set(propertyKey("spring.datasource.hikari.maximum-pool-size"), propertyValue(2));
+  private static Seed4JSource dockerComposeTemplate(DatasourceProperties datasourceProperties) {
+    return SOURCE.append("docker").template(datasourceProperties.id() + ".yml");
   }
 }

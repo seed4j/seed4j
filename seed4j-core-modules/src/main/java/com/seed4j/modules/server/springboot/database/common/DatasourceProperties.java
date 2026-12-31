@@ -1,12 +1,8 @@
-package com.seed4j.modules.server.springboot.database.datasource;
-
-import static com.seed4j.api.Seed4JModule.javaDependency;
+package com.seed4j.modules.server.springboot.database.common;
 
 import com.seed4j.api.docker.DockerImageName;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.javabuild.ArtifactId;
 import com.seed4j.api.javadependency.JavaDependency;
-import com.seed4j.api.javadependency.JavaDependencyScope;
 import org.jspecify.annotations.Nullable;
 
 public final class DatasourceProperties {
@@ -16,7 +12,7 @@ public final class DatasourceProperties {
   private final JavaDependency driverDependency;
   private final String driverClassName;
   private final DockerImageName dockerImageName;
-  private final ArtifactId testContainerArtifactId;
+  private final JavaDependency testContainerDependency;
 
   private DatasourceProperties(DatasourcePropertiesBuilder builder) {
     Assert.notNull("id", builder.id);
@@ -24,14 +20,14 @@ public final class DatasourceProperties {
     Assert.notNull("driverDependency", builder.driverDependency);
     Assert.notNull("driverClassName", builder.driverClassName);
     Assert.notNull("dockerImageName", builder.dockerImageName);
-    Assert.notNull("testContainerArtifactId", builder.testContainerArtifactId);
+    Assert.notNull("testContainerDependency", builder.testContainerDependency);
 
     this.id = builder.id;
     this.databaseName = builder.databaseName;
     this.driverDependency = builder.driverDependency;
     this.driverClassName = builder.driverClassName;
     this.dockerImageName = builder.dockerImageName;
-    this.testContainerArtifactId = builder.testContainerArtifactId;
+    this.testContainerDependency = builder.testContainerDependency;
   }
 
   public static DatasourcePropertiesIdBuilder builder() {
@@ -59,15 +55,7 @@ public final class DatasourceProperties {
   }
 
   public JavaDependency testContainerDependency() {
-    Assert.notNull("testContainerArtifactId", testContainerArtifactId);
-
-    return javaDependency()
-      .groupId("org.testcontainers")
-      .artifactId(testContainerArtifactId)
-      .dependencySlug("%s-%s".formatted("testcontainers", testContainerArtifactId))
-      .versionSlug("testcontainers")
-      .scope(JavaDependencyScope.TEST)
-      .build();
+    return testContainerDependency;
   }
 
   public sealed interface DatasourcePropertiesIdBuilder permits DatasourcePropertiesBuilder {
@@ -87,11 +75,11 @@ public final class DatasourceProperties {
   }
 
   public sealed interface DatasourcePropertiesDockerImageNameBuilder permits DatasourcePropertiesBuilder {
-    DatasourcePropertiesTestContainerArtifactIdBuilder dockerImageName(DockerImageName dockerImageName);
+    DatasourcePropertiesTestContainerDependencyBuilder dockerImageName(DockerImageName dockerImageName);
   }
 
-  public sealed interface DatasourcePropertiesTestContainerArtifactIdBuilder permits DatasourcePropertiesBuilder {
-    DatasourceProperties testContainerArtifactId(ArtifactId testContainerArtifactId);
+  public sealed interface DatasourcePropertiesTestContainerDependencyBuilder permits DatasourcePropertiesBuilder {
+    DatasourceProperties testContainerDependency(JavaDependency testContainerDependency);
   }
 
   private static final class DatasourcePropertiesBuilder
@@ -101,7 +89,7 @@ public final class DatasourceProperties {
       DatasourcePropertiesDriverDependencyBuilder,
       DatasourcePropertiesDriverClassNameBuilder,
       DatasourcePropertiesDockerImageNameBuilder,
-      DatasourcePropertiesTestContainerArtifactIdBuilder
+      DatasourcePropertiesTestContainerDependencyBuilder
   {
 
     private @Nullable String id;
@@ -109,7 +97,7 @@ public final class DatasourceProperties {
     private @Nullable JavaDependency driverDependency;
     private @Nullable String driverClassName;
     private @Nullable DockerImageName dockerImageName;
-    private @Nullable ArtifactId testContainerArtifactId;
+    private @Nullable JavaDependency testContainerDependency;
 
     @Override
     public DatasourcePropertiesDatabaseNameBuilder id(String id) {
@@ -140,15 +128,15 @@ public final class DatasourceProperties {
     }
 
     @Override
-    public DatasourcePropertiesTestContainerArtifactIdBuilder dockerImageName(DockerImageName dockerImageName) {
+    public DatasourcePropertiesTestContainerDependencyBuilder dockerImageName(DockerImageName dockerImageName) {
       this.dockerImageName = dockerImageName;
 
       return this;
     }
 
     @Override
-    public DatasourceProperties testContainerArtifactId(ArtifactId testContainerArtifactId) {
-      this.testContainerArtifactId = testContainerArtifactId;
+    public DatasourceProperties testContainerDependency(JavaDependency testContainerDependency) {
+      this.testContainerDependency = testContainerDependency;
 
       return new DatasourceProperties(this);
     }

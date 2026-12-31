@@ -17,6 +17,7 @@ import com.seed4j.engine.source.Seed4JModuleSources.SourceContent;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -34,6 +35,7 @@ class LoadedSourcesTest {
 
   private static final ClassLoader HOST = Seed4JModule.class.getClassLoader();
   private static final String PROVIDER = "com.example.loaded.LoadedModuleResource";
+  private static final String SHARED_TEMPLATE = "generator/toolkit/shared.txt.mustache";
 
   @TempDir
   private Path folder;
@@ -109,6 +111,43 @@ class LoadedSourcesTest {
     List<SourceContent> contents = load(Seed4JDeclaredSource.path(jar, List.of(dependency)));
 
     assertThat(slugs(contents.getFirst())).containsExactly("loaded-module");
+  }
+
+  @Test
+  void shouldReadTemplateFromDependencyOfSource() {
+    Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
+    Path dependency = resourcesJar("dependency.jar", "from dependency");
+
+    List<SourceContent> contents = load(Seed4JDeclaredSource.path(jar, List.of(dependency)));
+
+    assertThat(read(contents.getFirst(), SHARED_TEMPLATE)).isEqualTo("from dependency");
+  }
+
+  @Test
+  void shouldReadOwnTemplateBeforeDependency() {
+    Path jar = SourceJars.jar(
+      folder,
+      "loaded.jar",
+      Map.of(PROVIDER, moduleProvider(PROVIDER, "loaded-module")),
+      Map.ofEntries(services(Seed4JModuleResourceProvider.class, PROVIDER), Map.entry(SHARED_TEMPLATE, "from source"))
+    );
+    Path dependency = resourcesJar("dependency.jar", "from dependency");
+
+    List<SourceContent> contents = load(Seed4JDeclaredSource.path(jar, List.of(dependency)));
+
+    assertThat(read(contents.getFirst(), SHARED_TEMPLATE)).isEqualTo("from source");
+  }
+
+  @Test
+  void shouldReadDependenciesInDeclarationOrder() {
+    Path jar = moduleJar(folder, "loaded.jar", "loaded-module");
+    Path first = resourcesJar("first.jar", "from first");
+    Path second = resourcesJar("second.jar", "from second");
+
+    List<SourceContent> contents = load(Seed4JDeclaredSource.path(jar, List.of(first, second)));
+
+    assertThat(read(contents.getFirst(), SHARED_TEMPLATE)).isEqualTo("from first");
+    assertThat(contents.getFirst().source().contains(SHARED_TEMPLATE)).isTrue();
   }
 
   @Test
@@ -340,6 +379,14 @@ class LoadedSourcesTest {
 
       return Collections.enumeration(List.of(resource.toUri().toURL()));
     }
+  }
+
+  private Path resourcesJar(String name, String templateContent) {
+    return SourceJars.jar(folder, name, Map.of(), Map.of(SHARED_TEMPLATE, templateContent));
+  }
+
+  private static String read(SourceContent content, String path) {
+    return new String(content.source().read(path).orElseThrow(), StandardCharsets.UTF_8);
   }
 
   private static Path moduleJar(Path folder, String name, String slug) {

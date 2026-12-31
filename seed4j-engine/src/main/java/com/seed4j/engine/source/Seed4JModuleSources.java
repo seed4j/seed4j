@@ -113,7 +113,8 @@ public final class Seed4JModuleSources implements AutoCloseable {
       throw new EmptySourceException(name);
     }
 
-    return new SourceContent(Seed4JModuleSource.rooted(url(location), name), modules, versions);
+    List<URL> dependencies = declared.dependencies().stream().map(Seed4JModuleSources::url).toList();
+    return new SourceContent(Seed4JModuleSource.rooted(url(location), name, dependencies), modules, versions);
   }
 
   private static void assertExists(Path path) {

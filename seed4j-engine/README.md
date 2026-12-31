@@ -45,7 +45,9 @@ in one or several folders depending on the build tool) together make one source.
 
 A module uses the versions and the templates of its own source first, then those of the other sources: an extension can
 use another version than seed4j-core-modules for its own modules, without changing the modules of seed4j-core-modules.
-A slug provided by two sources stops the engine.
+A slug provided by two sources stops the engine. The templates of a given source are read in its jar or folder, then in
+the jars or folders of its dependencies, in their order: an extension can use the templates of a library it embeds (the
+`toolkit` jar of seed4j-core-modules, for example), or override them with its own copy.
 
 The sources can also be given instead of the classpath ones, each one with the jars or folders of its dependencies
 (without seed4j-api, which the engine provides):

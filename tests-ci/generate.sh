@@ -497,10 +497,16 @@ elif [[ $application == 'reactiveapp' ]]; then
 
 elif [[ $application == 'seed4jextension' ]]; then
   init_server
-  spring_boot
+  apply_modules \
+    "github-actions-${java_build_tool}" \
+    "java-base" \
+    "checkstyle" \
+    "jacoco-with-min-coverage-check"
   sonar_back
 
-  apply_modules "seed4j-extension"
+  apply_modules \
+    "seed4j-extension" \
+    "seed4j-extension-sample"
 
 elif [[ $application == 'typescriptapp' ]]; then
   apply_modules \

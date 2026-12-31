@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -138,11 +139,32 @@ public final class Seed4JModuleSource {
    * A source rooted at the given jar or folder, identified by the given name (a coordinate, for example).
    */
   public static Seed4JModuleSource rooted(URL root, String name) {
+    return rooted(root, name, List.of());
+  }
+
+  /**
+   * A source rooted at the given jar or folder, identified by the given name, whose files are read in its root, then in
+   * the given dependencies (jars or folders), in this order.
+   */
+  public static Seed4JModuleSource rooted(URL root, String name, List<URL> dependencies) {
     Assert.notNull("root", root);
     Assert.notBlank("name", name);
+    Assert.notNull("dependencies", dependencies);
 
-    URI normalized = normalize(root);
-    return new Seed4JModuleSource(new Seed4JModuleSourceId(name), name, relativePath -> openUncached(toUrl(normalized, relativePath)));
+    List<URI> roots = Stream.concat(Stream.of(root), dependencies.stream()).map(Seed4JModuleSource::normalize).toList();
+    return new Seed4JModuleSource(new Seed4JModuleSourceId(name), name, relativePath -> openFirstUncached(roots, relativePath));
+  }
+
+  private static @Nullable InputStream openFirstUncached(List<URI> roots, String relativePath) throws IOException {
+    for (URI root : roots) {
+      try {
+        return openUncached(toUrl(root, relativePath));
+      } catch (FileNotFoundException e) {
+        // not in this jar or folder, try the next one
+      }
+    }
+
+    return null;
   }
 
   // the JVM cache of jar files would keep the jar open (and locked on Windows) as long as the JVM runs

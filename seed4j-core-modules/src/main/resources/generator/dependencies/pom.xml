@@ -14,6 +14,7 @@
 
   <properties>
     <seed4j.version>@project.version@</seed4j.version>
+    <seed4j-api.version>@seed4j-api.version@</seed4j-api.version>
     <!-- Dependencies -->
     <jacoco.version>0.8.16</jacoco.version>
     <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
@@ -215,8 +216,15 @@
       </dependency>
       <dependency>
         <groupId>com.seed4j</groupId>
-        <artifactId>seed4j-server</artifactId>
+        <artifactId>seed4j-api</artifactId>
+        <version>${seed4j-api.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.seed4j</groupId>
+        <artifactId>seed4j-test</artifactId>
         <version>${seed4j.version}</version>
+        <scope>test</scope>
       </dependency>
       <dependency>
         <groupId>com.tngtech.archunit</groupId>

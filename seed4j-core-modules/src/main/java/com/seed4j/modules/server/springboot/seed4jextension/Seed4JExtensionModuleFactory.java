@@ -1,9 +1,7 @@
 package com.seed4j.modules.server.springboot.seed4jextension;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
-import static com.seed4j.api.Seed4JModule.artifactId;
 import static com.seed4j.api.Seed4JModule.from;
-import static com.seed4j.api.Seed4JModule.groupId;
 import static com.seed4j.api.Seed4JModule.javaAnnotationProcessor;
 import static com.seed4j.api.Seed4JModule.javaDependency;
 import static com.seed4j.api.Seed4JModule.moduleBuilder;
@@ -11,7 +9,6 @@ import static com.seed4j.api.Seed4JModule.to;
 import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 import static com.seed4j.api.Seed4JModule.toSrcMainResources;
 import static com.seed4j.api.Seed4JModule.toSrcTestJava;
-import static com.seed4j.api.Seed4JModule.versionSlug;
 import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentation;
 import static com.seed4j.modules.shared.readme.ReadmeShortcuts.documentationTitle;
 
@@ -61,7 +58,6 @@ class Seed4JExtensionModuleFactory {
         .addDependency(seed4jApiDependency())
         .addDependency(seed4jTestToolsDependency())
         .addDependency(autoServiceAnnotationsDependency())
-        .addTestDependency(groupId("com.approvaltests"), artifactId("approvaltests"), versionSlug("approvaltests"))
       .and()
       .javaCompiler()
         .addAnnotationProcessor(javaAnnotationProcessor().groupId(AUTO_SERVICE_GROUP).artifactId("auto-service").versionSlug(AUTO_SERVICE).build())

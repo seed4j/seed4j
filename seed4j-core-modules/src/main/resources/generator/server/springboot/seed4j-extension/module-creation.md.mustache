@@ -13,17 +13,17 @@ You can start by the element you prefer but to create a `Seed4JModuleResource` y
 
 In fact, you don't just need to create one `Seed4JModule`, you'll need a factory able to create them since each instance depends on the properties chosen by the users.
 
-So, as this is the business of Seed4J you probably want to create a `{{packageName}}.my_module.domain` package. And you can start with a simple test:
+So you probably want to create a `{{packageName}}.my_module` package, that will hold the factory and the resource of your module. And you can start with a simple test:
 
 ```java
-import static com.seed4j.test.Seed4JModulesAssertions.*;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModule;
 
-import org.junit.jupiter.api.Test;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+import com.seed4j.test.Seed4JModulesFixture;
 import com.seed4j.test.TestFileUtils;
 import {{packageName}}.UnitTest;
-import com.seed4j.api.Seed4JModule;
-import com.seed4j.test.Seed4JModulesFixture;
-import com.seed4j.api.properties.Seed4JModuleProperties;
+import org.junit.jupiter.api.Test;
 
 @UnitTest
 class MyModuleFactoryTest {
@@ -54,13 +54,19 @@ A few things to note here:
 So, now that we have a first test we can do a simple implementation:
 
 ```java
-import static com.seed4j.api.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 
-public class MyModuleFactory {
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+
+class MyModuleFactory {
 
   private static final Seed4JSource SOURCE = from("my-module");
 
-  public Seed4JModule buildModule(Seed4JModuleProperties properties) {
+  Seed4JModule buildModule(Seed4JModuleProperties properties) {
     // @formatter:off
     return moduleBuilder(properties)
       .files()
@@ -114,7 +120,7 @@ To be used by Seed4J, the `Seed4JModuleResource` is returned by a `Seed4JModuleR
 Java `ServiceLoader`: let's create it in the `{{packageName}}.my_module` package, next to the factory:
 
 ```java
-import static {{packageName}}.shared.slug.domain.MyAppModuleSlug.*;
+import static {{packageName}}.shared.slug.domain.{{baseName}}ModuleSlug.MY_MODULE;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
@@ -143,36 +149,14 @@ In fact, you don't really have choices here, the `Seed4JModuleResource.builder()
 
 The provider must be a public class with a public constructor without arguments: `@AutoService` declares it in `META-INF/services` at compile time.
 
-You'll need to create the MyAppModuleSlug.MY_MODULE enum, which was mentioned earlier. It already exists in the `{{packageName}}.shared.slug.domain` package:
+You'll need to add the `MY_MODULE` constant mentioned earlier to the `{{baseName}}ModuleSlug` enum, which already exists in the `{{packageName}}.shared.slug.domain` package:
 
 ```java
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import com.seed4j.api.resource.Seed4JModuleSlugFactory;
+public enum {{baseName}}ModuleSlug implements Seed4JModuleSlugFactory {
+  MY_MODULE("my-module", Seed4JModuleRank.RANK_D),
+  ;
 
-public enum MyAppModuleSlug implements Seed4JModuleSlugFactory {
-  MY_MODULE("my-module");
-
-  private static final Map<String, MyAppModuleSlug> moduleSlugMap = Stream
-    .of(values())
-    .collect(Collectors.toMap(MyAppModuleSlug::get, Function.identity()));
-  private final String slug;
-
-  MyAppModuleSlug(String slug) {
-    this.slug = slug;
-  }
-
-  @Override
-  public String get() {
-    return slug;
-  }
-
-  public static Optional<MyAppModuleSlug> fromString(String slug) {
-    return Optional.ofNullable(moduleSlugMap.get(slug));
-  }
+  // ...
 }
 
 ```

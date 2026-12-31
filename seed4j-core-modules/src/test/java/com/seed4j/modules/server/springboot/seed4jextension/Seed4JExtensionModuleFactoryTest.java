@@ -31,16 +31,7 @@ class Seed4JExtensionModuleFactoryTest {
     // @formatter:off
     assertThatModuleWithFiles(module, pomFile(), mainAppFile())
       .hasFile("pom.xml")
-        .containing(
-          """
-              <dependency>
-                <groupId>com.approvaltests</groupId>
-                <artifactId>approvaltests</artifactId>
-                <version>${approvaltests.version}</version>
-                <scope>test</scope>
-              </dependency>
-          """
-        )
+        .notContaining("<artifactId>approvaltests</artifactId>")
         .containing("<artifactId>auto-service-annotations</artifactId>")
         .containing("<artifactId>auto-service</artifactId>")
         .containing(
@@ -56,8 +47,12 @@ class Seed4JExtensionModuleFactoryTest {
         .and()
       .hasFile("documentation/module-creation.md")
         .containing("- coordinate: com.seed4j.growth:my-app:<your extension version>")
+        .containing("import static com.seed4j.growth.shared.slug.domain.MyAppModuleSlug.MY_MODULE;")
+        .notContaining(".*;")
         .and()
       .hasFile("src/test/java/com/seed4j/growth/cucumber/CucumberTest.java")
+        .containing("import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;")
+        .notContaining("Constants.*")
         .containing("key = GLUE_PROPERTY_NAME, value = \"com.seed4j.growth, com.seed4j.test.cucumber\"")
         .and()
       .hasPrefixedFiles("src/main/java/com/seed4j/growth/shared/slug", "package-info.java", "domain/MyAppFeatureSlug.java", "domain/MyAppModuleSlug.java")

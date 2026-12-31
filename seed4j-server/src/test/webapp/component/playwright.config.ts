@@ -20,6 +20,8 @@ export default defineConfig({
       command: 'npm run dev:vite',
       cwd: '../../../..',
       url: 'http://localhost:9000',
+      // Shows the Vite messages (dependencies optimization, page reloads) in the build logs
+      stdout: 'pipe',
       reuseExistingServer: !process.env.CI,
     },
     {

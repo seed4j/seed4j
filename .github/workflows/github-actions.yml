@@ -156,6 +156,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: ./mvnw test-compile sonar:sonar -Dskip.npm -Dsonar.host.url=https://sonarcloud.io -Dsonar.projectKey=seed4j_seed4j -Dsonar.organization=seed4j
+      - name: 'Artifact: build the JAR with seed4j-core-modules'
+        # after the coverage check and the analyses: the AOT processing of the native profile adds generated classes
+        run: ./mvnw package -DskipTests -Pnative
       - name: 'Artifact: remove unused JARs'
         run: |
           rm seed4j-server/target/*-javadoc.jar seed4j-server/target/*-sources.jar
@@ -200,7 +203,7 @@ jobs:
       - name: 'Build application JAR'
         run: |
           chmod +x mvnw
-          ./mvnw clean package -DskipTests
+          ./mvnw clean package -DskipTests -Pnative
       - name: 'Artifact: upload JAR'
         uses: actions/upload-artifact@v7
         with:
@@ -229,6 +232,9 @@ jobs:
         run: npm ci
       - name: 'Test: start application Seed4J'
         working-directory: ./tests-ci/
+        # the jar is built with the native profile: seed4j-core-modules on its classpath
+        env:
+          SEED4J_SOURCESFROMCLASSPATH: 'true'
         run: |
           ./start.sh 1339
       - name: 'Init: install Playwright browser'
@@ -324,6 +330,9 @@ jobs:
         working-directory: ./main-branch/tests-ci/
         continue-on-error: true
         id: generate-main
+        # the jar is built with the native profile: seed4j-core-modules on its classpath
+        env:
+          SEED4J_SOURCESFROMCLASSPATH: 'true'
         run: |
           # Set up trap to ensure stop.sh is called on exit
           trap './stop.sh' EXIT
@@ -376,6 +385,9 @@ jobs:
           path: ./current-branch/tests-ci/
       - name: 'Generation: generate ${{ matrix.app }}'
         working-directory: ./current-branch/tests-ci/
+        # the jar is built with the native profile: seed4j-core-modules on its classpath
+        env:
+          SEED4J_SOURCESFROMCLASSPATH: 'true'
         run: |
           ./start.sh 1339
           ./generate.sh ${{ matrix.app }} ${{ matrix.java-build-tool }} ${{ matrix.spring-config-format }} ${{ matrix.node-package-manager }}

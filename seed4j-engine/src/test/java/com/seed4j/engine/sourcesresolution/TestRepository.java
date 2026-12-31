@@ -9,6 +9,8 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * A Maven local repository built in a test folder, read offline: the resolution tests never use the network nor the
@@ -88,6 +90,51 @@ public final class TestRepository {
 
   public static String dependencies(String... dependencies) {
     return "<dependencies>" + String.join("", dependencies) + "</dependencies>";
+  }
+
+  /**
+   * Publishes a pom (without jar) in the remote repository of {@link #resolutionWithRemote()}, listing its version in the
+   * Maven metadata of the artifact.
+   */
+  public void publish(String coordinate, String pomContent) {
+    String[] parts = coordinate.split(":");
+    Path artifactFolder = remote().resolve(parts[0].replace('.', '/')).resolve(parts[1]);
+
+    try {
+      Files.createDirectories(artifactFolder.resolve(parts[2]));
+      Files.writeString(artifactFolder.resolve(parts[2]).resolve(parts[1] + "-" + parts[2] + ".pom"), pom(parts, pomContent), UTF_8);
+      Files.writeString(artifactFolder.resolve("maven-metadata.xml"), metadata(parts, artifactFolder), UTF_8);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  private static String metadata(String[] parts, Path artifactFolder) throws IOException {
+    try (Stream<Path> versions = Files.list(artifactFolder)) {
+      String versionsXml = versions
+        .filter(Files::isDirectory)
+        .map(version -> "<version>" + version.getFileName() + "</version>")
+        .collect(Collectors.joining());
+
+      return """
+      <metadata>
+        <groupId>%s</groupId>
+        <artifactId>%s</artifactId>
+        <versioning><versions>%s</versions></versioning>
+      </metadata>
+      """.formatted(parts[0], parts[1], versionsXml);
+    }
+  }
+
+  private Path remote() {
+    return folder.resolve("remote");
+  }
+
+  /**
+   * Online, with the remote repository of {@link #publish(String, String)} (a folder) as the only repository.
+   */
+  public Seed4JSourcesResolution resolutionWithRemote() {
+    return resolutionWithMirror("remote", remote().toUri().toString()).offline(false);
   }
 
   public Seed4JSourcesResolution resolution() {

@@ -1,8 +1,6 @@
-name: Triage pull requests and issues
+name: Triage issues
 on:
   issues:
-    types: [opened]
-  pull_request_target:
     types: [opened]
 
 jobs:
@@ -14,25 +12,24 @@ jobs:
         with:
           script: console.log(context)
       - name: Check for existing labels
-        id: check-issue-pr-labels
+        id: check-issue-labels
         uses: actions/github-script@v9
         with:
           script: |
             const issue = context.payload.issue;
-            const pr = context.payload.pull_request;
 
             function hasLabels(obj) {
               return obj.labels && Array.isArray(obj.labels) && obj.labels.length > 0;
             }
 
-            const hasLabelsResult = hasLabels(issue || pr);
+            const hasLabelsResult = hasLabels(issue);
 
-            console.log('Label count:', hasLabelsResult ? (issue || pr).labels.length : 0);
+            console.log('Label count:', hasLabelsResult ? issue.labels.length : 0);
             console.log('Has labels:', hasLabelsResult);
 
             return hasLabelsResult;
-      - name: Label issues and PRs
-        if: steps.check-issue-pr-labels.outputs.result == 'false'
+      - name: Label issues
+        if: steps.check-issue-labels.outputs.result == 'false'
         uses: github/issue-labeler@v3.5
         with:
           configuration-path: .github/labeler.yml

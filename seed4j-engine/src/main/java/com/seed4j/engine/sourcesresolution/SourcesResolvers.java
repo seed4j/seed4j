@@ -17,4 +17,8 @@ public final class SourcesResolvers {
       new CachedSourcesResolver(options, Clock.systemUTC(), () -> new MimaSourcesResolver(options))
     );
   }
+
+  public static SourcesVersionsReader versionsReader(Seed4JSourcesResolution options) {
+    return new MimaSourcesVersionsReader(options, Seed4JApiVersion.host());
+  }
 }

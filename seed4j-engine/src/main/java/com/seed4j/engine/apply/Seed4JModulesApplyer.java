@@ -127,7 +127,7 @@ public class Seed4JModulesApplyer {
 
     modules.apply(changes);
 
-    Seed4JModuleApplied moduleApplied = new Seed4JModuleApplied(moduleToApply.slug(), moduleToApply.properties(), Instant.now());
+    Seed4JModuleApplied moduleApplied = new Seed4JModuleApplied(moduleToApply.slug(), source, moduleToApply.properties(), Instant.now());
     modules.applied(moduleApplied);
 
     commitIfNeeded(moduleToApply);

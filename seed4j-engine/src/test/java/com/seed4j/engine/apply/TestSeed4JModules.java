@@ -6,6 +6,7 @@ import com.seed4j.api.resource.Seed4JModuleRank;
 import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.api.resource.Seed4JModuleSlugFactory;
 import com.seed4j.api.resource.Seed4JModuleTags;
+import com.seed4j.engine.Seed4JModuleApplied;
 import com.seed4j.engine.Seed4JModuleToApply;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
 import com.seed4j.engine.catalog.Seed4JModulesResources;
@@ -33,12 +34,17 @@ public final class TestSeed4JModules {
     apply(module, CLASSPATH_SOURCES, CLASSPATH_VERSIONS, CLASSPATH_SOURCES.first());
   }
 
-  static void apply(Seed4JModule module, Seed4JModuleSources sources, Seed4JModuleSourceId source) {
-    apply(module, sources, new Seed4JSourcesVersions(sources), source);
+  static Seed4JModuleApplied apply(Seed4JModule module, Seed4JModuleSources sources, Seed4JModuleSourceId source) {
+    return apply(module, sources, new Seed4JSourcesVersions(sources), source);
   }
 
-  private static void apply(Seed4JModule module, Seed4JModuleSources sources, Seed4JSourcesVersions versions, Seed4JModuleSourceId source) {
-    applyer(module, sources, versions, source).apply(new Seed4JModuleToApply(SLUG, module.properties()));
+  private static Seed4JModuleApplied apply(
+    Seed4JModule module,
+    Seed4JModuleSources sources,
+    Seed4JSourcesVersions versions,
+    Seed4JModuleSourceId source
+  ) {
+    return applyer(module, sources, versions, source).apply(new Seed4JModuleToApply(SLUG, module.properties()));
   }
 
   private static Seed4JModulesApplyer applyer(

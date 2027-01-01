@@ -6,7 +6,7 @@ import static org.assertj.core.api.Assertions.*;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JFileMatcher;
 import com.seed4j.api.Seed4JProjectFilePath;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -20,7 +20,7 @@ class FileSystemGeneratedProjectRepositoryTest {
   @Test
   void shouldGracefullyHandleException() {
     assertThatThrownBy(() -> generatedProject.list(new Seed4JProjectFolder("unknown"), allMatch())).isExactlyInstanceOf(
-      GeneratorException.class
+      Seed4JException.class
     );
   }
 

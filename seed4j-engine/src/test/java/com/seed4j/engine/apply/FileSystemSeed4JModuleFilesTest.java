@@ -15,7 +15,7 @@ import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.Seed4JProjectFilePath;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.file.Seed4JFileToMove;
 import com.seed4j.api.file.Seed4JFilesToDelete;
 import com.seed4j.api.file.Seed4JFilesToMove;
@@ -52,7 +52,7 @@ class FileSystemSeed4JModuleFilesTest {
       .and()
       .build();
 
-    assertThatThrownBy(() -> files.create(project, templatedFilesFrom(module))).isExactlyInstanceOf(GeneratorException.class);
+    assertThatThrownBy(() -> files.create(project, templatedFilesFrom(module))).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test

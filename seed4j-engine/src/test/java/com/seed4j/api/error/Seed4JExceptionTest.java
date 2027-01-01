@@ -7,11 +7,11 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class GeneratorExceptionTest {
+class Seed4JExceptionTest {
 
   @Test
-  void shouldGetMinimalGeneratorExceptionFromDomain() {
-    GeneratorException exception = GeneratorException.builder(null).build();
+  void shouldGetMinimalSeed4JExceptionFromDomain() {
+    Seed4JException exception = Seed4JException.builder(null).build();
 
     assertThat(exception.key()).isEqualTo(StandardErrorKey.INTERNAL_SERVER_ERROR);
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
@@ -22,7 +22,7 @@ class GeneratorExceptionTest {
 
   @Test
   void shouldBeTechnicalWithoutExplicitCauseFromPrimary() {
-    GeneratorException exception = GeneratorException.builder(null).build();
+    Seed4JException exception = Seed4JException.builder(null).build();
 
     assertThat(exception.key()).isEqualTo(StandardErrorKey.INTERNAL_SERVER_ERROR);
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
@@ -32,9 +32,9 @@ class GeneratorExceptionTest {
   }
 
   @Test
-  void shouldGetFullGeneratorException() {
+  void shouldGetFullSeed4JException() {
     var cause = new RuntimeException();
-    GeneratorException exception = GeneratorException.builder(StandardErrorKey.BAD_REQUEST)
+    Seed4JException exception = Seed4JException.builder(StandardErrorKey.BAD_REQUEST)
       .message("This is an error")
       .cause(cause)
       .addParameter("parameter", "value")
@@ -51,14 +51,14 @@ class GeneratorExceptionTest {
 
   @Test
   void shouldKeepUserInputCause() {
-    GeneratorException exception = GeneratorException.userInput(StandardErrorKey.BAD_REQUEST).build();
+    Seed4JException exception = Seed4JException.userInput(StandardErrorKey.BAD_REQUEST).build();
 
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.USER_INPUT);
   }
 
   @Test
   void shouldKeepTechnicalCause() {
-    GeneratorException exception = GeneratorException.technical(StandardErrorKey.BAD_REQUEST).build();
+    Seed4JException exception = Seed4JException.technical(StandardErrorKey.BAD_REQUEST).build();
 
     assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
   }
@@ -66,7 +66,7 @@ class GeneratorExceptionTest {
   @Test
   void shouldGetTechnicalErrorException() {
     var cause = new RuntimeException();
-    GeneratorException exception = GeneratorException.technicalError("This is a problem", cause);
+    Seed4JException exception = Seed4JException.technicalError("This is a problem", cause);
 
     assertThat(exception.getMessage()).isEqualTo("This is a problem");
     assertThat(exception.key()).isEqualTo(StandardErrorKey.INTERNAL_SERVER_ERROR);

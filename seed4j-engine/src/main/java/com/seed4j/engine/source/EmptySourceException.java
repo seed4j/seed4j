@@ -1,8 +1,8 @@
 package com.seed4j.engine.source;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class EmptySourceException extends GeneratorException {
+class EmptySourceException extends Seed4JException {
 
   public EmptySourceException(String source) {
     super(

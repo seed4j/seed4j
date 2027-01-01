@@ -8,7 +8,7 @@ import com.github.mustachejava.MustacheFactory;
 import com.github.mustachejava.MustacheVisitor;
 import com.github.mustachejava.TemplateContext;
 import com.github.mustachejava.codes.ValueCode;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.file.TemplateRenderer;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
@@ -31,7 +31,7 @@ public final class MustacheTemplateRenderer implements TemplateRenderer {
       mustache.execute(stringWriter, context).flush();
       return stringWriter.toString();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Can't render template: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't render template: " + e.getMessage(), e);
     }
   }
 

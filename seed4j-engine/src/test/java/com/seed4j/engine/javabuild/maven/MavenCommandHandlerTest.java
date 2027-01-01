@@ -33,7 +33,7 @@ import com.seed4j.api.Indentation;
 import com.seed4j.api.buildproperties.BuildProperty;
 import com.seed4j.api.buildproperties.PropertyKey;
 import com.seed4j.api.buildproperties.PropertyValue;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuild.command.AddDirectJavaDependency;
 import com.seed4j.api.javabuild.command.AddDirectMavenPlugin;
 import com.seed4j.api.javabuild.command.AddGradlePlugin;
@@ -66,7 +66,7 @@ class MavenCommandHandlerTest {
   void shouldNotCreateHandlerFromRandomFile() {
     assertThatThrownBy(() ->
       new MavenCommandHandler(Indentation.DEFAULT, Path.of("src/test/resources/projects/empty/.gitkeep"))
-    ).isExactlyInstanceOf(GeneratorException.class);
+    ).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test

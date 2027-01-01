@@ -1,7 +1,7 @@
 package com.seed4j.engine.sourcesresolution;
 
 import com.seed4j.api.Seed4JModule;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.io.InputStream;
@@ -36,7 +36,7 @@ public record Seed4JApiVersion(int major, int minor) {
   static Seed4JApiVersion read(Class<?> anchor, String file) {
     InputStream input = anchor.getResourceAsStream(file);
     if (input == null) {
-      throw GeneratorException.technicalError("Can't find " + file + " in seed4j-api: the seed4j-api jar was repackaged without it");
+      throw Seed4JException.technicalError("Can't find " + file + " in seed4j-api: the seed4j-api jar was repackaged without it");
     }
 
     return parse(version(input, file));

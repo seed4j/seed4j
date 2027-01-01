@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Indentation;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javaproperties.Comment;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Nested;
@@ -272,7 +272,7 @@ class YamlFileApplicationPropertiesHandlerTest {
       YamlFileApplicationPropertiesHandler handler = new YamlFileApplicationPropertiesHandler(yamlFile, Indentation.DEFAULT);
       handler.setValue(propertyKey("coverage.count"), propertyValue(10));
 
-      assertThatExceptionOfType(GeneratorException.class).isThrownBy(() ->
+      assertThatExceptionOfType(Seed4JException.class).isThrownBy(() ->
         handler.setValue(propertyKey("coverage.count.value"), propertyValue(10))
       );
     }

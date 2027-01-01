@@ -3,7 +3,7 @@ package com.seed4j.engine.properties;
 import static com.seed4j.api.Seed4JModule.LINE_BREAK;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javaproperties.Comment;
 import com.seed4j.api.javaproperties.PropertyKey;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
@@ -43,7 +43,7 @@ class PropertiesFileApplicationPropertyCommentsHandler {
 
       Files.writeString(file, properties);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error updating comments: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error updating comments: " + e.getMessage(), e);
     }
   }
 

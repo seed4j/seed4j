@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 
 @Configuration
-class GeneratorErrorsConfiguration {
+class Seed4JErrorsConfiguration {
 
   @Bean("generatorErrorMessageSource")
   MessageSource generatorErrorMessageSource() {

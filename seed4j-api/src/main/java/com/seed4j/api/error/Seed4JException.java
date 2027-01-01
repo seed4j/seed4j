@@ -5,20 +5,20 @@ import java.util.HashMap;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
-public class GeneratorException extends RuntimeException {
+public class Seed4JException extends RuntimeException {
 
   private final ErrorKey key;
   private final ErrorCause errorCause;
   private final Map<String, String> parameters;
 
-  protected GeneratorException(GeneratorExceptionBuilder builder) {
+  protected Seed4JException(Seed4JExceptionBuilder builder) {
     super(buildMessage(builder), builder.cause);
     key = buildKey(builder);
     errorCause = buildErrorCause(builder);
     parameters = Collections.unmodifiableMap(builder.parameters);
   }
 
-  private static String buildMessage(GeneratorExceptionBuilder builder) {
+  private static String buildMessage(Seed4JExceptionBuilder builder) {
     Assert.notNull("builder", builder);
 
     if (builder.message == null) {
@@ -28,7 +28,7 @@ public class GeneratorException extends RuntimeException {
     return builder.message;
   }
 
-  private ErrorKey buildKey(GeneratorExceptionBuilder builder) {
+  private ErrorKey buildKey(Seed4JExceptionBuilder builder) {
     if (builder.key == null) {
       return StandardErrorKey.INTERNAL_SERVER_ERROR;
     }
@@ -36,7 +36,7 @@ public class GeneratorException extends RuntimeException {
     return builder.key;
   }
 
-  private ErrorCause buildErrorCause(GeneratorExceptionBuilder builder) {
+  private ErrorCause buildErrorCause(Seed4JExceptionBuilder builder) {
     if (builder.errorCause == null) {
       return ErrorCause.TECHNICAL;
     }
@@ -44,24 +44,24 @@ public class GeneratorException extends RuntimeException {
     return builder.errorCause;
   }
 
-  public static GeneratorExceptionBuilder technical(ErrorKey key) {
+  public static Seed4JExceptionBuilder technical(ErrorKey key) {
     return builder(key).errorCause(ErrorCause.TECHNICAL);
   }
 
-  public static GeneratorExceptionBuilder userInput(ErrorKey key) {
+  public static Seed4JExceptionBuilder userInput(ErrorKey key) {
     return builder(key).errorCause(ErrorCause.USER_INPUT);
   }
 
-  public static GeneratorException technicalError(String message) {
+  public static Seed4JException technicalError(String message) {
     return technicalError(message, null);
   }
 
-  public static GeneratorException technicalError(@Nullable String message, @Nullable Throwable cause) {
+  public static Seed4JException technicalError(@Nullable String message, @Nullable Throwable cause) {
     return builder(StandardErrorKey.INTERNAL_SERVER_ERROR).message(message).cause(cause).build();
   }
 
-  public static GeneratorExceptionBuilder builder(@Nullable ErrorKey key) {
-    return new GeneratorExceptionBuilder(key);
+  public static Seed4JExceptionBuilder builder(@Nullable ErrorKey key) {
+    return new Seed4JExceptionBuilder(key);
   }
 
   public ErrorKey key() {
@@ -76,7 +76,7 @@ public class GeneratorException extends RuntimeException {
     return parameters;
   }
 
-  public static final class GeneratorExceptionBuilder {
+  public static final class Seed4JExceptionBuilder {
 
     private final @Nullable ErrorKey key;
     private final Map<String, String> parameters = new HashMap<>();
@@ -85,23 +85,23 @@ public class GeneratorException extends RuntimeException {
     private @Nullable Throwable cause;
     private @Nullable ErrorCause errorCause;
 
-    private GeneratorExceptionBuilder(@Nullable ErrorKey key) {
+    private Seed4JExceptionBuilder(@Nullable ErrorKey key) {
       this.key = key;
     }
 
-    public GeneratorExceptionBuilder message(@Nullable String message) {
+    public Seed4JExceptionBuilder message(@Nullable String message) {
       this.message = message;
 
       return this;
     }
 
-    public GeneratorExceptionBuilder cause(@Nullable Throwable cause) {
+    public Seed4JExceptionBuilder cause(@Nullable Throwable cause) {
       this.cause = cause;
 
       return this;
     }
 
-    public GeneratorExceptionBuilder addParameters(Map<String, String> parameters) {
+    public Seed4JExceptionBuilder addParameters(Map<String, String> parameters) {
       Assert.notNull("parameters", parameters);
 
       parameters.forEach(this::addParameter);
@@ -109,7 +109,7 @@ public class GeneratorException extends RuntimeException {
       return this;
     }
 
-    public GeneratorExceptionBuilder addParameter(String key, String value) {
+    public Seed4JExceptionBuilder addParameter(String key, String value) {
       Assert.notBlank("key", key);
       Assert.notNull("value", value);
 
@@ -118,14 +118,14 @@ public class GeneratorException extends RuntimeException {
       return this;
     }
 
-    public GeneratorExceptionBuilder errorCause(ErrorCause errorCause) {
+    public Seed4JExceptionBuilder errorCause(ErrorCause errorCause) {
       this.errorCause = errorCause;
 
       return this;
     }
 
-    public GeneratorException build() {
-      return new GeneratorException(this);
+    public Seed4JException build() {
+      return new Seed4JException(this);
     }
   }
 }

@@ -1,8 +1,8 @@
 package com.seed4j.api.docker;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-public class UnknownDockerImageException extends GeneratorException {
+public class UnknownDockerImageException extends Seed4JException {
 
   public UnknownDockerImageException(DockerImageName imageName) {
     super(technical(DockerErrorKey.UNKNOWN_DOCKER_IMAGE).message(buildMessage(imageName)).addParameter("imageName", imageName.get()));

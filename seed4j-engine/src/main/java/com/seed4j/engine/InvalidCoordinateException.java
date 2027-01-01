@@ -1,8 +1,8 @@
 package com.seed4j.engine;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class InvalidCoordinateException extends GeneratorException {
+class InvalidCoordinateException extends Seed4JException {
 
   public InvalidCoordinateException(String coordinate) {
     super(

@@ -335,7 +335,7 @@ public final class Seed4JEngine implements AutoCloseable {
     /**
      * The engine with the given parts, reading the given module sources, or else the ones of the thread class loader.
      *
-     * @throws com.seed4j.api.error.GeneratorException when a given source can't be read (path not found, no module nor
+     * @throws com.seed4j.api.error.Seed4JException when a given source can't be read (path not found, no module nor
      *     dependencies versions) or when the modules can't make a graph (no module, duplicated slug, unknown dependency)
      */
     public Seed4JEngine build() {

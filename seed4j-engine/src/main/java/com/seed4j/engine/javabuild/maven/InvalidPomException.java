@@ -1,8 +1,8 @@
 package com.seed4j.engine.javabuild.maven;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class InvalidPomException extends GeneratorException {
+class InvalidPomException extends Seed4JException {
 
   public InvalidPomException() {
     super(

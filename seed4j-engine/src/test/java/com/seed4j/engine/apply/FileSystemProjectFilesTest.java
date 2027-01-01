@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.ProjectFiles;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import java.util.Collection;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -21,7 +21,7 @@ class FileSystemProjectFilesTest {
 
     @Test
     void shouldNotReadUnknownFileContent() {
-      assertThatThrownBy(() -> files.readString("unknown")).isExactlyInstanceOf(GeneratorException.class);
+      assertThatThrownBy(() -> files.readString("unknown")).isExactlyInstanceOf(Seed4JException.class);
     }
 
     @Test
@@ -36,7 +36,7 @@ class FileSystemProjectFilesTest {
 
     @Test
     void shouldNotReadUnknownFileContent() {
-      assertThatThrownBy(() -> files.readBytes("unknown")).isExactlyInstanceOf(GeneratorException.class);
+      assertThatThrownBy(() -> files.readBytes("unknown")).isExactlyInstanceOf(Seed4JException.class);
     }
 
     @Test
@@ -51,13 +51,13 @@ class FileSystemProjectFilesTest {
 
     @Test
     void shouldNotFindUnknownFolder() {
-      assertThatThrownBy(() -> files.findRecursivelyInPath("unknown")).isExactlyInstanceOf(GeneratorException.class);
+      assertThatThrownBy(() -> files.findRecursivelyInPath("unknown")).isExactlyInstanceOf(Seed4JException.class);
     }
 
     @Test
     void shouldNotBeFile() {
       assertThatThrownBy(() -> files.findRecursivelyInPath("/generator/dependencies/Dockerfile")).isExactlyInstanceOf(
-        GeneratorException.class
+        Seed4JException.class
       );
     }
 
@@ -89,7 +89,7 @@ class FileSystemProjectFilesTest {
     @Test
     void shouldNotBeFileInJar() {
       assertThatThrownBy(() -> files.findRecursivelyInPath("/org/apache/commons/lang3/StringUtils.class")).isExactlyInstanceOf(
-        GeneratorException.class
+        Seed4JException.class
       );
     }
   }

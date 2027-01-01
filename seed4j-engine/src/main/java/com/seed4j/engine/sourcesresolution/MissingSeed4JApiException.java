@@ -1,9 +1,9 @@
 package com.seed4j.engine.sourcesresolution;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 
-class MissingSeed4JApiException extends GeneratorException {
+class MissingSeed4JApiException extends Seed4JException {
 
   public MissingSeed4JApiException(MavenSource source) {
     super(

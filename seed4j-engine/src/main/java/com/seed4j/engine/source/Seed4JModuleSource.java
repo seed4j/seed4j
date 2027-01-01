@@ -3,7 +3,7 @@ package com.seed4j.engine.source;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -100,7 +100,7 @@ public final class Seed4JModuleSource {
     try {
       return Collections.list(loader.getResources(""));
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error listing the classpath folders: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error listing the classpath folders: " + e.getMessage(), e);
     }
   }
 
@@ -231,7 +231,7 @@ public final class Seed4JModuleSource {
     } catch (FileNotFoundException e) {
       return Optional.empty();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error reading " + path + " from " + id + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading " + path + " from " + id + ": " + e.getMessage(), e);
     }
   }
 

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/generator-errors")
-class GeneratorErrorsResource {
+class Seed4JErrorsResource {
 
   @GetMapping("unknown-docker-image")
   void getUnknownDockerImage() {

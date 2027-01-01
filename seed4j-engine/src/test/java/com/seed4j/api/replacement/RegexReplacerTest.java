@@ -4,7 +4,7 @@ import static com.seed4j.api.replacement.ReplacementCondition.*;
 import static org.assertj.core.api.Assertions.*;
 
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -12,7 +12,7 @@ class RegexReplacerTest {
 
   @Test
   void shouldNotBuildWithInvalidPattern() {
-    assertThatThrownBy(() -> new RegexReplacer(always(), "{")).isExactlyInstanceOf(GeneratorException.class);
+    assertThatThrownBy(() -> new RegexReplacer(always(), "{")).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test

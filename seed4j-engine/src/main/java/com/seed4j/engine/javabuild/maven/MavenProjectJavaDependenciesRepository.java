@@ -1,6 +1,6 @@
 package com.seed4j.engine.javabuild.maven;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuild.VersionSlug;
 import com.seed4j.api.javadependency.JavaAnnotationProcessor;
 import com.seed4j.api.javadependency.JavaAnnotationProcessors;
@@ -53,7 +53,7 @@ public class MavenProjectJavaDependenciesRepository implements Seed4JProjectFold
         .dependencies(extractDependencies(pomContent))
         .annotationProcessors(extractAnnotationProcessors(pomContent));
     } catch (IOException | XmlPullParserException e) {
-      throw GeneratorException.technicalError("Error reading pom file: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading pom file: " + e.getMessage(), e);
     }
   }
 

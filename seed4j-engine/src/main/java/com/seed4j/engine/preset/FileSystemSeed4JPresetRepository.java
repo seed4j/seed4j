@@ -1,7 +1,7 @@
 package com.seed4j.engine.preset;
 
 import com.seed4j.api.ProjectFiles;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
@@ -52,7 +52,7 @@ public class FileSystemSeed4JPresetRepository implements Seed4JPresetRepository 
       try {
         return json.readValue(projectFiles.readBytes(path), PersistedPresets.class);
       } catch (JacksonException e) {
-        throw GeneratorException.technicalError("Can't read preset file at " + path + ": " + e.getMessage(), e);
+        throw Seed4JException.technicalError("Can't read preset file at " + path + ": " + e.getMessage(), e);
       }
     };
   }

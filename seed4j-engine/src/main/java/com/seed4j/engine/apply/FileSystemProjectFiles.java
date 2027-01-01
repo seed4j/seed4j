@@ -5,7 +5,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import com.google.errorprone.annotations.MustBeClosed;
 import com.seed4j.api.ProjectFiles;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import com.uber.nullaway.annotations.Contract;
 import java.io.IOException;
@@ -38,7 +38,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
 
       return toString(input);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error closing " + path + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error closing " + path + ": " + e.getMessage(), e);
     }
   }
 
@@ -49,7 +49,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
   @Contract("_, null -> fail")
   private void assertFileExist(String path, @Nullable InputStream input) {
     if (input == null) {
-      throw GeneratorException.technicalError("Can't find file: " + path);
+      throw Seed4JException.technicalError("Can't find file: " + path);
     }
   }
 
@@ -58,7 +58,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
     try {
       return new String(input.readAllBytes(), UTF_8);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error reading file: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading file: " + e.getMessage(), e);
     }
   }
 
@@ -72,7 +72,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
 
       return toByteArray(input);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error closing " + path + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error closing " + path + ": " + e.getMessage(), e);
     }
   }
 
@@ -81,7 +81,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
     try {
       return input.readAllBytes();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error reading file: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading file: " + e.getMessage(), e);
     }
   }
 
@@ -104,7 +104,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
     try {
       return toPath(folderUrl.toURI());
     } catch (URISyntaxException | IOException e) {
-      throw GeneratorException.technicalError("Unable to read folder %s: %s".formatted(resourcePath, e.getMessage()), e);
+      throw Seed4JException.technicalError("Unable to read folder %s: %s".formatted(resourcePath, e.getMessage()), e);
     }
   }
 
@@ -122,13 +122,13 @@ public class FileSystemProjectFiles implements ProjectFiles {
   @Contract("_, null -> fail")
   private void assertFolderExist(String path, @Nullable URL url) {
     if (url == null) {
-      throw GeneratorException.technicalError("Can't find folder: " + path);
+      throw Seed4JException.technicalError("Can't find folder: " + path);
     }
   }
 
   private void assertIsDirectory(Path rootPath) {
     if (!Files.isDirectory(rootPath)) {
-      throw GeneratorException.technicalError("Path %s is not a folder".formatted(rootPath));
+      throw Seed4JException.technicalError("Path %s is not a folder".formatted(rootPath));
     }
   }
 
@@ -137,7 +137,7 @@ public class FileSystemProjectFiles implements ProjectFiles {
     try (Stream<Path> walkStream = getWalkStream(rootPath)) {
       return walkStream.filter(Files::isRegularFile).map(relativePathFrom(rootFolder, rootPath)).toList();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error closing %s: %s".formatted(rootFolder, e.getMessage()), e);
+      throw Seed4JException.technicalError("Error closing %s: %s".formatted(rootFolder, e.getMessage()), e);
     }
   }
 

@@ -4,7 +4,7 @@ import static java.nio.file.attribute.PosixFilePermission.*;
 
 import com.seed4j.api.ProjectFiles;
 import com.seed4j.api.Seed4JProjectFilePath;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.file.Seed4JFileToMove;
 import com.seed4j.api.file.Seed4JFilesToDelete;
 import com.seed4j.api.file.Seed4JFilesToMove;
@@ -68,7 +68,7 @@ public class FileSystemSeed4JModuleFiles {
 
         log.debug("Added: {}", filePath);
       } catch (IOException e) {
-        throw GeneratorException.technicalError("Can't write file to " + filePath.toString() + ": " + e.getMessage(), e);
+        throw Seed4JException.technicalError("Can't write file to " + filePath.toString() + ": " + e.getMessage(), e);
       }
     };
   }
@@ -121,7 +121,7 @@ public class FileSystemSeed4JModuleFiles {
     try {
       Files.move(source, destination);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error moving file: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error moving file: " + e.getMessage(), e);
     }
   }
 
@@ -146,7 +146,7 @@ public class FileSystemSeed4JModuleFiles {
     try {
       Files.delete(path);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error deleting file: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error deleting file: " + e.getMessage(), e);
     }
   }
 }

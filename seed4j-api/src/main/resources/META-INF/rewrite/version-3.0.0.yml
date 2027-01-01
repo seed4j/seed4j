@@ -753,8 +753,11 @@ recipeList:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.ErrorStatus
       newFullyQualifiedTypeName: com.seed4j.api.error.ErrorCause
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.GeneratorException$GeneratorExceptionBuilder
+      newFullyQualifiedTypeName: com.seed4j.api.error.Seed4JException$Seed4JExceptionBuilder
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.GeneratorException
-      newFullyQualifiedTypeName: com.seed4j.api.error.GeneratorException
+      newFullyQualifiedTypeName: com.seed4j.api.error.Seed4JException
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.MissingMandatoryValueException
       newFullyQualifiedTypeName: com.seed4j.api.error.MissingMandatoryValueException
@@ -1127,9 +1130,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.Assert$StringAsserter
       newFullyQualifiedTypeName: com.seed4j.api.error.Assert$StringAsserter
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.GeneratorException$GeneratorExceptionBuilder
-      newFullyQualifiedTypeName: com.seed4j.api.error.GeneratorException$GeneratorExceptionBuilder
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.shared.error.domain.NotAfterTimeException$NotAfterTimeExceptionBuilder
       newFullyQualifiedTypeName: com.seed4j.api.error.NotAfterTimeException$NotAfterTimeExceptionBuilder

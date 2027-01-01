@@ -4,7 +4,7 @@ import static com.seed4j.api.Seed4JModule.LINE_BREAK;
 import static java.util.stream.Collectors.joining;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javaproperties.PropertyKey;
 import com.seed4j.api.javaproperties.PropertyValue;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
@@ -39,7 +39,7 @@ class PropertiesFileSpringFactoriesHandler {
 
       Files.writeString(file, properties);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error updating Spring Factories properties: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error updating Spring Factories properties: " + e.getMessage(), e);
     }
   }
 

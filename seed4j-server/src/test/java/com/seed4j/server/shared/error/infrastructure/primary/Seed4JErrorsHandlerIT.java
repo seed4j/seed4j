@@ -12,7 +12,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @IntegrationTest
 @AutoConfigureMockMvc
-class GeneratorErrorsHandlerIT {
+class Seed4JErrorsHandlerIT {
 
   @Autowired
   private MockMvc rest;

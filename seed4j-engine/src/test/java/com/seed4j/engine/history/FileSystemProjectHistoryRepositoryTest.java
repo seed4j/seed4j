@@ -15,7 +15,7 @@ import com.seed4j.JsonHelper;
 import com.seed4j.TestFileUtils;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.engine.source.Seed4JModuleSourceId;
 import java.io.IOException;
@@ -50,7 +50,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
       FileSystemProjectHistoryRepository repository = new FileSystemProjectHistoryRepository(json);
 
-      assertThatThrownBy(() -> repository.save(projectFolder(), projectAction())).isExactlyInstanceOf(GeneratorException.class);
+      assertThatThrownBy(() -> repository.save(projectFolder(), projectAction())).isExactlyInstanceOf(Seed4JException.class);
     }
 
     @Test
@@ -119,7 +119,7 @@ class FileSystemProjectHistoryRepositoryTest {
 
       FileSystemProjectHistoryRepository repository = new FileSystemProjectHistoryRepository(json);
 
-      assertThatThrownBy(() -> repository.get(path)).isExactlyInstanceOf(GeneratorException.class);
+      assertThatThrownBy(() -> repository.get(path)).isExactlyInstanceOf(Seed4JException.class);
     }
 
     @Test

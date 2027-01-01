@@ -1,7 +1,7 @@
 package com.seed4j.api.error;
 
 /**
- * What caused a {@link GeneratorException}: the user sees a technical error as a failure of Seed4J, and a user input
+ * What caused a {@link Seed4JException}: the user sees a technical error as a failure of Seed4J, and a user input
  * error as a mistake to fix in their request.
  */
 public enum ErrorCause {

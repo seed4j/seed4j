@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.sourcesresolution.Seed4JApiVersion;
 import com.seed4j.engine.sourcesresolution.TestRepository;
 import java.io.IOException;
@@ -52,7 +52,7 @@ class MavenSourcesEngineTest {
     Path local = moduleJar(folder, "local.jar");
 
     assertThatThrownBy(() -> engine(repository, Seed4JDeclaredSource.path(local, List.of()), Seed4JDeclaredSource.coordinate(LOADED)))
-      .isInstanceOfSatisfying(GeneratorException.class, exception -> assertThat(exception.key().get()).isEqualTo("duplicated-slug"))
+      .isInstanceOfSatisfying(Seed4JException.class, exception -> assertThat(exception.key().get()).isEqualTo("duplicated-slug"))
       .message()
       .containsSubsequence("local.jar", LOADED);
   }
@@ -64,7 +64,7 @@ class MavenSourcesEngineTest {
     repository.install(LOADED, templateModuleJar(folder, "loaded.jar"), needingApi(newer));
 
     assertThatThrownBy(() -> engine(repository, Seed4JDeclaredSource.coordinate(LOADED)))
-      .isInstanceOfSatisfying(GeneratorException.class, exception -> assertThat(exception.key().get()).isEqualTo("incompatible-source"))
+      .isInstanceOfSatisfying(Seed4JException.class, exception -> assertThat(exception.key().get()).isEqualTo("incompatible-source"))
       .hasMessageContaining(LOADED)
       .hasMessageContaining("seed4j-api " + HOST.major() + "." + (HOST.minor() + 1))
       .hasMessageContaining("seed4j-api " + HOST);
@@ -76,7 +76,7 @@ class MavenSourcesEngineTest {
     repository.install(LOADED, templateModuleJar(folder, "loaded.jar"), needingApi(HOST.major() + 1 + ".0.0"));
 
     assertThatThrownBy(() -> engine(repository, Seed4JDeclaredSource.coordinate(LOADED)))
-      .isInstanceOfSatisfying(GeneratorException.class, exception -> assertThat(exception.key().get()).isEqualTo("incompatible-source"))
+      .isInstanceOfSatisfying(Seed4JException.class, exception -> assertThat(exception.key().get()).isEqualTo("incompatible-source"))
       .hasMessageContaining(HOST.major() + 1 + ".0");
   }
 

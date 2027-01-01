@@ -1,8 +1,8 @@
 package com.seed4j.engine.javabuild.maven;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class MalformedAdditionalInformationException extends GeneratorException {
+class MalformedAdditionalInformationException extends Seed4JException {
 
   public MalformedAdditionalInformationException(Throwable cause) {
     super(

@@ -1,8 +1,8 @@
 package com.seed4j.server.module.infrastructure.primary;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class InvalidSourcePropertiesException extends GeneratorException {
+class InvalidSourcePropertiesException extends Seed4JException {
 
   public InvalidSourcePropertiesException(int index) {
     super(

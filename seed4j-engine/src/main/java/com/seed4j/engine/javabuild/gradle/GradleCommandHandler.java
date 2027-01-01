@@ -15,7 +15,7 @@ import com.seed4j.api.Seed4JProjectFilePath;
 import com.seed4j.api.buildproperties.BuildProperty;
 import com.seed4j.api.buildproperties.PropertyKey;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.file.Seed4JDestination;
 import com.seed4j.api.file.Seed4JFileContent;
 import com.seed4j.api.file.Seed4JModuleFile;
@@ -339,7 +339,7 @@ public class GradleCommandHandler implements JavaDependenciesCommandHandler {
         .toList()
         .stream();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error listing files in " + folder + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error listing files in " + folder + ": " + e.getMessage(), e);
     }
   }
 
@@ -348,7 +348,7 @@ public class GradleCommandHandler implements JavaDependenciesCommandHandler {
     try {
       return Files.readString(path);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error reading file " + path + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading file " + path + ": " + e.getMessage(), e);
     }
   }
 

@@ -8,7 +8,7 @@ import com.electronwill.nightconfig.core.io.NewlineStyle;
 import com.electronwill.nightconfig.core.io.ParsingException;
 import com.electronwill.nightconfig.toml.TomlParser;
 import com.electronwill.nightconfig.toml.TomlWriter;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.gradleplugin.GradleCommunityPlugin;
 import com.seed4j.api.gradleplugin.GradlePluginSlug;
 import com.seed4j.api.javabuild.DependencySlug;
@@ -84,7 +84,7 @@ public class VersionsCatalog {
     try {
       Files.writeString(tomlConfigFile.getNioPath(), content);
     } catch (IOException exception) {
-      throw GeneratorException.technicalError(
+      throw Seed4JException.technicalError(
         "Error writing %s: %s".formatted(tomlConfigFile.getNioPath(), exception.getMessage()),
         exception
       );

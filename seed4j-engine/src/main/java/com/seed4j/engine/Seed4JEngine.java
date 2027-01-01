@@ -40,10 +40,12 @@ import com.seed4j.engine.sourcesresolution.ResolvedSource;
 import com.seed4j.engine.sourcesresolution.Seed4JApiVersion;
 import com.seed4j.engine.sourcesresolution.SourcesResolvers;
 import java.util.Collection;
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.ObjectMapper;
 
@@ -218,16 +220,22 @@ public final class Seed4JEngine implements AutoCloseable {
       return new EngineSources(sources, new Seed4JSourcesVersions(sources));
     }
 
+    /**
+     * The sources to load, in declaration order: a coordinate gives the sources resolved from it (several for an
+     * aggregator, none when they are already given by an earlier declaration).
+     */
     private static List<LocatedSource> located(List<Seed4JDeclaredSource> declared, Seed4JSourcesResolution resolution) {
-      Iterator<ResolvedSource> resolved = resolved(declared, resolution).iterator();
+      Map<MavenSource, List<ResolvedSource>> resolved = resolved(declared, resolution)
+        .stream()
+        .collect(Collectors.groupingBy(ResolvedSource::declared, LinkedHashMap::new, Collectors.toList()));
 
       return declared
         .stream()
-        .map(
+        .flatMap(
           source ->
             switch (source) {
-              case LocalSource local -> LocatedSource.local(local.location(), local.dependencies());
-              case MavenSource _ -> located(resolved.next());
+              case LocalSource local -> Stream.of(LocatedSource.local(local.location(), local.dependencies()));
+              case MavenSource maven -> Optional.ofNullable(resolved.remove(maven)).orElse(List.of()).stream().map(EngineSources::located);
             }
         )
         .toList();

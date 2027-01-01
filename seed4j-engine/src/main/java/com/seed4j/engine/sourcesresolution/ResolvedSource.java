@@ -8,8 +8,10 @@ import java.util.List;
 /**
  * A module source found in the Maven repositories.
  *
+ * @param declared
+ *          the declared coordinate it comes from: the source itself, or the aggregator grouping it
  * @param source
- *          the declared coordinate
+ *          the coordinate of the source
  * @param jar
  *          the jar of the source
  * @param dependencies
@@ -17,8 +19,9 @@ import java.util.List;
  * @param apiVersion
  *          the version of seed4j-api the source is built with
  */
-public record ResolvedSource(MavenSource source, Path jar, List<Path> dependencies, Seed4JApiVersion apiVersion) {
+public record ResolvedSource(MavenSource declared, MavenSource source, Path jar, List<Path> dependencies, Seed4JApiVersion apiVersion) {
   public ResolvedSource {
+    Assert.notNull("declared", declared);
     Assert.notNull("source", source);
     Assert.notNull("jar", jar);
     Assert.notNull("dependencies", dependencies);

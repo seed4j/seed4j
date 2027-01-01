@@ -67,6 +67,14 @@ public final class TestRepository {
   }
 
   /**
+   * Installs an aggregator: a pom with {@code pom} packaging and without jar, whose {@code <project>} also holds the given
+   * XML (the dependencies on the sources it groups...).
+   */
+  public void installAggregator(String coordinate, String pomContent) {
+    installPom(coordinate, "<packaging>pom</packaging>" + pomContent);
+  }
+
+  /**
    * Installs a jar holding only a marker resource.
    */
   public Path installLibrary(String coordinate, String pomContent) {

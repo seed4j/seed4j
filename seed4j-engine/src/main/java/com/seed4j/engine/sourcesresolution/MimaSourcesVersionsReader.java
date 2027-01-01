@@ -4,8 +4,10 @@ import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 import com.seed4j.engine.Seed4JSourceVersions.MavenSourceVersions;
 import com.seed4j.engine.Seed4JSourcesResolution;
 import eu.maveniverse.maven.mima.context.Context;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Pattern;
 import org.eclipse.aether.RepositoryException;
 import org.eclipse.aether.artifact.Artifact;
@@ -47,7 +49,7 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
     String latest = candidates.isEmpty() ? source.version() : candidates.getFirst();
     String latestCompatible = candidates
       .stream()
-      .filter(candidate -> compatible(context, source, candidate))
+      .filter(candidate -> compatible(context, source, candidate, new HashSet<>()))
       .findFirst()
       .orElse(source.version());
 
@@ -100,18 +102,48 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
     return RELEASE.matcher(version).matches();
   }
 
-  private boolean compatible(Context context, MavenSource source, String version) {
-    Artifact artifact = new DefaultArtifact(source.groupId(), source.artifactId(), "pom", version);
+  /**
+   * A version is compatible when it is built with a seed4j-api the engine accepts; an aggregator version when it groups
+   * sources and all of them are compatible, at their own version. An aggregator reached again through its own sources
+   * (a cycle, given in {@code path}) is not compatible.
+   */
+  private boolean compatible(Context context, MavenSource source, String version, Set<MavenSource> path) {
+    MavenSource coordinate = new MavenSource(source.groupId(), source.artifactId(), version);
+    if (!path.add(coordinate)) {
+      log.warn("{} groups itself, skipped", coordinate);
+
+      return false;
+    }
 
     try {
+      return compatible(context, coordinate, path);
+    } finally {
+      path.remove(coordinate);
+    }
+  }
+
+  private boolean compatible(Context context, MavenSource coordinate, Set<MavenSource> path) {
+    Artifact artifact = new DefaultArtifact(coordinate.groupId(), coordinate.artifactId(), "pom", coordinate.version());
+
+    try {
+      Optional<List<MavenSource>> aggregated = MimaContexts.aggregated(context, coordinate);
+      if (aggregated.isPresent()) {
+        List<MavenSource> sources = aggregated.orElseThrow();
+
+        return (
+          !sources.isEmpty()
+          && sources.stream().allMatch(aggregatedSource -> compatible(context, aggregatedSource, aggregatedSource.version(), path))
+        );
+      }
+
       Optional<Seed4JApiVersion> apiVersion = MimaContexts.apiVersion(context, artifact);
       if (apiVersion.isEmpty()) {
-        log.warn("{}:{}:{} doesn't depend on seed4j-api, skipped", source.groupId(), source.artifactId(), version);
+        log.warn("{} doesn't depend on seed4j-api, skipped", coordinate);
       }
 
       return apiVersion.map(host::accepts).orElse(false);
     } catch (RepositoryException | InvalidSeed4JApiVersionException e) {
-      log.warn("Can't read the pom of {}:{}:{}, skipped: {}", source.groupId(), source.artifactId(), version, e.getMessage());
+      log.warn("Can't read the pom of {}, skipped: {}", coordinate, e.getMessage());
 
       return false;
     }

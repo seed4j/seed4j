@@ -173,6 +173,14 @@ Seed4JEngine engine = Seed4JEngine.builder()
 
 The other methods replace parts of the engine, in tests: `modules` gives the modules to apply instead of the ones of the classpath sources (their files and dependencies versions still come from these sources), `presets` gives the presets.
 
+## Logging
+
+The engine logs with the SLF4J API, and so does the Maven resolver it uses for the sources declared by coordinate, under
+`org.eclipse.aether` and `eu.maveniverse.maven.mima`. At the `INFO` level, the resolver tells, for example, that it
+loaded the list of the group prefixes a repository provides (it uses it to avoid asking Maven Central for an artifact it
+can't have). An application writing its own output on the console, like a command line tool, can set these loggers to
+`WARN`.
+
 ## Native image
 
 The engine jar ships its GraalVM metadata (`META-INF/native-image`): a native application needs no configuration for it.

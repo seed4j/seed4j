@@ -104,7 +104,8 @@ A source is built with a version of seed4j-api: the engine runs it if the applic
 major version and the same or a later minor version (the patch version doesn't matter): an extension built with
 seed4j-api 3.1 runs with seed4j-api 3.1 or 3.4, not 3.0 nor 4.0. A coordinate that can't be resolved (its error names
 the repositories used), a source not depending on seed4j-api or depending on a seed4j-api the application can't run
-stops the engine.
+stops the engine. `Seed4JEngine.apiVersion()` gives the seed4j-api version of the application (to display it, for
+example), without an engine.
 
 Every one of these failures, like a module provided by two sources or depending on a module no source provides, is a
 `Seed4JSourceException` (and so is an invalid coordinate given to `Seed4JDeclaredSource.coordinate`): its message names

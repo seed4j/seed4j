@@ -1,3 +1,5 @@
 import { Logo } from './logo';
 
-export default () => <Logo />;
+export default function LogoCode() {
+  return <Logo />;
+}

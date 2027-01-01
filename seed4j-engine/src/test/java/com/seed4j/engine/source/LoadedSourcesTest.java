@@ -53,7 +53,7 @@ class LoadedSourcesTest {
   }
 
   @Test
-  void shouldCloseClassLoadersOfSources() throws Exception {
+  void shouldCloseClassLoadersOfSources() {
     Path jar = SourceJars.jar(
       folder,
       "closed.jar",

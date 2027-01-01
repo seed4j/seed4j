@@ -1,3 +1,5 @@
 import { LandscapeMinimap } from './landscape-minimap';
 
-export default () => <LandscapeMinimap />;
+export default function LandscapeMinimapCode() {
+  return <LandscapeMinimap />;
+}

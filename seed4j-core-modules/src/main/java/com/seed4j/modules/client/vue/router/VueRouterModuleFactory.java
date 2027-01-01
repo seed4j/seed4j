@@ -16,7 +16,6 @@ class VueRouterModuleFactory {
   private static final Seed4JSource APP_SOURCE = from("client/vue/webapp/app");
 
   private static final Seed4JDestination MAIN_DESTINATION = to("src/main/webapp/app");
-  private static final Seed4JDestination TEST_DESTINATION = to("src/test/webapp");
 
   private static final String IMPORT_NEEDLE = "// seed4j-needle-main-ts-import";
   private static final String PROVIDER_NEEDLE = "// seed4j-needle-main-ts-provider";

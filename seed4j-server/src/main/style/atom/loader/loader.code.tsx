@@ -1,3 +1,5 @@
 import { Loader } from './loader';
 
-export default () => <Loader />;
+export default function LoaderCode() {
+  return <Loader />;
+}

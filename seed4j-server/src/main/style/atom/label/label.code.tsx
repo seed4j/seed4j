@@ -1,3 +1,5 @@
 import { Label } from './label';
 
-export default () => <Label forId="id">Label</Label>;
+export default function LabelCode() {
+  return <Label forId="id">Label</Label>;
+}

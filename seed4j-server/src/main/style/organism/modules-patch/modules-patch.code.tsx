@@ -1,3 +1,5 @@
 import { ModulesPatch } from './modules-patch';
 
-export default () => <ModulesPatch />;
+export default function ModulesPatchCode() {
+  return <ModulesPatch />;
+}

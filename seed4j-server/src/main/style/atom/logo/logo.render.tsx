@@ -1,8 +1,10 @@
 import { Layout } from '../../layout';
 import Example from './logo.code';
 
-export default () => (
-  <Layout dark>
-    <Example />
-  </Layout>
-);
+export default function LogoRender() {
+  return (
+    <Layout dark>
+      <Example />
+    </Layout>
+  );
+}

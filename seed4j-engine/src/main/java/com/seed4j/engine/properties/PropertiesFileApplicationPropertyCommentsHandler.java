@@ -83,7 +83,7 @@ class PropertiesFileApplicationPropertyCommentsHandler {
     int commentStartIndex = isFirstLine(currentProperties, commentLineBreakIndex - 1)
       ? 0
       : currentProperties.lastIndexOf(LINE_BREAK, commentLineBreakIndex - 1);
-    return new CommentPosition(commentStartIndex, ++commentLineBreakIndex);
+    return new CommentPosition(commentStartIndex, commentLineBreakIndex + 1);
   }
 
   private boolean propertyHasComment(String currentProperties, CommentPosition commentPosition) {

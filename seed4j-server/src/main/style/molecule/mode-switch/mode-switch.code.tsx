@@ -1,3 +1,5 @@
 import { ModeSwitch } from './mode-switch';
 
-export default () => <ModeSwitch selectedLabel="Option one" unselectedLabel="Option two" />;
+export default function ModeSwitchCode() {
+  return <ModeSwitch selectedLabel="Option one" unselectedLabel="Option two" />;
+}

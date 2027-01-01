@@ -21,7 +21,6 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
@@ -79,7 +78,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
       for (LocatedSource source : sources) {
         assertExists(source.location());
         Path location = realPath(source.location());
-        String name = Optional.ofNullable(source.name()).orElseGet(location::toString);
+        String name = sourceName(source, location);
         if (!locations.add(location)) {
           throw new DuplicatedSourceException(name);
         }
@@ -115,6 +114,15 @@ public final class Seed4JModuleSources implements AutoCloseable {
 
     List<URL> dependencies = declared.dependencies().stream().map(Seed4JModuleSources::url).toList();
     return new SourceContent(Seed4JModuleSource.rooted(url(location), name, dependencies), modules, versions);
+  }
+
+  private static String sourceName(LocatedSource source, Path location) {
+    String name = source.name();
+    if (name == null) {
+      return location.toString();
+    }
+
+    return name;
   }
 
   private static void assertExists(Path path) {

@@ -1,3 +1,5 @@
 import { ProjectActions } from './project-actions';
 
-export default () => <ProjectActions />;
+export default function ProjectActionsCode() {
+  return <ProjectActions />;
+}

@@ -40,10 +40,8 @@ public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepositor
     Seed4JModulesResources resources,
     FileSystemSeed4JModuleFiles files,
     FileSystemReplacer fileReplacer,
-    FileSystemGitIgnoreHandler gitIgnore,
     FileSystemJavaBuildCommandsHandler javaBuild,
-    FileSystemPackageJsonHandler packageJson,
-    FileSystemStartupCommandsReadmeCommandsHandler startupCommands
+    FileSystemPackageJsonHandler packageJson
   ) {
     this.history = history;
     this.resources = resources;
@@ -57,10 +55,10 @@ public class FileSystemSeed4JModulesRepository implements Seed4JModulesRepositor
     this.yamlApplicationProperties = new FileSystemYamlApplicationPropertiesCommandsHandler();
     this.yamlApplicationPropertyComments = new FileSystemYamlApplicationPropertyCommentsCommandsHandler();
     this.springFactories = new FileSystemSpringFactoriesCommandsHandler();
-    this.gitIgnore = gitIgnore;
+    this.gitIgnore = new FileSystemGitIgnoreHandler(fileReplacer);
     this.packageJson = packageJson;
     this.replacer = fileReplacer;
-    this.startupCommands = startupCommands;
+    this.startupCommands = new FileSystemStartupCommandsReadmeCommandsHandler(fileReplacer);
   }
 
   @Override

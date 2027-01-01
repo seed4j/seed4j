@@ -1,3 +1,5 @@
 import { TagFilter } from './tag-filter';
 
-export default () => <TagFilter />;
+export default function TagFilterCode() {
+  return <TagFilter />;
+}

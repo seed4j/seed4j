@@ -6,8 +6,8 @@ import { ProjectActions } from '../project-actions/project-actions';
 const LandscapeLevel = ({ modules }: { modules: number }) => (
   <ul class="seed4j-landscape-levels--level -compacted">
     <li class="seed4j-landscape-element -compacted">
-      {Array.from({ length: modules }, () => (
-        <LandscapeModule />
+      {Array.from({ length: modules }, (_, index) => index + 1).map(module => (
+        <LandscapeModule key={module} />
       ))}
     </li>
   </ul>
@@ -24,7 +24,7 @@ export const Landscape = () => (
         <LandscapeLevel modules={3} />
         <LandscapeLevel modules={21} />
       </div>
-      <svg class="seed4j-landscape-connectors" style="width: 800px; height: 724px">
+      <svg class="seed4j-landscape-connectors" style="width: 800px; height: 724px" aria-hidden="true">
         <path class="seed4j-landscape-connectors--line -selectable -compacted" d="M 212 412 l 138 0" />
         <path class="seed4j-landscape-connectors--line -selectable -compacted" d="M 503 412 l 142 0" />
       </svg>

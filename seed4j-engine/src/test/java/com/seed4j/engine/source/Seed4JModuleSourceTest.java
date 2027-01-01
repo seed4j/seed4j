@@ -196,7 +196,7 @@ class Seed4JModuleSourceTest {
   @Test
   void shouldUseValueAsSourceIdString() {
     assertThat(new Seed4JModuleSourceId("my-source")).hasToString("my-source");
-    assertThat(Seed4JModuleSourceId.UNKNOWN).isEqualTo(new Seed4JModuleSourceId("unknown"));
+    assertThat(new Seed4JModuleSourceId("unknown")).isEqualTo(Seed4JModuleSourceId.UNKNOWN);
   }
 
   private static final class Probe {}

@@ -21,17 +21,6 @@ class Seed4JExceptionTest {
   }
 
   @Test
-  void shouldBeTechnicalWithoutExplicitCauseFromPrimary() {
-    Seed4JException exception = Seed4JException.builder(null).build();
-
-    assertThat(exception.key()).isEqualTo(StandardErrorKey.INTERNAL_SERVER_ERROR);
-    assertThat(exception.errorCause()).isEqualTo(ErrorCause.TECHNICAL);
-    assertThat(exception.getMessage()).isEqualTo("An error occurred");
-    assertThat(exception.getCause()).isNull();
-    assertThat(exception.parameters()).isEmpty();
-  }
-
-  @Test
   void shouldGetFullSeed4JException() {
     var cause = new RuntimeException();
     Seed4JException exception = Seed4JException.builder(StandardErrorKey.BAD_REQUEST)

@@ -1,3 +1,5 @@
 import { Nav } from './nav';
 
-export default () => <Nav />;
+export default function NavCode() {
+  return <Nav />;
+}

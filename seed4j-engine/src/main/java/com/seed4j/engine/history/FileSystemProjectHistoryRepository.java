@@ -89,7 +89,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
       return List.of();
     }
 
-    return read(PersistedProjectHistory.class, historyFilePath).getActions();
+    return read(PersistedProjectHistory.class, historyFilePath).actions();
   }
 
   @ExcludeFromGeneratedCodeCoverage

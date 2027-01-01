@@ -5,7 +5,7 @@ import static com.seed4j.api.replacement.ReplacementCondition.notContainingRepla
 import com.seed4j.api.Seed4JModuleContext;
 import com.seed4j.api.Seed4JProjectFilePath;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.gitignore.GitIgnoreEntry;
 import com.seed4j.api.gitignore.Seed4JModuleGitIgnore;
 import com.seed4j.api.properties.Seed4JProjectFolder;
@@ -45,7 +45,7 @@ public class FileSystemGitIgnoreHandler {
       try {
         Files.createFile(gitIgnoreFilePath);
       } catch (IOException exception) {
-        throw GeneratorException.technicalError(
+        throw Seed4JException.technicalError(
           "Error creating %s file: %s".formatted(GIT_IGNORE_FILE_PATH, exception.getMessage()),
           exception
         );

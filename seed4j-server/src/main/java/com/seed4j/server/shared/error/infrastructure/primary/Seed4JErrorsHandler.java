@@ -2,7 +2,7 @@ package com.seed4j.server.shared.error.infrastructure.primary;
 
 import com.seed4j.api.error.ErrorCause;
 import com.seed4j.api.error.ErrorKey;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import java.util.Locale;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -19,21 +19,21 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 @Order(Ordered.LOWEST_PRECEDENCE - 1000)
-class GeneratorErrorsHandler {
+class Seed4JErrorsHandler {
 
-  private static final Logger log = LoggerFactory.getLogger(GeneratorErrorsHandler.class);
+  private static final Logger log = LoggerFactory.getLogger(Seed4JErrorsHandler.class);
   private static final String MESSAGES_PREFIX = "error.";
 
   private final MessageSource messages;
 
-  public GeneratorErrorsHandler(@Qualifier("generatorErrorMessageSource") MessageSource messages) {
+  public Seed4JErrorsHandler(@Qualifier("generatorErrorMessageSource") MessageSource messages) {
     Locale.setDefault(Locale.ENGLISH);
 
     this.messages = messages;
   }
 
-  @ExceptionHandler(GeneratorException.class)
-  ProblemDetail handleGeneratorException(GeneratorException exception) {
+  @ExceptionHandler(Seed4JException.class)
+  ProblemDetail handleSeed4JException(Seed4JException exception) {
     HttpStatus status = toHttpStatus(exception.errorCause());
     var problem = ProblemDetail.forStatusAndDetail(status, buildDetail(exception));
 
@@ -52,7 +52,7 @@ class GeneratorErrorsHandler {
     };
   }
 
-  private @Nullable String buildDetail(GeneratorException exception) {
+  private @Nullable String buildDetail(Seed4JException exception) {
     String messageTemplate = getMessage(exception.key(), "detail");
 
     return ArgumentsReplacer.replaceParameters(messageTemplate, exception.parameters());
@@ -66,7 +66,7 @@ class GeneratorErrorsHandler {
     return LocaleContextHolder.getLocale();
   }
 
-  private void logException(GeneratorException exception, HttpStatus status) {
+  private void logException(Seed4JException exception, HttpStatus status) {
     if (status.is4xxClientError()) {
       log.info(exception.getMessage(), exception);
     } else {

@@ -2,7 +2,7 @@ package com.seed4j.engine.source;
 
 import com.seed4j.api.ProjectFiles;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.nodejs.NodeLazyPackagesInstaller;
 import com.seed4j.api.resource.Seed4JDependenciesVersionsProvider;
 import com.seed4j.api.resource.Seed4JModuleResource;
@@ -146,7 +146,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
     try {
       return Path.of(location.toURI());
     } catch (URISyntaxException e) {
-      throw GeneratorException.technicalError("Can't read the code source " + location + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't read the code source " + location + ": " + e.getMessage(), e);
     }
   }
 
@@ -155,7 +155,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
     try {
       return path.toRealPath();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
     }
   }
 
@@ -164,7 +164,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
     try {
       return path.toUri().toURL();
     } catch (MalformedURLException e) {
-      throw GeneratorException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
     }
   }
 
@@ -185,7 +185,7 @@ public final class Seed4JModuleSources implements AutoCloseable {
     try {
       loader.close();
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Can't close module source " + loader.getName() + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't close module source " + loader.getName() + ": " + e.getMessage(), e);
     }
   }
 

@@ -1,8 +1,8 @@
 package com.seed4j.api;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class InvalidSeed4JSlugException extends GeneratorException {
+class InvalidSeed4JSlugException extends Seed4JException {
 
   public InvalidSeed4JSlugException(String slug) {
     super(technical(ModuleErrorKey.INVALID_SLUG).message(buildMessage(slug)).addParameter("slug", slug));

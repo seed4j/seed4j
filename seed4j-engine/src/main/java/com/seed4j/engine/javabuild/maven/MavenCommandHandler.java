@@ -5,7 +5,7 @@ import com.seed4j.api.buildproperties.BuildProperty;
 import com.seed4j.api.buildproperties.PropertyKey;
 import com.seed4j.api.buildproperties.PropertyValue;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuild.MavenBuildExtension;
 import com.seed4j.api.javabuild.VersionSlug;
 import com.seed4j.api.javabuild.command.AddDirectJavaDependency;
@@ -92,7 +92,7 @@ public class MavenCommandHandler implements JavaDependenciesCommandHandler {
     try {
       return Maven.readModel(pomPath);
     } catch (UncheckedIOException e) {
-      throw GeneratorException.technicalError("Error reading pom: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading pom: " + e.getMessage(), e);
     }
   }
 

@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.docker.DockerImageVersion;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javadependency.JavaDependencyVersion;
 import com.seed4j.api.nodejs.NodePackage;
 import org.junit.jupiter.api.Test;
@@ -45,7 +45,7 @@ class VersionsFilesTest {
   @Test
   void shouldFailOnInvalidGradleVersionCatalog() {
     assertThatThrownBy(() -> VersionsFiles.gradleVersionCatalog("[versions"))
-      .isInstanceOf(GeneratorException.class)
+      .isInstanceOf(Seed4JException.class)
       .hasMessage("Your gradle/libs.versions.toml file is invalid");
   }
 

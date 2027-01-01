@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -46,7 +46,7 @@ class Seed4JApiVersionTest {
   @Test
   void shouldNameMissingVersionFile() {
     assertThatThrownBy(() -> Seed4JApiVersion.read(Seed4JApiVersionTest.class, "/META-INF/missing-seed4j-api.properties"))
-      .isInstanceOf(GeneratorException.class)
+      .isInstanceOf(Seed4JException.class)
       .hasMessageContaining("/META-INF/missing-seed4j-api.properties");
   }
 

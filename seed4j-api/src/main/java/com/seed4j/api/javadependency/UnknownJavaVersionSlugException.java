@@ -1,9 +1,9 @@
 package com.seed4j.api.javadependency;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuild.VersionSlug;
 
-class UnknownJavaVersionSlugException extends GeneratorException {
+class UnknownJavaVersionSlugException extends Seed4JException {
 
   public UnknownJavaVersionSlugException(VersionSlug slug) {
     super(technical(JavaDependencyErrorKey.UNKNOWN_VERSION).message(buildMessage(slug)).addParameter("versionSlug", slug.propertyName()));

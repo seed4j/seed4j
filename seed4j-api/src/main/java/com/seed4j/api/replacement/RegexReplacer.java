@@ -1,7 +1,7 @@
 package com.seed4j.api.replacement;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import java.util.function.BiFunction;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -22,7 +22,7 @@ public record RegexReplacer(ReplacementCondition condition, Pattern pattern) imp
     try {
       return Pattern.compile(regex);
     } catch (PatternSyntaxException e) {
-      throw GeneratorException.technicalError("Can't compile regex " + regex + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't compile regex " + regex + ": " + e.getMessage(), e);
     }
   }
 

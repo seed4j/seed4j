@@ -22,7 +22,7 @@ import org.reflections.util.ConfigurationBuilder;
 import org.reflections.util.FilterBuilder;
 
 @UnitTest
-class GeneratorErrorsMessagesTest {
+class Seed4JErrorsMessagesTest {
 
   private static final String BASE_PACKAGE = "com.seed4j";
 

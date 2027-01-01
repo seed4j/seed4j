@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JEngine.Seed4JEngineBuilder;
@@ -50,7 +50,7 @@ class Seed4JEngineTest {
     Seed4JEngineBuilder engine = Seed4JEngine.builder().modules(List.of());
 
     assertThatThrownBy(engine::build)
-      .isInstanceOfSatisfying(GeneratorException.class, exception -> assertThat(exception.key().get()).isEqualTo("no-modules"))
+      .isInstanceOfSatisfying(Seed4JException.class, exception -> assertThat(exception.key().get()).isEqualTo("no-modules"))
       .hasMessageContaining("No module found");
   }
 

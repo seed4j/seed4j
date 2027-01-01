@@ -5,7 +5,7 @@ import static com.seed4j.api.Seed4JModule.LINE_BREAK;
 import com.seed4j.api.Indentation;
 import com.seed4j.api.Seed4JModuleContext;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.file.TemplateRenderer;
 import com.seed4j.api.javaproperties.PropertyKey;
 import com.seed4j.api.javaproperties.PropertyValue;
@@ -248,7 +248,7 @@ public class FileSystemPackageJsonHandler {
     try {
       return Files.readString(file);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error reading " + file.toAbsolutePath() + " content" + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error reading " + file.toAbsolutePath() + " content" + e.getMessage(), e);
     }
   }
 
@@ -257,7 +257,7 @@ public class FileSystemPackageJsonHandler {
     try {
       Files.writeString(file, content, StandardOpenOption.TRUNCATE_EXISTING);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error writing " + file.toAbsolutePath() + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error writing " + file.toAbsolutePath() + ": " + e.getMessage(), e);
     }
   }
 

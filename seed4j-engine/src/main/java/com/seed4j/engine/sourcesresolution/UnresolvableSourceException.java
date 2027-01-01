@@ -1,9 +1,9 @@
 package com.seed4j.engine.sourcesresolution;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 
-class UnresolvableSourceException extends GeneratorException {
+class UnresolvableSourceException extends Seed4JException {
 
   public UnresolvableSourceException(MavenSource source, boolean offline, String repositories, Throwable cause) {
     super(

@@ -1,8 +1,8 @@
 package com.seed4j.api.resource;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class InvalidSeed4JModuleTagException extends GeneratorException {
+class InvalidSeed4JModuleTagException extends Seed4JException {
 
   public InvalidSeed4JModuleTagException(String tag) {
     super(technical(ResourceErrorKey.INVALID_TAG).message(buildMessage(tag)).addParameter("tag", tag));

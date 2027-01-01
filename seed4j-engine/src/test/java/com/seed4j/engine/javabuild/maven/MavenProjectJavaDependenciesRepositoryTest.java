@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuild.ArtifactId;
 import com.seed4j.api.javabuild.GroupId;
 import com.seed4j.api.javabuild.VersionSlug;
@@ -31,7 +31,7 @@ class MavenProjectJavaDependenciesRepositoryTest {
   void shouldNotReadFromUnreadableMavenFile() {
     assertThatThrownBy(() ->
       projectDependencies.get(new Seed4JProjectFolder("src/test/resources/projects/maven-unreadable"))
-    ).isExactlyInstanceOf(GeneratorException.class);
+    ).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test

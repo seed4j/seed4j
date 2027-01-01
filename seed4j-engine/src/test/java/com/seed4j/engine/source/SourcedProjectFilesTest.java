@@ -11,7 +11,7 @@ import com.seed4j.LogsSpy;
 import com.seed4j.LogsSpyExtension;
 import com.seed4j.UnitTest;
 import com.seed4j.api.ProjectFiles;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.apply.FileSystemProjectFiles;
 import java.nio.file.Path;
 import java.util.List;
@@ -88,7 +88,7 @@ class SourcedProjectFilesTest {
     ProjectFiles files = sources(sourceWith(core)).files(Seed4JModuleSourceId.UNKNOWN, HOST);
 
     assertThatThrownBy(() -> files.readString("/generator/missing.txt"))
-      .isInstanceOf(GeneratorException.class)
+      .isInstanceOf(Seed4JException.class)
       .hasMessage("Can't find file: /generator/missing.txt");
   }
 

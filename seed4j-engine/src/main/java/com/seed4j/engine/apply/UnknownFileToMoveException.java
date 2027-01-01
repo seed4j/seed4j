@@ -1,8 +1,8 @@
 package com.seed4j.engine.apply;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class UnknownFileToMoveException extends GeneratorException {
+class UnknownFileToMoveException extends Seed4JException {
 
   public UnknownFileToMoveException(String filename) {
     super(userInput(ApplyErrorKey.UNKNOWN_FILE_TO_MOVE).message(buildMessage(filename)).addParameter("file", filename));

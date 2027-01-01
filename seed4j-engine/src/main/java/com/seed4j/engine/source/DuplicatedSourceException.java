@@ -1,8 +1,8 @@
 package com.seed4j.engine.source;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class DuplicatedSourceException extends GeneratorException {
+class DuplicatedSourceException extends Seed4JException {
 
   public DuplicatedSourceException(String source) {
     super(

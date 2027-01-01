@@ -2,10 +2,10 @@ package com.seed4j.engine.catalog;
 
 import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.Seed4JSlug;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.source.Seed4JModuleSourceId;
 
-class UnknownDependencyException extends GeneratorException {
+class UnknownDependencyException extends Seed4JException {
 
   public UnknownDependencyException(Seed4JModuleSlug module, Seed4JModuleSourceId source, Seed4JSlug dependency) {
     super(

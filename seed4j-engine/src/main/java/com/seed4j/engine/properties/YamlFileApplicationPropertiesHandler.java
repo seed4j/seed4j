@@ -5,7 +5,7 @@ import static org.yaml.snakeyaml.comments.CommentType.BLOCK;
 
 import com.seed4j.api.Indentation;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javaproperties.Comment;
 import com.seed4j.api.javaproperties.PropertyKey;
 import com.seed4j.api.javaproperties.PropertyValue;
@@ -67,7 +67,7 @@ public class YamlFileApplicationPropertiesHandler {
       appendPropertyToConfiguration(key, value, configuration);
       saveConfiguration(configuration);
     } catch (IOException exception) {
-      throw GeneratorException.technicalError("Error updating Yaml properties: " + exception.getMessage(), exception);
+      throw Seed4JException.technicalError("Error updating Yaml properties: " + exception.getMessage(), exception);
     }
   }
 
@@ -81,7 +81,7 @@ public class YamlFileApplicationPropertiesHandler {
       addCommentToConfiguration(key, comment, configuration);
       saveConfiguration(configuration);
     } catch (IOException exception) {
-      throw GeneratorException.technicalError("Error updating Yaml properties: " + exception.getMessage(), exception);
+      throw Seed4JException.technicalError("Error updating Yaml properties: " + exception.getMessage(), exception);
     }
   }
 
@@ -173,7 +173,7 @@ public class YamlFileApplicationPropertiesHandler {
   private Function<Node, MappingNode> toExistingMappingNode(String partialKey) {
     return valueNode -> {
       if (!(valueNode instanceof MappingNode mappingNode)) {
-        throw GeneratorException.technicalError("Error updating Yaml properties: can't define a subproperty of %s ".formatted(partialKey));
+        throw Seed4JException.technicalError("Error updating Yaml properties: can't define a subproperty of %s ".formatted(partialKey));
       }
 
       return mappingNode;

@@ -13,7 +13,7 @@ import com.seed4j.JsonHelper;
 import com.seed4j.UnitTest;
 import com.seed4j.api.ProjectFiles;
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.catalog.Seed4JModuleSlugs;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -63,7 +63,7 @@ class FileSystemSeed4JPresetRepositoryTest {
       DEFAULT_PRESET_FOLDER
     );
 
-    assertThatThrownBy(fileSystemSeed4JPresetRepository::getPresets).isExactlyInstanceOf(GeneratorException.class);
+    assertThatThrownBy(fileSystemSeed4JPresetRepository::getPresets).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test
@@ -71,27 +71,27 @@ class FileSystemSeed4JPresetRepositoryTest {
     ProjectFiles projectFiles = mock(ProjectFiles.class);
     lenient()
       .when(projectFiles.findRecursivelyInPath("/%s".formatted(DEFAULT_PRESET_FOLDER)))
-      .thenThrow(GeneratorException.class);
+      .thenThrow(Seed4JException.class);
     FileSystemSeed4JPresetRepository fileSystemSeed4JPresetRepository = new FileSystemSeed4JPresetRepository(
       JsonHelper.jsonMapper(),
       projectFiles,
       DEFAULT_PRESET_FOLDER
     );
 
-    assertThatThrownBy(fileSystemSeed4JPresetRepository::getPresets).isExactlyInstanceOf(GeneratorException.class);
+    assertThatThrownBy(fileSystemSeed4JPresetRepository::getPresets).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test
   void shouldNotReturnPresetFromUnknownFile() {
     ProjectFiles projectFiles = mockProjectFilesWithValidPresetJson();
-    lenient().when(projectFiles.readBytes("/presets/preset-maven.json")).thenThrow(GeneratorException.class);
+    lenient().when(projectFiles.readBytes("/presets/preset-maven.json")).thenThrow(Seed4JException.class);
     FileSystemSeed4JPresetRepository fileSystemSeed4JPresetRepository = new FileSystemSeed4JPresetRepository(
       JsonHelper.jsonMapper(),
       projectFiles,
       DEFAULT_PRESET_FOLDER
     );
 
-    assertThatThrownBy(fileSystemSeed4JPresetRepository::getPresets).isExactlyInstanceOf(GeneratorException.class);
+    assertThatThrownBy(fileSystemSeed4JPresetRepository::getPresets).isExactlyInstanceOf(Seed4JException.class);
   }
 
   @Test

@@ -1,11 +1,11 @@
 package com.seed4j.server.module.infrastructure.primary;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(value = HttpStatus.BAD_REQUEST)
-class InvalidProjectFolderException extends GeneratorException {
+class InvalidProjectFolderException extends Seed4JException {
 
   public InvalidProjectFolderException(String folder) {
     super(userInput(ProjectFolderErrorKey.INVALID_FOLDER).message("Project folder is not valid: " + folder));

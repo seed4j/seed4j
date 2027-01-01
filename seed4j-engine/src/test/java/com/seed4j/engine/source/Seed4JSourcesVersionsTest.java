@@ -9,7 +9,7 @@ import com.seed4j.Logs;
 import com.seed4j.LogsSpy;
 import com.seed4j.LogsSpyExtension;
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuild.VersionSlug;
 import com.seed4j.api.nodejs.NodePackagesVersionSource;
 import com.seed4j.api.resource.Seed4JDependenciesVersions;
@@ -169,7 +169,7 @@ class Seed4JSourcesVersionsTest {
     );
 
     assertThatThrownBy(() -> new Seed4JSourcesVersions(sources))
-      .isInstanceOf(GeneratorException.class)
+      .isInstanceOf(Seed4JException.class)
       .hasMessageContaining("/generator/missing/pom.xml")
       .hasMessageContaining(source.id().value());
   }

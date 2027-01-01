@@ -1,7 +1,7 @@
 package com.seed4j.engine.history;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
@@ -59,7 +59,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
       Files.createDirectories(historyPath.getParent());
       Files.write(historyPath, writer.writeValueAsBytes(PersistedProjectAction.from(action)));
     } catch (JacksonException | IOException e) {
-      throw GeneratorException.technicalError("Error saving action: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error saving action: " + e.getMessage(), e);
     }
   }
 
@@ -105,7 +105,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
         .map(actionFile -> read(PersistedProjectAction.class, actionFile))
         .toList();
     } catch (JacksonException | IOException e) {
-      throw GeneratorException.technicalError("Can't read project history files: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't read project history files: " + e.getMessage(), e);
     }
   }
 
@@ -121,7 +121,7 @@ public class FileSystemProjectHistoryRepository implements ProjectHistoryReposit
     try {
       return json.readValue(Files.readAllBytes(historyFilePath), clazz);
     } catch (JacksonException | IOException e) {
-      throw GeneratorException.technicalError("Can't read project history: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't read project history: " + e.getMessage(), e);
     }
   }
 

@@ -1,8 +1,8 @@
 package com.seed4j.api.nodejs;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-public class UnknownNodePackageException extends GeneratorException {
+public class UnknownNodePackageException extends Seed4JException {
 
   public UnknownNodePackageException(NodePackageName packageName, NodePackagesVersionSource source) {
     super(

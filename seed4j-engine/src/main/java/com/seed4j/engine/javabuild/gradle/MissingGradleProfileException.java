@@ -1,9 +1,9 @@
 package com.seed4j.engine.javabuild.gradle;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javabuildprofile.BuildProfileId;
 
-class MissingGradleProfileException extends GeneratorException {
+class MissingGradleProfileException extends Seed4JException {
 
   public MissingGradleProfileException(BuildProfileId profileId) {
     super(

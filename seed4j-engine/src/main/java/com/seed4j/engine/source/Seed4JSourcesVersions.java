@@ -6,7 +6,7 @@ import com.seed4j.api.docker.DockerImageVersion;
 import com.seed4j.api.docker.DockerImageVersions;
 import com.seed4j.api.docker.DockerImages;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.javadependency.JavaDependenciesVersions;
 import com.seed4j.api.javadependency.JavaDependencyVersion;
 import com.seed4j.api.nodejs.NodePackage;
@@ -168,7 +168,7 @@ public final class Seed4JSourcesVersions {
       return source
         .read(path)
         .map(bytes -> new String(bytes, UTF_8))
-        .orElseThrow(() -> GeneratorException.technicalError("Can't find dependencies versions file " + path + " declared by " + source));
+        .orElseThrow(() -> Seed4JException.technicalError("Can't find dependencies versions file " + path + " declared by " + source));
     }
 
     private Map<String, JavaDependencyVersion> java() {

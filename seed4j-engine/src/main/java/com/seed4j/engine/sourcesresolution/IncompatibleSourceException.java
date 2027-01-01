@@ -1,9 +1,9 @@
 package com.seed4j.engine.sourcesresolution;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 
-class IncompatibleSourceException extends GeneratorException {
+class IncompatibleSourceException extends Seed4JException {
 
   public IncompatibleSourceException(MavenSource source, Seed4JApiVersion needed, Seed4JApiVersion host) {
     super(

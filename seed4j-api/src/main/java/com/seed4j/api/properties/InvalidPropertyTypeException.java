@@ -2,10 +2,10 @@ package com.seed4j.api.properties;
 
 import static java.util.Objects.requireNonNull;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import org.jspecify.annotations.Nullable;
 
-final class InvalidPropertyTypeException extends GeneratorException {
+final class InvalidPropertyTypeException extends Seed4JException {
 
   private InvalidPropertyTypeException(InvalidPropertyTypeExceptionBuilder builder) {
     super(

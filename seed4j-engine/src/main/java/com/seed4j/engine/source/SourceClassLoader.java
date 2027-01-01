@@ -1,6 +1,6 @@
 package com.seed4j.engine.source;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -42,7 +42,7 @@ final class SourceClassLoader extends URLClassLoader {
     try {
       return path.toUri().toURL();
     } catch (MalformedURLException e) {
-      throw GeneratorException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Can't read the source path " + path + ": " + e.getMessage(), e);
     }
   }
 

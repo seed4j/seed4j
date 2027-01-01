@@ -1,8 +1,8 @@
 package com.seed4j.api.properties;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class InvalidProjectBaseNameException extends GeneratorException {
+class InvalidProjectBaseNameException extends Seed4JException {
 
   public InvalidProjectBaseNameException() {
     super(

@@ -1,8 +1,8 @@
 package com.seed4j.server.project.infrastructure.secondary;
 
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 
-class ProjectZippingException extends GeneratorException {
+class ProjectZippingException extends Seed4JException {
 
   public ProjectZippingException(String message) {
     super(technical(ProjectErrorKey.ZIPPING_ERROR).message(message));

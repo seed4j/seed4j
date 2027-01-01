@@ -1,7 +1,7 @@
 package com.seed4j.api.resource;
 
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.nodejs.NodePackagesVersionSource;
 import com.seed4j.api.nodejs.NodePackagesVersionSourceFactory;
 import java.util.Collections;
@@ -115,7 +115,7 @@ public final class Seed4JDependenciesVersions {
       Assert.notBlank("path", path);
 
       if (npm.containsKey(source)) {
-        throw GeneratorException.technicalError("npm versions source declared twice: " + source);
+        throw Seed4JException.technicalError("npm versions source declared twice: " + source);
       }
       npm.put(source, path);
 

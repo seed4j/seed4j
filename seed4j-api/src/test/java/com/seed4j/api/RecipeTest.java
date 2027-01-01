@@ -275,7 +275,7 @@ class RecipeTest implements RewriteTest {
   }
 
   @Test
-  void shouldMigrateErrorStatusToErrorCause() {
+  void shouldMigrateGeneratorExceptionAndErrorStatus() {
     rewriteRun(
       java(
         """
@@ -299,6 +299,10 @@ class RecipeTest implements RewriteTest {
             return builder(key).status(ErrorStatus.BAD_REQUEST).build();
           }
 
+          static GeneratorException.GeneratorExceptionBuilder userInputBuilder(ErrorKey key) {
+            return badRequest(key);
+          }
+
           boolean isTechnical() {
             return status() == ErrorStatus.INTERNAL_SERVER_ERROR;
           }
@@ -309,24 +313,66 @@ class RecipeTest implements RewriteTest {
 
         import com.seed4j.api.error.ErrorCause;
         import com.seed4j.api.error.ErrorKey;
-        import com.seed4j.api.error.GeneratorException;
+        import com.seed4j.api.error.Seed4JException;
 
-        class MyException extends GeneratorException {
+        class MyException extends Seed4JException {
 
           MyException(ErrorKey key) {
             super(userInput(key));
           }
 
-          static GeneratorException technicalOne(ErrorKey key) {
+          static Seed4JException technicalOne(ErrorKey key) {
             return technical(key).build();
           }
 
-          static GeneratorException explicitOne(ErrorKey key) {
+          static Seed4JException explicitOne(ErrorKey key) {
             return builder(key).errorCause(ErrorCause.USER_INPUT).build();
+          }
+
+          static Seed4JException.Seed4JExceptionBuilder userInputBuilder(ErrorKey key) {
+            return userInput(key);
           }
 
           boolean isTechnical() {
             return errorCause() == ErrorCause.TECHNICAL;
+          }
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldMigrateExceptionBuilderImportedAloneAndStaticImports() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.shared.error.domain.GeneratorException.badRequest;
+
+        import com.seed4j.shared.error.domain.ErrorKey;
+        import com.seed4j.shared.error.domain.GeneratorException.GeneratorExceptionBuilder;
+
+        class MyErrors {
+
+          GeneratorExceptionBuilder invalid(ErrorKey key) {
+            return badRequest(key);
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.api.error.Seed4JException.userInput;
+
+        import com.seed4j.api.error.ErrorKey;
+        import com.seed4j.api.error.Seed4JException;
+
+        class MyErrors {
+
+          Seed4JException.Seed4JExceptionBuilder invalid(ErrorKey key) {
+            return userInput(key);
           }
         }
         """

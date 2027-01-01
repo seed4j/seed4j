@@ -4,7 +4,7 @@ import static com.seed4j.api.Seed4JModule.LINE_BREAK;
 
 import com.seed4j.api.Indentation;
 import com.seed4j.api.error.Assert;
-import com.seed4j.api.error.GeneratorException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.startupcommand.DockerComposeFile;
 import com.seed4j.engine.shared.ExcludeFromGeneratedCodeCoverage;
 import java.io.IOException;
@@ -40,7 +40,7 @@ class DockerComposeFileHandler {
 
       Files.writeString(file, properties);
     } catch (IOException e) {
-      throw GeneratorException.technicalError("Error updating root compose file: " + e.getMessage(), e);
+      throw Seed4JException.technicalError("Error updating root compose file: " + e.getMessage(), e);
     }
   }
 

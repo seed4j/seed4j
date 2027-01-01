@@ -5,8 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.entry;
 
 import com.seed4j.UnitTest;
-import com.seed4j.api.error.GeneratorException;
 import com.seed4j.api.error.MissingMandatoryValueException;
+import com.seed4j.api.error.Seed4JException;
 import com.seed4j.api.nodejs.NodePackagesVersionSource;
 import org.junit.jupiter.api.Test;
 
@@ -46,7 +46,7 @@ class Seed4JDependenciesVersionsTest {
   void shouldNotDeclareTwiceTheSameNpmSource() {
     var builder = Seed4JDependenciesVersions.builder().npm(new NodePackagesVersionSource("a"), "/a/package.json");
 
-    assertThatThrownBy(() -> builder.npm(new NodePackagesVersionSource("a"), "/b/package.json")).isInstanceOf(GeneratorException.class);
+    assertThatThrownBy(() -> builder.npm(new NodePackagesVersionSource("a"), "/b/package.json")).isInstanceOf(Seed4JException.class);
   }
 
   @Test

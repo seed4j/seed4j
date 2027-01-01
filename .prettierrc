@@ -8,7 +8,6 @@ experimentalOperatorPosition: start
 
 plugins:
   - '@prettier/plugin-xml'
-  - '@prettier/plugin-pug'
   - prettier-plugin-java
   - prettier-plugin-gherkin
   - prettier-plugin-organize-imports

@@ -23,7 +23,6 @@
     "prettier:format": "prettier --write ."
   },
   "devDependencies": {
-    "@prettier/plugin-pug": "3.6.0",
     "@prettier/plugin-xml": "3.4.2",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",

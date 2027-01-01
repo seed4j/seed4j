@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.seed4jextension;
+package com.seed4j.modules.seed4jextension;
 
 import static com.seed4j.test.Seed4JModulesAssertions.ModuleFile;
 import static com.seed4j.test.Seed4JModulesAssertions.assertThatModuleWithFiles;

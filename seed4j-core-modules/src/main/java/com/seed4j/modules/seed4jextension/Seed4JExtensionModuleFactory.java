@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.seed4jextension;
+package com.seed4j.modules.seed4jextension;
 
 import static com.seed4j.api.Seed4JModule.Seed4JModuleBuilder;
 import static com.seed4j.api.Seed4JModule.from;
@@ -33,7 +33,7 @@ class Seed4JExtensionModuleFactory {
   private static final String SECONDARY = "secondary";
   private static final String DEPENDENCIES = "dependencies";
 
-  private static final Seed4JSource SOURCE = from("server/springboot/seed4j-extension");
+  private static final Seed4JSource SOURCE = from("seed4j-extension");
   private static final Seed4JSource MAIN_SOURCE = SOURCE.append("main");
   private static final Seed4JSource SLUG_SOURCE = MAIN_SOURCE.append(SHARED).append("slug");
 

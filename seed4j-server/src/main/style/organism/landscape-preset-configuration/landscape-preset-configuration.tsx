@@ -1,7 +1,9 @@
+import { Icon } from '../../atom/icon/icon';
+
 export const LandscapePresetConfiguration = () => (
   <div class="seed4j-landscape-preset-configuration">
-    <button class="seed4j-button-main -rounded-top -small">
-      <em class="seed4j-icon seed4j-icon-eye-off" role="img" aria-label="Icon eye-off" />
+    <button class="seed4j-button-main -rounded-top -small" title="Hide presets configurations" aria-label="Hide presets configurations">
+      <Icon name="eye-off" />
     </button>
     <div class="seed4j-landscape-preset-configuration--content">
       <div class="seed4j-field--label">

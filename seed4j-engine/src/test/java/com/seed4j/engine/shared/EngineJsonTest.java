@@ -3,6 +3,7 @@ package com.seed4j.engine.shared;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
+import com.seed4j.api.Seed4JSlug;
 import com.seed4j.api.properties.Seed4JProjectFolder;
 import com.seed4j.engine.history.FileSystemProjectHistoryRepository;
 import com.seed4j.engine.history.ProjectAction;
@@ -38,11 +39,7 @@ class EngineJsonTest {
 
     ProjectHistory history = new FileSystemProjectHistoryRepository(EngineJson.mapper()).get(new Seed4JProjectFolder(project.toString()));
 
-    assertThat(history.actions())
-      .singleElement()
-      .extracting(ProjectAction::module)
-      .extracting(module -> module.get())
-      .isEqualTo("init");
+    assertThat(history.actions()).singleElement().extracting(ProjectAction::module).extracting(Seed4JSlug::get).isEqualTo("init");
     assertThat(history.latestProperties().get()).containsEntry("baseName", "seed4jextension").containsEntry("serverPort", 8081);
   }
 

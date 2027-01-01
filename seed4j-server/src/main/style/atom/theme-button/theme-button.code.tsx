@@ -1,3 +1,5 @@
 import { ThemeButton } from './theme-button';
 
-export default () => <ThemeButton />;
+export default function ThemeButtonCode() {
+  return <ThemeButton />;
+}

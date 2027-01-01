@@ -1,8 +1,10 @@
 import { Layout } from '../../../layout';
 import Example from './input-text.code';
 
-export default () => (
-  <Layout>
-    <Example />
-  </Layout>
-);
+export default function InputTextRender() {
+  return (
+    <Layout>
+      <Example />
+    </Layout>
+  );
+}

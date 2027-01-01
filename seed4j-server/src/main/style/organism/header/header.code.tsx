@@ -1,3 +1,5 @@
 import { Header } from './header';
 
-export default () => <Header />;
+export default function HeaderCode() {
+  return <Header />;
+}

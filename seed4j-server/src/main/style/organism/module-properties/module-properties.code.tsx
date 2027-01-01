@@ -1,3 +1,5 @@
 import { ModuleProperties } from './module-properties';
 
-export default () => <ModuleProperties />;
+export default function ModulePropertiesCode() {
+  return <ModuleProperties />;
+}

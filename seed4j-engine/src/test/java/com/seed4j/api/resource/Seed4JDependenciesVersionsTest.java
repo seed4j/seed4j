@@ -58,6 +58,6 @@ class Seed4JDependenciesVersionsTest {
 
   @Test
   void shouldHaveCommonNpmSource() {
-    assertThat(NodePackagesVersionSource.COMMON).isEqualTo(new NodePackagesVersionSource("common"));
+    assertThat(new NodePackagesVersionSource("common")).isEqualTo(NodePackagesVersionSource.COMMON);
   }
 }

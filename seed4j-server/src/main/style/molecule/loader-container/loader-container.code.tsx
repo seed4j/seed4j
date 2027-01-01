@@ -1,3 +1,5 @@
 import { LoaderContainer } from './loader-container';
 
-export default () => <LoaderContainer />;
+export default function LoaderContainerCode() {
+  return <LoaderContainer />;
+}

@@ -62,10 +62,8 @@ public final class TestSeed4JModules {
       new Seed4JModulesResources(Map.of(source, List.of(resource(module))), new Seed4JHiddenModules(List.of(), List.of())),
       files,
       fileReplacer,
-      new FileSystemGitIgnoreHandler(fileReplacer),
       new FileSystemJavaBuildCommandsHandler(new FileSystemProjectJavaBuildToolRepository(), files, fileReplacer),
-      new FileSystemPackageJsonHandler(versions, templateRenderer),
-      new FileSystemStartupCommandsReadmeCommandsHandler(fileReplacer)
+      new FileSystemPackageJsonHandler(versions, templateRenderer)
     );
 
     return new Seed4JModulesApplyer(

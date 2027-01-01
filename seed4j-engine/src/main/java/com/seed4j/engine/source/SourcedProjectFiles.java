@@ -59,7 +59,13 @@ class SourcedProjectFiles implements ProjectFiles {
       .filter(source -> source == used || source.contains(path))
       .toList();
     if (containing.size() > 1) {
-      log.warn("{} found in several sources, using {}: {}", path, used, names(containing));
+      log
+        .atWarn()
+        .setMessage("{} found in several sources, using {}: {}")
+        .addArgument(path)
+        .addArgument(used)
+        .addArgument(() -> names(containing))
+        .log();
     }
   }
 

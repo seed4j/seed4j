@@ -24,6 +24,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
@@ -54,8 +55,9 @@ public class VersionsCatalog {
     tomlConfigFile = FileConfig.builder(tomlVersionCatalogFile).sync().preserveInsertionOrder().build();
 
     // Missing TOML file will be automatically created, but its parent folder should exist
-    if (!Files.exists(tomlVersionCatalogFile.getParent())) {
-      tomlVersionCatalogFile.toFile().getParentFile().mkdirs();
+    Path folder = Objects.requireNonNull(tomlVersionCatalogFile.toAbsolutePath().getParent(), "A versions catalog file has a folder");
+    if (!Files.exists(folder)) {
+      folder.toFile().mkdirs();
     }
 
     try {

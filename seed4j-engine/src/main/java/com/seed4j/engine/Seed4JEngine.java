@@ -7,12 +7,10 @@ import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JDeclaredSource.LocalSource;
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
 import com.seed4j.engine.apply.FileSystemGeneratedProjectRepository;
-import com.seed4j.engine.apply.FileSystemGitIgnoreHandler;
 import com.seed4j.engine.apply.FileSystemProjectFiles;
 import com.seed4j.engine.apply.FileSystemReplacer;
 import com.seed4j.engine.apply.FileSystemSeed4JModuleFiles;
 import com.seed4j.engine.apply.FileSystemSeed4JModulesRepository;
-import com.seed4j.engine.apply.FileSystemStartupCommandsReadmeCommandsHandler;
 import com.seed4j.engine.apply.MustacheTemplateRenderer;
 import com.seed4j.engine.apply.Seed4JModulesApplyer;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
@@ -39,6 +37,7 @@ import com.seed4j.engine.source.SourcesJavaDependenciesVersionsRepository;
 import com.seed4j.engine.sourcesresolution.ResolvedSource;
 import com.seed4j.engine.sourcesresolution.Seed4JApiVersion;
 import com.seed4j.engine.sourcesresolution.SourcesResolvers;
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -130,10 +129,8 @@ public final class Seed4JEngine implements AutoCloseable {
       resources,
       files,
       fileReplacer,
-      new FileSystemGitIgnoreHandler(fileReplacer),
       new FileSystemJavaBuildCommandsHandler(javaBuildTools, files, fileReplacer),
-      new FileSystemPackageJsonHandler(sources.versions(), templateRenderer),
-      new FileSystemStartupCommandsReadmeCommandsHandler(fileReplacer)
+      new FileSystemPackageJsonHandler(sources.versions(), templateRenderer)
     );
   }
 
@@ -234,7 +231,7 @@ public final class Seed4JEngine implements AutoCloseable {
         .flatMap(
           source ->
             switch (source) {
-              case LocalSource local -> Stream.of(LocatedSource.local(local.location(), local.dependencies()));
+              case LocalSource(Path location, List<Path> dependencies) -> Stream.of(LocatedSource.local(location, dependencies));
               case MavenSource maven -> Optional.ofNullable(resolved.remove(maven)).orElse(List.of()).stream().map(EngineSources::located);
             }
         )

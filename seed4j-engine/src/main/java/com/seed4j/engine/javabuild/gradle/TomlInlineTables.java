@@ -17,27 +17,38 @@ final class TomlInlineTables {
   static String withBraceSpaces(String toml) {
     StringBuilder result = new StringBuilder(toml.length());
     boolean inString = false;
+    boolean escaped = false;
 
     for (int index = 0; index < toml.length(); index++) {
       char current = toml.charAt(index);
 
-      if (inString && current == ESCAPE) {
-        result.append(current).append(toml.charAt(++index));
-        continue;
+      if (!inString) {
+        result.append(outOfString(toml, index));
+        inString = current == QUOTE;
+      } else if (escaped) {
+        result.append(current);
+        escaped = false;
+      } else {
+        result.append(current);
+        escaped = current == ESCAPE;
+        inString = current != QUOTE;
       }
-
-      if (current == QUOTE) {
-        inString = !inString;
-      } else if (!inString && current == OPENING_BRACE && !toml.startsWith(EMPTY_INLINE_TABLE, index)) {
-        result.append(current).append(' ');
-        continue;
-      } else if (!inString && current == CLOSING_BRACE && !toml.startsWith(EMPTY_INLINE_TABLE, index - 1)) {
-        result.append(' ');
-      }
-
-      result.append(current);
     }
 
     return result.toString();
+  }
+
+  private static String outOfString(String toml, int index) {
+    char current = toml.charAt(index);
+
+    if (current == OPENING_BRACE && !toml.startsWith(EMPTY_INLINE_TABLE, index)) {
+      return current + " ";
+    }
+
+    if (current == CLOSING_BRACE && !toml.startsWith(EMPTY_INLINE_TABLE, index - 1)) {
+      return " " + current;
+    }
+
+    return String.valueOf(current);
   }
 }

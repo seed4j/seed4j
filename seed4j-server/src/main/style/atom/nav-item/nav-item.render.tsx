@@ -1,8 +1,10 @@
 import { Layout } from '../../layout';
 import Example from './nav-item.code';
 
-export default () => (
-  <Layout dark>
-    <Example />
-  </Layout>
-);
+export default function NavItemRender() {
+  return (
+    <Layout dark>
+      <Example />
+    </Layout>
+  );
+}

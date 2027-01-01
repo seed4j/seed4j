@@ -108,7 +108,7 @@ public final class Seed4JModuleSource {
     for (URI root : roots) {
       try {
         return toUrl(root, relativePath).openStream();
-      } catch (FileNotFoundException e) {
+      } catch (FileNotFoundException _) {
         // not in this folder, try the next one
       }
     }
@@ -159,7 +159,7 @@ public final class Seed4JModuleSource {
     for (URI root : roots) {
       try {
         return openUncached(toUrl(root, relativePath));
-      } catch (FileNotFoundException e) {
+      } catch (FileNotFoundException _) {
         // not in this jar or folder, try the next one
       }
     }
@@ -228,7 +228,7 @@ public final class Seed4JModuleSource {
       }
 
       return Optional.of(input.readAllBytes());
-    } catch (FileNotFoundException e) {
+    } catch (FileNotFoundException _) {
       return Optional.empty();
     } catch (IOException e) {
       throw Seed4JException.technicalError("Error reading " + path + " from " + id + ": " + e.getMessage(), e);

@@ -38,8 +38,9 @@ class Seed4JDeclaredSourceTest {
   void shouldParseCoordinate() {
     MavenSource source = Seed4JDeclaredSource.coordinate("com.example:ext:1.2.0");
 
-    assertThat(source).isEqualTo(new MavenSource("com.example", "ext", "1.2.0"));
-    assertThat(source).hasToString("com.example:ext:1.2.0");
+    assertThat(source)
+      .isEqualTo(new MavenSource("com.example", "ext", "1.2.0"))
+      .hasToString("com.example:ext:1.2.0");
   }
 
   @ParameterizedTest

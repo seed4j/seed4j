@@ -1,3 +1,5 @@
 import { LandscapeModule } from './landscape-module';
 
-export default () => <LandscapeModule />;
+export default function LandscapeModuleCode() {
+  return <LandscapeModule />;
+}

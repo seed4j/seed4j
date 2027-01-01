@@ -109,8 +109,8 @@ public class Seed4JModulesResources {
 
   private static boolean isUnknown(Seed4JLandscapeDependency dependency, Set<Seed4JModuleSlug> modules, Set<Seed4JFeatureSlug> features) {
     return switch (dependency) {
-      case Seed4JModuleDependency module -> !modules.contains(module.module());
-      case Seed4JFeatureDependency feature -> !features.contains(feature.feature());
+      case Seed4JModuleDependency(Seed4JModuleSlug module) -> !modules.contains(module);
+      case Seed4JFeatureDependency(Seed4JFeatureSlug feature) -> !features.contains(feature);
     };
   }
 

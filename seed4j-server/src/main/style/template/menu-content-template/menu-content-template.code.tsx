@@ -1,3 +1,5 @@
 import { MenuContentTemplate } from './menu-content-template';
 
-export default () => <MenuContentTemplate />;
+export default function MenuContentTemplateCode() {
+  return <MenuContentTemplate />;
+}

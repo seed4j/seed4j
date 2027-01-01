@@ -124,7 +124,7 @@ final class CachedSourcesResolver implements SourcesResolver {
   private static void move(Path temporary, Path target) throws IOException {
     try {
       Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE);
-    } catch (AtomicMoveNotSupportedException e) {
+    } catch (AtomicMoveNotSupportedException _) {
       Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
     }
   }

@@ -1,8 +1,10 @@
 import { Layout } from '../../layout';
 import Example from './field.code';
 
-export default () => (
-  <Layout>
-    <Example />
-  </Layout>
-);
+export default function FieldRender() {
+  return (
+    <Layout>
+      <Example />
+    </Layout>
+  );
+}

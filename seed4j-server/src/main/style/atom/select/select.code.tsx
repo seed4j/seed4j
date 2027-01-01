@@ -1,8 +1,10 @@
 import { Select } from './select';
 
-export default () => (
-  <>
-    <Select />
-    <Select disabled />
-  </>
-);
+export default function SelectCode() {
+  return (
+    <>
+      <Select />
+      <Select disabled />
+    </>
+  );
+}

@@ -1,3 +1,5 @@
 import { Landscape } from './landscape';
 
-export default () => <Landscape />;
+export default function LandscapeCode() {
+  return <Landscape />;
+}

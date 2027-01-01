@@ -65,7 +65,7 @@ final class SourceClassLoader extends URLClassLoader {
   private Class<?> ownFirst(String name) throws ClassNotFoundException {
     try {
       return findClass(name);
-    } catch (ClassNotFoundException e) {
+    } catch (ClassNotFoundException _) {
       return getParent().loadClass(name);
     }
   }

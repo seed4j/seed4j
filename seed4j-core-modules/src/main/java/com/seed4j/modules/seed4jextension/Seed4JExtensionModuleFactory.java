@@ -60,7 +60,7 @@ class Seed4JExtensionModuleFactory {
         .addDependency(autoServiceAnnotationsDependency())
       .and()
       .javaCompiler()
-        .addAnnotationProcessor(javaAnnotationProcessor().groupId(AUTO_SERVICE_GROUP).artifactId("auto-service").versionSlug(AUTO_SERVICE).build())
+        .addAnnotationProcessor(javaAnnotationProcessor().groupId(AUTO_SERVICE_GROUP).artifactId(AUTO_SERVICE).versionSlug(AUTO_SERVICE).build())
         .and()
       .with(cucumberBuilder(properties))
       .with(dependenciesReadersBuilder(properties))

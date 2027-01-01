@@ -14,7 +14,7 @@ Then create the component using the `seed4j` prefix, here is an example to creat
 tikui create -p seed4j my-atom src/main/style/atom
 ```
 
-This will generate `my-atom` under atom directory, don't forget to edit the `atom.pug` and `_atom.scss` to show `my-atom` on the [atom](http://localhost:9005/atom/atom.html) page.
+This will generate `my-atom` under atom directory, don't forget to edit the `atom.page.tsx` and `_atom.scss` to show `my-atom` on the [atom](http://localhost:9005/atom/atom.html) page.
 
 > You can do the same thing to make a `molecule`, an `organism` and a `template`.
 

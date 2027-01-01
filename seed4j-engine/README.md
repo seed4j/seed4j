@@ -104,26 +104,36 @@ A source is built with a version of seed4j-api: the engine runs it if the applic
 major version and the same or a later minor version (the patch version doesn't matter): an extension built with
 seed4j-api 3.1 runs with seed4j-api 3.1 or 3.4, not 3.0 nor 4.0. A coordinate that can't be resolved (its error names
 the repositories used), a source not depending on seed4j-api or depending on a seed4j-api the application can't run
-stops the engine.
+stops the engine. `Seed4JEngine.apiVersion()` gives the seed4j-api version of the application (to display it, for
+example), without an engine.
+
+Every one of these failures, like a module provided by two sources or depending on a module no source provides, is a
+`Seed4JSourceException` (and so is an invalid coordinate given to `Seed4JDeclaredSource.coordinate`): its message names
+the source and the reason, for the person who declared the sources. Any other exception of the engine is a bug.
 
 ### Outdated sources
 
-`Seed4JSourceVersions.read(sources, resolution)` gives, for each source declared by coordinate (in their declaration
-order), its declared version, the latest published version and the latest version the application can run (same
-seed4j-api rule as above). It needs no engine: the sources aren't loaded.
+`Seed4JSourceVersions.read(sources, resolution)` gives one entry per declared source, in their declaration order. For a
+source declared by coordinate (`MavenSourceVersions`): its declared version, the latest published version and the latest
+version the application can run (same seed4j-api rule as above); a source declared by path has no versions
+(`LocalSourceVersions`). It needs no engine: the sources aren't loaded.
 
 ```java
 for (Seed4JSourceVersions versions : Seed4JSourceVersions.read(sources, Seed4JSourcesResolution.defaults())) {
-  if (versions.outdated()) {
-    System.out.println(versions.source() + " can be updated to " + versions.latestCompatible());
+  switch (versions) {
+    case MavenSourceVersions maven when maven.outdated() -> System.out.println(
+      maven.source() + " can be updated to " + maven.latestCompatible()
+    );
+    case MavenSourceVersions maven -> System.out.println(maven.source() + " is up to date");
+    case LocalSourceVersions local -> System.out.println(local.source() + " is a local source");
   }
 }
 ```
 
 It reads the repositories of the given resolution at each call, their versions just published included (no cache). It
 fails when a repository can't be reached (its error names the repositories used) or the declared version isn't a valid
-version; it gives the declared version when nothing newer is published, and offline. It gives nothing for the local
-sources. Snapshots are never proposed, nor pre-releases (a version with a qualifier, like `1.2.0-RC1`) for a declared
+version (a `Seed4JSourceException`); it gives the declared version when nothing newer is published, and offline.
+Snapshots are never proposed, nor pre-releases (a version with a qualifier, like `1.2.0-RC1`) for a declared
 release. A newer version the application can't use (needing a later seed4j-api, or with an unreadable pom, skipped and
 logged) is never proposed: `newerIncompatible()` tells it exists. It changes nothing: the application updates its own
 sources configuration.
@@ -162,6 +172,14 @@ Seed4JEngine engine = Seed4JEngine.builder()
 | `presetFolder`   | Classpath folder of the presets (`*.json` files)                       | `presets`    |
 
 The other methods replace parts of the engine, in tests: `modules` gives the modules to apply instead of the ones of the classpath sources (their files and dependencies versions still come from these sources), `presets` gives the presets.
+
+## Logging
+
+The engine logs with the SLF4J API, and so does the Maven resolver it uses for the sources declared by coordinate, under
+`org.eclipse.aether` and `eu.maveniverse.maven.mima`. At the `INFO` level, the resolver tells, for example, that it
+loaded the list of the group prefixes a repository provides (it uses it to avoid asking Maven Central for an artifact it
+can't have). An application writing its own output on the console, like a command line tool, can set these loggers to
+`WARN`.
 
 ## Native image
 

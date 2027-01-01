@@ -11,7 +11,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.seed4j.UnitTest;
 import com.seed4j.api.Seed4JModuleSlug;
 import com.seed4j.api.error.MissingMandatoryValueException;
-import com.seed4j.api.error.Seed4JException;
 import com.seed4j.engine.source.SourceJars;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -87,7 +86,7 @@ class LoadedSourcesEngineTest {
     );
 
     assertThatThrownBy(builder::build)
-      .isInstanceOfSatisfying(Seed4JException.class, exception -> assertThat(exception.key().get()).isEqualTo("duplicated-slug"))
+      .isInstanceOfSatisfying(Seed4JSourceException.class, exception -> assertThat(exception.key().get()).isEqualTo("duplicated-slug"))
       .hasMessageContaining("first.jar")
       .hasMessageContaining("second.jar");
   }

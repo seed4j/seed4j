@@ -16,6 +16,7 @@ import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.engine.Seed4JEngine.Seed4JEngineBuilder;
 import com.seed4j.engine.catalog.Seed4JHiddenModules;
 import com.seed4j.engine.preset.Presets;
+import com.seed4j.engine.sourcesresolution.Seed4JApiVersion;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,13 @@ import org.junit.jupiter.api.io.TempDir;
 class Seed4JEngineTest {
 
   private static final Seed4JModuleSlug SLUG = defaultModuleResource().slug();
+
+  @Test
+  void shouldGiveTheSeed4JApiVersionWithoutAnEngine() {
+    assertThat(Seed4JEngine.apiVersion())
+      .matches("\\d+\\.\\d+\\.\\d+(-[\\w.]+)?")
+      .startsWith(Seed4JApiVersion.host() + ".");
+  }
 
   @Test
   void shouldCreateEngineWithClasspathSources() {

@@ -45,7 +45,7 @@ class Seed4JApiVersionTest {
 
   @Test
   void shouldNameMissingVersionFile() {
-    assertThatThrownBy(() -> Seed4JApiVersion.read(Seed4JApiVersionTest.class, "/META-INF/missing-seed4j-api.properties"))
+    assertThatThrownBy(() -> Seed4JApiVersion.release(Seed4JApiVersionTest.class, "/META-INF/missing-seed4j-api.properties"))
       .isInstanceOf(Seed4JException.class)
       .hasMessageContaining("/META-INF/missing-seed4j-api.properties");
   }

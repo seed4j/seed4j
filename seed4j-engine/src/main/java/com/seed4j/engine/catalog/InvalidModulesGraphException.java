@@ -1,11 +1,11 @@
 package com.seed4j.engine.catalog;
 
 import com.seed4j.api.Seed4JSlug;
-import com.seed4j.api.error.Seed4JException;
+import com.seed4j.engine.Seed4JSourceException;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
-final class InvalidModulesGraphException extends Seed4JException {
+final class InvalidModulesGraphException extends Seed4JSourceException {
 
   private InvalidModulesGraphException(Seed4JExceptionBuilder builder) {
     super(builder);

@@ -37,6 +37,7 @@ import com.seed4j.engine.source.Seed4JModuleSources;
 import com.seed4j.engine.source.Seed4JSourcesVersions;
 import com.seed4j.engine.source.SourcesJavaDependenciesVersionsRepository;
 import com.seed4j.engine.sourcesresolution.ResolvedSource;
+import com.seed4j.engine.sourcesresolution.Seed4JApiVersion;
 import com.seed4j.engine.sourcesresolution.SourcesResolvers;
 import java.util.Collection;
 import java.util.Iterator;
@@ -132,6 +133,14 @@ public final class Seed4JEngine implements AutoCloseable {
       new FileSystemPackageJsonHandler(sources.versions(), templateRenderer),
       new FileSystemStartupCommandsReadmeCommandsHandler(fileReplacer)
     );
+  }
+
+  /**
+   * The version of the seed4j-api this application runs, e.g. {@code 3.1.0}: it runs the module sources built with a
+   * seed4j-api of the same major version and the same or an earlier minor version. Needs no engine.
+   */
+  public static String apiVersion() {
+    return Seed4JApiVersion.hostRelease();
   }
 
   /**

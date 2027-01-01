@@ -1,9 +1,9 @@
 package com.seed4j.engine.source;
 
-import com.seed4j.api.error.Seed4JException;
+import com.seed4j.engine.Seed4JSourceException;
 import java.nio.file.Path;
 
-class UnknownSourcePathException extends Seed4JException {
+class UnknownSourcePathException extends Seed4JSourceException {
 
   public UnknownSourcePathException(Path path) {
     super(

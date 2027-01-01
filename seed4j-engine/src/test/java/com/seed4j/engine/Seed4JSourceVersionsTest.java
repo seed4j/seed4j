@@ -5,6 +5,10 @@ import static com.seed4j.engine.sourcesresolution.TestRepository.dependency;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.seed4j.UnitTest;
+import com.seed4j.engine.Seed4JDeclaredSource.LocalSource;
+import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
+import com.seed4j.engine.Seed4JSourceVersions.LocalSourceVersions;
+import com.seed4j.engine.Seed4JSourceVersions.MavenSourceVersions;
 import com.seed4j.engine.sourcesresolution.Seed4JApiVersion;
 import com.seed4j.engine.sourcesresolution.TestRepository;
 import java.nio.file.Path;
@@ -29,7 +33,7 @@ class Seed4JSourceVersionsTest {
 
   @Test
   void shouldNotBeOutdatedWithoutNewerCompatibleVersion() {
-    Seed4JSourceVersions versions = versions("1.2.0", "1.0.0");
+    MavenSourceVersions versions = versions("1.2.0", "1.0.0");
 
     assertThat(versions.outdated()).isFalse();
     assertThat(versions.newerIncompatible()).isTrue();
@@ -41,31 +45,35 @@ class Seed4JSourceVersionsTest {
   }
 
   @Test
-  void shouldReadVersionsOfCoordinateSourcesWithoutLoadingThem(@TempDir Path folder) {
+  void shouldReadOneEntryPerDeclaredSourceInDeclarationOrder(@TempDir Path folder) {
     TestRepository repository = TestRepository.in(folder);
     String api = dependencies(dependency("com.seed4j:seed4j-api:" + HOST.major() + "." + HOST.minor() + ".0", "provided"));
     repository.publish("com.example:ext:1.0.0", api);
     repository.publish("com.example:ext:1.1.0", api);
-    Seed4JDeclaredSource local = Seed4JDeclaredSource.path(folder.resolve("missing.jar"), List.of());
-    Seed4JDeclaredSource coordinate = Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0");
+    LocalSource local = Seed4JDeclaredSource.path(folder.resolve("missing.jar"), List.of());
+    MavenSource coordinate = Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0");
 
-    assertThat(Seed4JSourceVersions.read(List.of(local, coordinate), repository.resolutionWithRemote()))
-      .singleElement()
-      .satisfies(versions -> {
-        assertThat(versions.source()).isEqualTo(coordinate);
-        assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
-        assertThat(versions.outdated()).isTrue();
-      });
+    List<Seed4JSourceVersions> versions = Seed4JSourceVersions.read(
+      List.of(local, coordinate, coordinate),
+      repository.resolutionWithRemote()
+    );
+
+    assertThat(versions).extracting(Seed4JSourceVersions::source).containsExactly(local, coordinate, coordinate);
+    assertThat(versions.getFirst()).isEqualTo(new LocalSourceVersions(local));
+    assertThat(versions.get(1)).isEqualTo(new MavenSourceVersions(coordinate, "1.1.0", "1.1.0"));
+    assertThat(versions.get(2)).isEqualTo(versions.get(1));
   }
 
   @Test
-  void shouldReadNoVersionsWithoutCoordinateSources(@TempDir Path folder) {
-    Seed4JDeclaredSource local = Seed4JDeclaredSource.path(folder.resolve("local.jar"), List.of());
+  void shouldReadLocalSourcesWithoutRepository(@TempDir Path folder) {
+    LocalSource local = Seed4JDeclaredSource.path(folder.resolve("local.jar"), List.of());
 
-    assertThat(Seed4JSourceVersions.read(List.of(local), TestRepository.in(folder).resolution())).isEmpty();
+    assertThat(Seed4JSourceVersions.read(List.of(local), TestRepository.in(folder).resolution())).containsExactly(
+      new LocalSourceVersions(local)
+    );
   }
 
-  private static Seed4JSourceVersions versions(String latest, String latestCompatible) {
-    return new Seed4JSourceVersions(Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0"), latest, latestCompatible);
+  private static MavenSourceVersions versions(String latest, String latestCompatible) {
+    return new MavenSourceVersions(Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0"), latest, latestCompatible);
   }
 }

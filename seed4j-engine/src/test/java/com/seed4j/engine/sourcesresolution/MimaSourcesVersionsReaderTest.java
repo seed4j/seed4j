@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.seed4j.UnitTest;
 import com.seed4j.engine.Seed4JDeclaredSource;
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
-import com.seed4j.engine.Seed4JSourceVersions;
+import com.seed4j.engine.Seed4JSourceVersions.MavenSourceVersions;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -28,7 +28,7 @@ class MimaSourcesVersionsReaderTest {
     publish(repository, "1.0.0", "3.1.0");
     publish(repository, "1.1.0", "3.1.0");
 
-    Seed4JSourceVersions versions = versions(repository, "1.0.0");
+    MavenSourceVersions versions = versions(repository, "1.0.0");
 
     assertThat(versions.latest()).isEqualTo("1.1.0");
     assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
@@ -42,7 +42,7 @@ class MimaSourcesVersionsReaderTest {
     publish(repository, "1.1.0", "3.1.0");
     publish(repository, "1.2.0", "3.2.0");
 
-    Seed4JSourceVersions versions = versions(repository, "1.0.0");
+    MavenSourceVersions versions = versions(repository, "1.0.0");
 
     assertThat(versions.latest()).isEqualTo("1.2.0");
     assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
@@ -55,7 +55,7 @@ class MimaSourcesVersionsReaderTest {
     publish(repository, "1.0.0", "3.1.0");
     publish(repository, "1.1.0", "3.1.0");
 
-    Seed4JSourceVersions versions = versions(repository, "1.1.0");
+    MavenSourceVersions versions = versions(repository, "1.1.0");
 
     assertThat(versions.latest()).isEqualTo("1.1.0");
     assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
@@ -110,7 +110,7 @@ class MimaSourcesVersionsReaderTest {
   void shouldKeepDeclaredVersionWhenNothingIsPublished() {
     TestRepository repository = TestRepository.in(folder);
 
-    Seed4JSourceVersions versions = new MimaSourcesVersionsReader(repository.resolution(), HOST)
+    MavenSourceVersions versions = new MimaSourcesVersionsReader(repository.resolution(), HOST)
       .versions(List.of(source("1.0.0")))
       .getFirst();
 
@@ -164,7 +164,7 @@ class MimaSourcesVersionsReaderTest {
     TestRepository repository = TestRepository.in(folder);
     repository.publish("com.example:other:1.0.0", "");
 
-    Seed4JSourceVersions versions = versions(repository, "1.0.0");
+    MavenSourceVersions versions = versions(repository, "1.0.0");
 
     assertThat(versions.latest()).isEqualTo("1.0.0");
     assertThat(versions.latestCompatible()).isEqualTo("1.0.0");
@@ -177,7 +177,7 @@ class MimaSourcesVersionsReaderTest {
     publish(repository, "1.2.0-RC1", "3.1.0");
     publish(repository, "2.0.0.M1", "3.1.0");
 
-    Seed4JSourceVersions versions = versions(repository, "1.0.0");
+    MavenSourceVersions versions = versions(repository, "1.0.0");
 
     assertThat(versions.latest()).isEqualTo("1.1.0");
     assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
@@ -195,7 +195,7 @@ class MimaSourcesVersionsReaderTest {
     repository.publish("com.example:ext:" + version, dependencies(dependency("com.seed4j:seed4j-api:" + apiVersion, "provided")));
   }
 
-  private static Seed4JSourceVersions versions(TestRepository repository, String declared) {
+  private static MavenSourceVersions versions(TestRepository repository, String declared) {
     return new MimaSourcesVersionsReader(repository.resolutionWithRemote(), HOST).versions(List.of(source(declared))).getFirst();
   }
 

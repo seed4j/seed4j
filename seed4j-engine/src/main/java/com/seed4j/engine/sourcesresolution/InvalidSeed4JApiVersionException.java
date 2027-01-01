@@ -1,8 +1,8 @@
 package com.seed4j.engine.sourcesresolution;
 
-import com.seed4j.api.error.Seed4JException;
+import com.seed4j.engine.Seed4JSourceException;
 
-class InvalidSeed4JApiVersionException extends Seed4JException {
+class InvalidSeed4JApiVersionException extends Seed4JSourceException {
 
   public InvalidSeed4JApiVersionException(String version) {
     super(

@@ -30,16 +30,23 @@ public record Seed4JApiVersion(int major, int minor) {
    * The version of the seed4j-api of the application running the engine.
    */
   public static Seed4JApiVersion host() {
-    return read(Seed4JModule.class, HOST_VERSION_FILE);
+    return parse(hostRelease());
   }
 
-  static Seed4JApiVersion read(Class<?> anchor, String file) {
+  /**
+   * The full version of the seed4j-api of the application running the engine, as published (e.g. {@code 3.1.0}).
+   */
+  public static String hostRelease() {
+    return release(Seed4JModule.class, HOST_VERSION_FILE);
+  }
+
+  static String release(Class<?> anchor, String file) {
     InputStream input = anchor.getResourceAsStream(file);
     if (input == null) {
       throw Seed4JException.technicalError("Can't find " + file + " in seed4j-api: the seed4j-api jar was repackaged without it");
     }
 
-    return parse(version(input, file));
+    return version(input, file);
   }
 
   @ExcludeFromGeneratedCodeCoverage(reason = "Reading a resource of the seed4j-api jar only fails on an I/O error of the system")

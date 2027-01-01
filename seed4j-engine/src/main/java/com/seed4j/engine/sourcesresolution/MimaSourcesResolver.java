@@ -73,7 +73,7 @@ final class MimaSourcesResolver implements SourcesResolver {
       Optional<List<MavenSource>> aggregated = aggregated(source);
 
       if (aggregated.isEmpty()) {
-        resolved.add(resolve(context, declaration, source));
+        resolved.add(resolve(declaration, source));
 
         return;
       }
@@ -100,18 +100,18 @@ final class MimaSourcesResolver implements SourcesResolver {
     private List<ResolvedSource> resolved() {
       return List.copyOf(resolved);
     }
-  }
 
-  private ResolvedSource resolve(Context context, MavenSource declaration, MavenSource source) {
-    Artifact artifact = new DefaultArtifact(source.groupId(), source.artifactId(), "jar", source.version());
+    private ResolvedSource resolve(MavenSource declaration, MavenSource source) {
+      Artifact artifact = new DefaultArtifact(source.groupId(), source.artifactId(), "jar", source.version());
 
-    try {
-      List<Path> jars = jars(context, artifact);
-      Seed4JApiVersion apiVersion = MimaContexts.apiVersion(context, artifact).orElseThrow(() -> new MissingSeed4JApiException(source));
+      try {
+        List<Path> jars = jars(context, artifact);
+        Seed4JApiVersion apiVersion = MimaContexts.apiVersion(context, artifact).orElseThrow(() -> new MissingSeed4JApiException(source));
 
-      return new ResolvedSource(declaration, source, jars.getFirst(), jars.subList(1, jars.size()), apiVersion);
-    } catch (RepositoryException e) {
-      throw new UnresolvableSourceException(source, options.offline(), MimaContexts.repositories(context), e);
+        return new ResolvedSource(declaration, source, jars.getFirst(), jars.subList(1, jars.size()), apiVersion);
+      } catch (RepositoryException e) {
+        throw new UnresolvableSourceException(source, options.offline(), MimaContexts.repositories(context), e);
+      }
     }
   }
 

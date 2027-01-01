@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
-    "@tikui/core": "9.1.0",
+    "@tikui/core": "9.2.0",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.2",
     "@vitest/coverage-v8": "5.1.2",

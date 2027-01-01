@@ -275,7 +275,7 @@ class RecipeTest implements RewriteTest {
   }
 
   @Test
-  void shouldMigrateGeneratorExceptionToSeed4JException() {
+  void shouldMigrateGeneratorExceptionAndErrorStatus() {
     rewriteRun(
       java(
         """
@@ -335,6 +335,44 @@ class RecipeTest implements RewriteTest {
 
           boolean isTechnical() {
             return errorCause() == ErrorCause.TECHNICAL;
+          }
+        }
+        """
+      )
+    );
+  }
+
+  @Test
+  void shouldMigrateExceptionBuilderImportedAloneAndStaticImports() {
+    rewriteRun(
+      java(
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.shared.error.domain.GeneratorException.badRequest;
+
+        import com.seed4j.shared.error.domain.ErrorKey;
+        import com.seed4j.shared.error.domain.GeneratorException.GeneratorExceptionBuilder;
+
+        class MyErrors {
+
+          GeneratorExceptionBuilder invalid(ErrorKey key) {
+            return badRequest(key);
+          }
+        }
+        """,
+        """
+        package com.example.mymodule;
+
+        import static com.seed4j.api.error.Seed4JException.userInput;
+
+        import com.seed4j.api.error.ErrorKey;
+        import com.seed4j.api.error.Seed4JException;
+
+        class MyErrors {
+
+          Seed4JException.Seed4JExceptionBuilder invalid(ErrorKey key) {
+            return userInput(key);
           }
         }
         """

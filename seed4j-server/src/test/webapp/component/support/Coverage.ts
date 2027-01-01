@@ -6,6 +6,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseAstAsync } from 'vite';
 
+import { reloadOnNetworkChange } from './NetworkChange';
+
 export const COMPONENT_COVERAGE_FOLDER = path.resolve(import.meta.dirname, '../../../../../target/frontend-coverage/components-tests/raw');
 
 const WEBAPP_FOLDER = path.resolve(import.meta.dirname, '../../../../main/webapp');
@@ -59,9 +61,14 @@ const saveCoverage = async (script: ScriptCoverage): Promise<void> => {
 };
 
 /**
- * Playwright test saving, after each test, the V8 coverage of the application scripts collected by Chromium.
+ * Playwright test saving, after each test, the V8 coverage of the application scripts collected by Chromium, and loading a page
+ * again when the network of the machine changed while it loaded.
  */
 export const test = base.extend<{ coverage: void }>({
+  page: async ({ page }, use) => {
+    reloadOnNetworkChange(page);
+    await use(page);
+  },
   coverage: [
     async ({ page }, use) => {
       await page.coverage.startJSCoverage({ resetOnNavigation: false });

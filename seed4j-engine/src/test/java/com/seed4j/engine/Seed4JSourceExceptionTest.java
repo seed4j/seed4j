@@ -50,6 +50,8 @@ class Seed4JSourceExceptionTest {
       "com.seed4j.engine.source.EmptySourceException",
       "com.seed4j.engine.source.UnknownSourcePathException",
       "com.seed4j.engine.source.UnreadableSourceException",
+      "com.seed4j.engine.sourcesresolution.DuplicatedCoordinateException",
+      "com.seed4j.engine.sourcesresolution.EmptyAggregatorException",
       "com.seed4j.engine.sourcesresolution.IncompatibleSourceException",
       "com.seed4j.engine.sourcesresolution.InvalidSeed4JApiVersionException",
       "com.seed4j.engine.sourcesresolution.MissingSeed4JApiException",

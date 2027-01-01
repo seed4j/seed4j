@@ -36,7 +36,7 @@ final class CachedSourcesResolver implements SourcesResolver {
 
   private static final Logger log = LoggerFactory.getLogger(CachedSourcesResolver.class);
 
-  private static final int FORMAT = 1;
+  private static final int FORMAT = 2;
   private static final String CACHE_FILE = "sources-resolution.json";
   private static final ObjectMapper JSON = EngineJson.mapper();
 
@@ -149,9 +149,10 @@ final class CachedSourcesResolver implements SourcesResolver {
     }
   }
 
-  private record CachedSource(String coordinate, String jar, List<String> dependencies, String apiVersion) {
+  private record CachedSource(String declared, String coordinate, String jar, List<String> dependencies, String apiVersion) {
     private static CachedSource from(ResolvedSource resolved) {
       return new CachedSource(
+        resolved.declared().toString(),
         resolved.source().toString(),
         absolute(resolved.jar()),
         resolved.dependencies().stream().map(CachedSourcesResolver::absolute).toList(),
@@ -165,6 +166,7 @@ final class CachedSourcesResolver implements SourcesResolver {
 
     private ResolvedSource toResolved() {
       return new ResolvedSource(
+        Seed4JDeclaredSource.coordinate(declared),
         Seed4JDeclaredSource.coordinate(coordinate),
         Path.of(jar),
         dependencies.stream().map(Path::of).toList(),

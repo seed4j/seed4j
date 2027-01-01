@@ -29,6 +29,7 @@ class CachedSourcesResolverTest {
   private static final MavenSource EXT = Seed4JDeclaredSource.coordinate("com.example:ext:1.0.0");
   private static final Instant NOW = Instant.parse("2026-12-30T10:00:00Z");
   private static final MavenSource OTHER = Seed4JDeclaredSource.coordinate("com.example:other:2.0.0");
+  private static final MavenSource ALL = Seed4JDeclaredSource.coordinate("com.example:all:1.0.0");
 
   @TempDir
   private Path folder;
@@ -128,9 +129,21 @@ class CachedSourcesResolverTest {
   }
 
   @Test
-  void shouldResolveAgainWhenCacheHasAnotherFormat() throws IOException {
+  void shouldKeepTheAggregatorOfCachedSources() {
+    List<ResolvedSource> first = cached(options()).resolve(List.of(ALL, OTHER));
+
+    List<ResolvedSource> second = cached(options()).resolve(List.of(ALL, OTHER));
+
+    assertThat(resolver.calls).isEqualTo(1);
+    assertThat(second).isEqualTo(first);
+    assertThat(second).extracting(ResolvedSource::declared).containsExactly(ALL, ALL, OTHER);
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = { 1, 99 })
+  void shouldResolveAgainWhenCacheHasAnotherFormat(int format) throws IOException {
     cached(options()).resolve(List.of(EXT));
-    Files.writeString(cacheFile(), Files.readString(cacheFile()).replace("\"format\" : 1", "\"format\" : 99"), UTF_8);
+    Files.writeString(cacheFile(), Files.readString(cacheFile()).replace("\"format\" : 2", "\"format\" : " + format), UTF_8);
 
     cached(options()).resolve(List.of(EXT));
     cached(options()).resolve(List.of(EXT));
@@ -227,17 +240,25 @@ class CachedSourcesResolverTest {
     private List<ResolvedSource> resolved(List<MavenSource> sources) {
       List<ResolvedSource> resolved = new ArrayList<>();
       for (MavenSource source : sources) {
-        resolved.add(
-          new ResolvedSource(
-            source,
-            file(source.artifactId() + ".jar"),
-            List.of(file(source.artifactId() + "-lib.jar")),
-            new Seed4JApiVersion(3, 1)
-          )
-        );
+        if (source.equals(ALL)) {
+          resolved.add(resolved(ALL, EXT));
+          resolved.add(resolved(ALL, Seed4JDeclaredSource.coordinate("com.example:third:1.0.0")));
+        } else {
+          resolved.add(resolved(source, source));
+        }
       }
 
       return resolved;
+    }
+
+    private ResolvedSource resolved(MavenSource declared, MavenSource source) {
+      return new ResolvedSource(
+        declared,
+        source,
+        file(source.artifactId() + ".jar"),
+        List.of(file(source.artifactId() + "-lib.jar")),
+        new Seed4JApiVersion(3, 1)
+      );
     }
 
     private Path file(String name) {

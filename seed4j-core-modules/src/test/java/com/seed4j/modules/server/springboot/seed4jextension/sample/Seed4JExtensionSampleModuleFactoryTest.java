@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class Seed4JExtensionSampleModuleFactoryTest {
 
-  private static final String EXTENSION_TEMPLATES = "src/main/resources/generator/server/springboot/seed4j-extension/";
+  private static final String EXTENSION_TEMPLATES = "src/main/resources/generator/seed4j-extension/";
 
   private static final Seed4JExtensionSampleModuleFactory factory = new Seed4JExtensionSampleModuleFactory();
 

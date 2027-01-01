@@ -440,7 +440,7 @@ recipeList:
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.mvc.web.SpringBootMvcModuleResources
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.seed4jextension.Seed4JExtensionModuleResource
-      newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.seed4jextension.Seed4JExtensionModuleResource
+      newFullyQualifiedTypeName: com.seed4j.modules.seed4jextension.Seed4JExtensionModuleResource
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: com.seed4j.generator.server.springboot.springcloud.common.domain.SpringCloudModuleDependencies
       newFullyQualifiedTypeName: com.seed4j.modules.server.springboot.springcloud.common.SpringCloudModuleDependencies

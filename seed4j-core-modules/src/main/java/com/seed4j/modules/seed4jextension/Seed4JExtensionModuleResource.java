@@ -1,4 +1,4 @@
-package com.seed4j.modules.server.springboot.seed4jextension;
+package com.seed4j.modules.seed4jextension;
 
 import static com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug.*;
 
@@ -19,7 +19,7 @@ public class Seed4JExtensionModuleResource implements Seed4JModuleResourceProvid
       .propertiesDefinition(propertiesDefinition())
       .apiDoc("Seed4J", "Create a Seed4J extension to build custom modules")
       .organization(Seed4JModuleOrganization.builder().addDependency(JAVA_BASE).build())
-      .tags("server")
+      .tags("extension", "seed4j")
       .factory(new Seed4JExtensionModuleFactory()::buildModule);
   }
 

@@ -84,6 +84,13 @@ Seed4JEngine engine = Seed4JEngine.builder()
   .build();
 ```
 
+A coordinate can also be an aggregator, a pom with `pom` packaging: the engine loads each of its dependencies (of scope
+compile or runtime, not optional, in their order) as a source of its own, as if they were declared one by one in its
+place, and expands the aggregators among them too. So `com.seed4j:seed4j-core-modules` can group several sources. A
+source reached twice through aggregators, or declared and reached through an aggregator, is loaded once, at its first
+place; an aggregator without any source, or a coordinate declared twice, stops the engine. A relocated coordinate is
+never an aggregator: the engine loads the coordinate it is relocated to.
+
 By default, the resolution uses the Maven settings of the user (`~/.m2/settings.xml`) and the local repository they
 declare (`~/.m2/repository` if none), online: the repositories, mirrors, proxies and credentials of the settings apply.
 Change them with `sourcesResolution(...)`:
@@ -115,7 +122,8 @@ the source and the reason, for the person who declared the sources. Any other ex
 
 `Seed4JSourceVersions.read(sources, resolution)` gives one entry per declared source, in their declaration order. For a
 source declared by coordinate (`MavenSourceVersions`): its declared version, the latest published version and the latest
-version the application can run (same seed4j-api rule as above); a source declared by path has no versions
+version the application can run (same seed4j-api rule as above; for an aggregator, the latest version whose sources all
+follow it); a source declared by path has no versions
 (`LocalSourceVersions`). It needs no engine: the sources aren't loaded.
 
 ```java

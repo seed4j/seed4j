@@ -13,6 +13,9 @@ import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.List;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -390,6 +393,57 @@ class MimaSourcesResolverTest {
     repository.installLibrary("com.example:ext:1.0.0", "<packaging>pom</packaging><unclosed>");
 
     assertThatThrownBy(() -> resolve(repository, EXT)).isExactlyInstanceOf(MissingSeed4JApiException.class);
+  }
+
+  @Test
+  void shouldFindAnAggregatorWhateverTheXmlParserOfTheApplication() {
+    TestRepository repository = TestRepository.in(folder);
+    repository.installLibrary("com.example:ext:1.0.0", dependencies(dependency(API, "provided")));
+    repository.installAggregator("com.example:all:1.0.0", dependencies(dependency("com.example:ext:1.0.0", "compile")));
+    String property = DocumentBuilderFactory.class.getName();
+    String previous = System.getProperty(property);
+    System.setProperty(property, RestrictedDocumentBuilderFactory.class.getName());
+
+    try {
+      assertThat(resolve(repository, ALL)).extracting(ResolvedSource::source).containsExactly(EXT);
+    } finally {
+      if (previous == null) {
+        System.clearProperty(property);
+      } else {
+        System.setProperty(property, previous);
+      }
+    }
+  }
+
+  /**
+   * An XML parser refusing every feature, as some parsers an application can bring do.
+   */
+  public static final class RestrictedDocumentBuilderFactory extends DocumentBuilderFactory {
+
+    @Override
+    public DocumentBuilder newDocumentBuilder() throws ParserConfigurationException {
+      throw new ParserConfigurationException("Restricted parser");
+    }
+
+    @Override
+    public void setAttribute(String name, Object value) {
+      throw new IllegalArgumentException(name);
+    }
+
+    @Override
+    public Object getAttribute(String name) {
+      throw new IllegalArgumentException(name);
+    }
+
+    @Override
+    public void setFeature(String name, boolean value) throws ParserConfigurationException {
+      throw new ParserConfigurationException(name);
+    }
+
+    @Override
+    public boolean getFeature(String name) throws ParserConfigurationException {
+      throw new ParserConfigurationException(name);
+    }
   }
 
   @Test

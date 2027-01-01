@@ -213,6 +213,40 @@ class MimaSourcesVersionsReaderTest {
     assertThat(aggregatorVersions(repository, "1.0.0").latestCompatible()).isEqualTo("1.0.0");
   }
 
+  @Test
+  void shouldSkipAnAggregatorVersionInACycle() {
+    TestRepository repository = TestRepository.in(folder);
+    publish(repository, "1.1.0", "3.1.0");
+    repository.publish(
+      "com.example:clients:1.1.0",
+      "<packaging>pom</packaging>" + dependencies(dependency("com.example:all:1.1.0", "compile"))
+    );
+    publishAggregator(
+      repository,
+      "1.1.0",
+      dependencies(dependency("com.example:ext:1.1.0", "compile"), dependency("com.example:clients:1.1.0", "compile"))
+    );
+
+    assertThat(aggregatorVersions(repository, "1.0.0").latestCompatible()).isEqualTo("1.0.0");
+  }
+
+  @Test
+  void shouldCheckASourceSharedByTwoAggregators() {
+    TestRepository repository = TestRepository.in(folder);
+    publish(repository, "1.1.0", "3.1.0");
+    repository.publish(
+      "com.example:clients:1.1.0",
+      "<packaging>pom</packaging>" + dependencies(dependency("com.example:ext:1.1.0", "compile"))
+    );
+    publishAggregator(
+      repository,
+      "1.1.0",
+      dependencies(dependency("com.example:ext:1.1.0", "compile"), dependency("com.example:clients:1.1.0", "compile"))
+    );
+
+    assertThat(aggregatorVersions(repository, "1.0.0").latestCompatible()).isEqualTo("1.1.0");
+  }
+
   private static void publishAggregator(TestRepository repository, String version, String pomContent) {
     repository.publish("com.example:all:" + version, "<packaging>pom</packaging>" + pomContent);
   }

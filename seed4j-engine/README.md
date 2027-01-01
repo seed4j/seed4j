@@ -113,22 +113,27 @@ the source and the reason, for the person who declared the sources. Any other ex
 
 ### Outdated sources
 
-`Seed4JSourceVersions.read(sources, resolution)` gives, for each source declared by coordinate (in their declaration
-order), its declared version, the latest published version and the latest version the application can run (same
-seed4j-api rule as above). It needs no engine: the sources aren't loaded.
+`Seed4JSourceVersions.read(sources, resolution)` gives one entry per declared source, in their declaration order. For a
+source declared by coordinate (`MavenSourceVersions`): its declared version, the latest published version and the latest
+version the application can run (same seed4j-api rule as above); a source declared by path has no versions
+(`LocalSourceVersions`). It needs no engine: the sources aren't loaded.
 
 ```java
 for (Seed4JSourceVersions versions : Seed4JSourceVersions.read(sources, Seed4JSourcesResolution.defaults())) {
-  if (versions.outdated()) {
-    System.out.println(versions.source() + " can be updated to " + versions.latestCompatible());
+  switch (versions) {
+    case MavenSourceVersions maven when maven.outdated() -> System.out.println(
+      maven.source() + " can be updated to " + maven.latestCompatible()
+    );
+    case MavenSourceVersions maven -> System.out.println(maven.source() + " is up to date");
+    case LocalSourceVersions local -> System.out.println(local.source() + " is a local source");
   }
 }
 ```
 
 It reads the repositories of the given resolution at each call, their versions just published included (no cache). It
 fails when a repository can't be reached (its error names the repositories used) or the declared version isn't a valid
-version (a `Seed4JSourceException`); it gives the declared version when nothing newer is published, and offline. It gives nothing for the local
-sources. Snapshots are never proposed, nor pre-releases (a version with a qualifier, like `1.2.0-RC1`) for a declared
+version (a `Seed4JSourceException`); it gives the declared version when nothing newer is published, and offline.
+Snapshots are never proposed, nor pre-releases (a version with a qualifier, like `1.2.0-RC1`) for a declared
 release. A newer version the application can't use (needing a later seed4j-api, or with an unreadable pom, skipped and
 logged) is never proposed: `newerIncompatible()` tells it exists. It changes nothing: the application updates its own
 sources configuration.

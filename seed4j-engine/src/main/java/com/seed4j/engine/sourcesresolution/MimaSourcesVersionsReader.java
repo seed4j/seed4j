@@ -1,7 +1,7 @@
 package com.seed4j.engine.sourcesresolution;
 
 import com.seed4j.engine.Seed4JDeclaredSource.MavenSource;
-import com.seed4j.engine.Seed4JSourceVersions;
+import com.seed4j.engine.Seed4JSourceVersions.MavenSourceVersions;
 import com.seed4j.engine.Seed4JSourcesResolution;
 import eu.maveniverse.maven.mima.context.Context;
 import java.util.List;
@@ -32,7 +32,7 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
   }
 
   @Override
-  public List<Seed4JSourceVersions> versions(List<MavenSource> sources) {
+  public List<MavenSourceVersions> versions(List<MavenSource> sources) {
     try (Context context = MimaContexts.freshMetadataContext(options)) {
       return sources
         .stream()
@@ -41,7 +41,7 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
     }
   }
 
-  private Seed4JSourceVersions versions(Context context, MavenSource source) {
+  private MavenSourceVersions versions(Context context, MavenSource source) {
     List<String> candidates = newerReleases(context, source);
 
     String latest = candidates.isEmpty() ? source.version() : candidates.getFirst();
@@ -51,7 +51,7 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
       .findFirst()
       .orElse(source.version());
 
-    return new Seed4JSourceVersions(source, latest, latestCompatible);
+    return new MavenSourceVersions(source, latest, latestCompatible);
   }
 
   private List<String> newerReleases(Context context, MavenSource source) {

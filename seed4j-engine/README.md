@@ -106,6 +106,10 @@ seed4j-api 3.1 runs with seed4j-api 3.1 or 3.4, not 3.0 nor 4.0. A coordinate th
 the repositories used), a source not depending on seed4j-api or depending on a seed4j-api the application can't run
 stops the engine.
 
+Every one of these failures, like a module provided by two sources or depending on a module no source provides, is a
+`Seed4JSourceException` (and so is an invalid coordinate given to `Seed4JDeclaredSource.coordinate`): its message names
+the source and the reason, for the person who declared the sources. Any other exception of the engine is a bug.
+
 ### Outdated sources
 
 `Seed4JSourceVersions.read(sources, resolution)` gives, for each source declared by coordinate (in their declaration
@@ -122,7 +126,7 @@ for (Seed4JSourceVersions versions : Seed4JSourceVersions.read(sources, Seed4JSo
 
 It reads the repositories of the given resolution at each call, their versions just published included (no cache). It
 fails when a repository can't be reached (its error names the repositories used) or the declared version isn't a valid
-version; it gives the declared version when nothing newer is published, and offline. It gives nothing for the local
+version (a `Seed4JSourceException`); it gives the declared version when nothing newer is published, and offline. It gives nothing for the local
 sources. Snapshots are never proposed, nor pre-releases (a version with a qualifier, like `1.2.0-RC1`) for a declared
 release. A newer version the application can't use (needing a later seed4j-api, or with an unreadable pom, skipped and
 logged) is never proposed: `newerIncompatible()` tells it exists. It changes nothing: the application updates its own

@@ -1,12 +1,12 @@
 package com.seed4j.engine.catalog;
 
 import com.seed4j.api.Seed4JModuleSlug;
-import com.seed4j.api.error.Seed4JException;
+import com.seed4j.engine.Seed4JSourceException;
 import com.seed4j.engine.source.Seed4JModuleSourceId;
 import java.util.Collection;
 import java.util.List;
 
-class DuplicatedSlugException extends Seed4JException {
+class DuplicatedSlugException extends Seed4JSourceException {
 
   public DuplicatedSlugException(Seed4JModuleSlug slug, Collection<Seed4JModuleSourceId> sources) {
     super(technical(ModulesResourcesErrorKey.DUPLICATED_SLUG).message(buildMessage(slug, sources)));

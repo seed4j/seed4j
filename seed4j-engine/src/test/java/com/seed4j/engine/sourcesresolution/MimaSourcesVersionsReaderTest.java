@@ -191,6 +191,38 @@ class MimaSourcesVersionsReaderTest {
     assertThat(versions(repository, "2.0.0-M1").latestCompatible()).isEqualTo("2.0.0-M2");
   }
 
+  @Test
+  void shouldGiveTheLatestCompatibleVersionOfAnAggregator() {
+    TestRepository repository = TestRepository.in(folder);
+    publish(repository, "1.1.0", "3.1.0");
+    publish(repository, "1.2.0", "4.0.0");
+    publishAggregator(repository, "1.1.0", dependencies(dependency("com.example:ext:1.1.0", "compile")));
+    publishAggregator(repository, "1.2.0", dependencies(dependency("com.example:ext:1.2.0", "compile")));
+
+    MavenSourceVersions versions = aggregatorVersions(repository, "1.0.0");
+
+    assertThat(versions.latest()).isEqualTo("1.2.0");
+    assertThat(versions.latestCompatible()).isEqualTo("1.1.0");
+  }
+
+  @Test
+  void shouldSkipAnAggregatorVersionWithoutSource() {
+    TestRepository repository = TestRepository.in(folder);
+    publishAggregator(repository, "1.1.0", "");
+
+    assertThat(aggregatorVersions(repository, "1.0.0").latestCompatible()).isEqualTo("1.0.0");
+  }
+
+  private static void publishAggregator(TestRepository repository, String version, String pomContent) {
+    repository.publish("com.example:all:" + version, "<packaging>pom</packaging>" + pomContent);
+  }
+
+  private static MavenSourceVersions aggregatorVersions(TestRepository repository, String declared) {
+    return new MimaSourcesVersionsReader(repository.resolutionWithRemote(), HOST)
+      .versions(List.of(Seed4JDeclaredSource.coordinate("com.example:all:" + declared)))
+      .getFirst();
+  }
+
   private static void publish(TestRepository repository, String version, String apiVersion) {
     repository.publish("com.example:ext:" + version, dependencies(dependency("com.seed4j:seed4j-api:" + apiVersion, "provided")));
   }

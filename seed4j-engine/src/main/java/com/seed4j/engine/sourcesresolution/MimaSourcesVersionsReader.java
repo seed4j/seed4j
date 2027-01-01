@@ -100,10 +100,27 @@ final class MimaSourcesVersionsReader implements SourcesVersionsReader {
     return RELEASE.matcher(version).matches();
   }
 
+  /**
+   * A version is compatible when it is built with a seed4j-api the engine accepts; an aggregator version when it groups
+   * sources and all of them are compatible, at their own version.
+   */
   private boolean compatible(Context context, MavenSource source, String version) {
     Artifact artifact = new DefaultArtifact(source.groupId(), source.artifactId(), "pom", version);
 
     try {
+      Optional<List<MavenSource>> aggregated = MimaContexts.aggregated(
+        context,
+        new MavenSource(source.groupId(), source.artifactId(), version)
+      );
+      if (aggregated.isPresent()) {
+        List<MavenSource> sources = aggregated.orElseThrow();
+
+        return (
+          !sources.isEmpty()
+          && sources.stream().allMatch(aggregatedSource -> compatible(context, aggregatedSource, aggregatedSource.version()))
+        );
+      }
+
       Optional<Seed4JApiVersion> apiVersion = MimaContexts.apiVersion(context, artifact);
       if (apiVersion.isEmpty()) {
         log.warn("{}:{}:{} doesn't depend on seed4j-api, skipped", source.groupId(), source.artifactId(), version);

@@ -793,6 +793,45 @@ class GradleCommandHandlerTest {
     }
 
     @Test
+    void shouldAddDependencyWithClassifierInBuildGradleFile() {
+      JavaDependency dependency = javaDependency()
+        .groupId("com.seed4j")
+        .artifactId("seed4j")
+        .classifier("tests")
+        .scope(JavaDependencyScope.TEST)
+        .build();
+      new GradleCommandHandler(Indentation.DEFAULT, emptyGradleProjectFolder, emptyModuleContext(), files, fileReplacer).handle(
+        new AddDirectJavaDependency(dependency)
+      );
+
+      assertThat(buildGradleContent(emptyGradleProjectFolder)).contains(
+        "testImplementation(variantOf(libs.seed4j) { classifier(\"tests\") })"
+      );
+    }
+
+    @Test
+    void shouldAddDependencyWithClassifierAndExclusionsInBuildGradleFile() {
+      JavaDependency dependency = javaDependency()
+        .groupId("com.seed4j")
+        .artifactId("seed4j")
+        .classifier("tests")
+        .scope(JavaDependencyScope.TEST)
+        .addExclusion(groupId("org.springframework.boot"), artifactId("spring-boot-starter-tomcat"))
+        .build();
+      new GradleCommandHandler(Indentation.DEFAULT, emptyGradleProjectFolder, emptyModuleContext(), files, fileReplacer).handle(
+        new AddDirectJavaDependency(dependency)
+      );
+
+      assertThat(buildGradleContent(emptyGradleProjectFolder)).contains(
+        """
+          testImplementation(variantOf(libs.seed4j) { classifier("tests") }) {
+            exclude(group = "org.springframework.boot", module = "spring-boot-starter-tomcat")
+          }
+        """
+      );
+    }
+
+    @Test
     void shouldAddDependenciesInOrder() {
       GradleCommandHandler gradleCommandHandler = new GradleCommandHandler(
         Indentation.DEFAULT,
@@ -1036,6 +1075,51 @@ class GradleCommandHandlerTest {
       gradleCommandHandler.handle(new RemoveDirectJavaDependency(dependencyWithVersionAndExclusion().id()));
 
       assertThat(buildGradleContent(emptyGradleProjectFolder)).doesNotContain("implementation(libs.jjwt.jackson)");
+    }
+
+    @Test
+    void shouldRemoveDependencyWithClassifierInBuildGradleFile() {
+      GradleCommandHandler gradleCommandHandler = new GradleCommandHandler(
+        Indentation.DEFAULT,
+        emptyGradleProjectFolder,
+        emptyModuleContext(),
+        files,
+        fileReplacer
+      );
+      JavaDependency dependency = javaDependency()
+        .groupId("com.seed4j")
+        .artifactId("seed4j")
+        .classifier("tests")
+        .scope(JavaDependencyScope.TEST)
+        .build();
+      gradleCommandHandler.handle(new AddDirectJavaDependency(dependency));
+
+      gradleCommandHandler.handle(new RemoveDirectJavaDependency(dependency.id()));
+
+      assertThat(buildGradleContent(emptyGradleProjectFolder)).doesNotContain("testImplementation(variantOf(libs.seed4j)");
+    }
+
+    @Test
+    void shouldRemoveDependencyWithClassifierAndExclusionInBuildGradleFile() {
+      GradleCommandHandler gradleCommandHandler = new GradleCommandHandler(
+        Indentation.DEFAULT,
+        emptyGradleProjectFolder,
+        emptyModuleContext(),
+        files,
+        fileReplacer
+      );
+      JavaDependency dependency = javaDependency()
+        .groupId("com.seed4j")
+        .artifactId("seed4j")
+        .classifier("tests")
+        .scope(JavaDependencyScope.TEST)
+        .addExclusion(groupId("org.springframework.boot"), artifactId("spring-boot-starter-tomcat"))
+        .build();
+      gradleCommandHandler.handle(new AddDirectJavaDependency(dependency));
+
+      gradleCommandHandler.handle(new RemoveDirectJavaDependency(dependency.id()));
+
+      assertThat(buildGradleContent(emptyGradleProjectFolder)).doesNotContain("testImplementation(variantOf(libs.seed4j)");
     }
 
     @Test

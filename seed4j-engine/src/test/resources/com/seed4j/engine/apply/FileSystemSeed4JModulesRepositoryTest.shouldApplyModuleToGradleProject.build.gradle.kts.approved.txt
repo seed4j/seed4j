@@ -38,6 +38,7 @@ checkstyle {
 
 repositories {
   mavenCentral()
+  mavenLocal()
   // seed4j-needle-gradle-repositories
 }
 
@@ -73,7 +74,7 @@ dependencies {
   // seed4j-needle-gradle-runtime-dependencies
   testImplementation(libs.commons.lang3)
   testImplementation(libs.reflections)
-  testImplementation(libs.junit.jupiter.engine)
+  testImplementation(variantOf(libs.junit.jupiter.engine) { classifier("test") })
   // seed4j-needle-gradle-test-dependencies
   mockitoAgent("org.mockito:mockito-core") {
     isTransitive = false
@@ -123,6 +124,7 @@ tasks.register<Test>("integrationTest") {
   filter {
     includeTestsMatching("**IT*")
     includeTestsMatching("**CucumberTest*")
+    failOnNoMatchingTests = false
   }
   useJUnitPlatform()
 }

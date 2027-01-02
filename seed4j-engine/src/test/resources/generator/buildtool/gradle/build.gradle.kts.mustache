@@ -17,6 +17,7 @@ java {
 
 repositories {
   mavenCentral()
+  mavenLocal()
   // seed4j-needle-gradle-repositories
 }
 
@@ -73,6 +74,7 @@ tasks.register<Test>("integrationTest") {
   filter {
     includeTestsMatching("**IT*")
     includeTestsMatching("**CucumberTest*")
+    failOnNoMatchingTests = false
   }
   useJUnitPlatform()
 }

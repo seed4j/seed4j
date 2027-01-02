@@ -242,6 +242,10 @@ public class GradleCommandHandler implements JavaDependenciesCommandHandler {
       : versionCatalogReference(dependency);
     if (dependency.scope() == JavaDependencyScope.IMPORT) {
       dependencyDeclaration.append("platform(%s)".formatted(versionCatalogReference));
+    } else if (dependency.classifier().isPresent()) {
+      dependencyDeclaration.append(
+        "variantOf(%s) { classifier(\"%s\") }".formatted(versionCatalogReference, dependency.classifier().orElseThrow().get())
+      );
     } else {
       dependencyDeclaration.append(versionCatalogReference);
     }
@@ -378,13 +382,18 @@ public class GradleCommandHandler implements JavaDependenciesCommandHandler {
       .map(GradleDependencyScope::command)
       .collect(Collectors.joining("|", "(?:", ")"));
 
-    String libsPattern = buildProfile.isPresent() ? "libs\\.findLibrary\\(\"%s\"\\)\\.get\\(\\)" : "libs\\.%s";
+    String libsPattern = (buildProfile.isPresent() ? "libs\\.findLibrary\\(\"%s\"\\)\\.get\\(\\)" : "libs\\.%s").formatted(
+      dependencySlug.slug().replace("-", "\\.")
+    );
+
+    String dependencyReferencePattern = "(?:platform\\(%s\\)|variantOf\\(%s\\) \\{ classifier\\(\"[^\"]*\"\\) \\}|%s)".formatted(
+      libsPattern,
+      libsPattern,
+      libsPattern
+    );
 
     return Pattern.compile(
-      "^\\s+%s\\((?:platform\\()?%s\\)?\\)(?:\\s+\\{(?:\\s+exclude\\([^)]*\\))+\\s+\\})?$".formatted(
-        scopePattern,
-        libsPattern.formatted(dependencySlug.slug().replace("-", "\\."))
-      ),
+      "^\\s+%s\\(%s\\)(?:\\s+\\{(?:\\s+exclude\\([^)]*\\))+\\s+\\})?$".formatted(scopePattern, dependencyReferencePattern),
       Pattern.MULTILINE
     );
   }
